@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://usl0ryav6sdi" path="res://Scenes/Components/door_blocker.tscn" id="9_daise"]
 [ext_resource type="PackedScene" uid="uid://c57qdtweo2yu6" path="res://Scenes/Components/up_vertical_room_transition_tool.tscn" id="9_kjbvm"]
 [ext_resource type="PackedScene" uid="uid://wet1snwosbot" path="res://Scenes/Components/ship_elevator.tscn" id="14_jkscq"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="15_daise"]
 [ext_resource type="PackedScene" uid="uid://b0fyg7kdjcyou" path="res://Scenes/Enemies/repair_drone.tscn" id="16_r722l"]
 
 [node name="StairwayCQ" type="Node2D" unique_id=1891401530]
@@ -127,3 +128,10 @@ stun_time = 2.0
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=642458260]
 position = Vector2(864, 288)
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("15_daise")]
+offset_left = 303.0
+offset_top = 320.0
+offset_right = 518.0
+offset_bottom = 382.0
+placeholder_text = "Breakable to avoid elevator"

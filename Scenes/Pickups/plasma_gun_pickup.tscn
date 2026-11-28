@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://whdtoijov1so" path="res://Scripts/occilator.gd" id="3_q6vwc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d0tey"]
-radius = 6.0827627
+radius = 17.0
 
 [node name="PlasmaGunPickup" type="Area2D" unique_id=1816067572]
 collision_layer = 16
@@ -20,5 +20,6 @@ metadata/_custom_type_script = "uid://cnrub5aht5y2k"
 shape = SubResource("CircleShape2D_d0tey")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1016221813]
+scale = Vector2(3, 3)
 texture = ExtResource("2_7ucgb")
 script = ExtResource("3_q6vwc")

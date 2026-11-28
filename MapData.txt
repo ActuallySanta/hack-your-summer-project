@@ -981,7 +981,7 @@ $ln;Demo Level;NewMap
 [11,9,0]
 1,0,-1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/escape_pods_in.tscn
 [12,9,0]
-0,0,1,0|f200ff,,,,|0|Scenes/Rooms/Ship Internals/station_auto_pilot_in.tscn
+0,0,1,0|f200ff,,,,|5|Scenes/Rooms/Ship Internals/station_auto_pilot_in.tscn
 [44,-16,0]
 -1,0,0,0|ffedc8,,,,||
 [45,-16,0]

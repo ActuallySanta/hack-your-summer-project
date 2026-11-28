@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ba6450qhwuqee" path="res://Scenes/Components/break_ables.tscn" id="5_hvh47"]
 [ext_resource type="PackedScene" uid="uid://bnpsyl86ggbjm" path="res://Scenes/Pickups/health_extender.tscn" id="6_uvxu1"]
 [ext_resource type="PackedScene" uid="uid://6j22xuxo3foc" path="res://Scenes/Pickups/plasma_gun_pickup.tscn" id="8_pmb8q"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="9_qpaqg"]
 
 [node name="ArmoryCQ" type="Node2D" unique_id=1922806432]
 
@@ -40,8 +41,14 @@ tile_map_data = PackedByteArray("AAArAAMAAAAAAAIAAAArAAQAAAAAAAIAAAArAAUAAAAAAAI
 destroy_neighbors = true
 
 [node name="HealthExtender" parent="." unique_id=545634817 instance=ExtResource("6_uvxu1")]
-position = Vector2(408, 255)
+position = Vector2(307, 331)
 
 [node name="PlasmaGunPickup" parent="." unique_id=1816067572 instance=ExtResource("8_pmb8q")]
 position = Vector2(1438, 252)
-scale = Vector2(3, 3)
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("9_qpaqg")]
+offset_left = 221.0
+offset_top = 224.0
+offset_right = 436.0
+offset_bottom = 286.0
+placeholder_text = "Move the health pickup to be in a wall"
