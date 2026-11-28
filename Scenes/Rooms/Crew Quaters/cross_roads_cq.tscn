@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://usl0ryav6sdi" path="res://Scenes/Components/door_blocker.tscn" id="10_pl51a"]
 [ext_resource type="PackedScene" uid="uid://b0fyg7kdjcyou" path="res://Scenes/Enemies/repair_drone.tscn" id="11_a2d5l"]
 [ext_resource type="PackedScene" uid="uid://41tgjv6lxsko" path="res://Scenes/Enemies/melee_enemy.tscn" id="12_jaggr"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="13_jaggr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jaggr"]
 
@@ -105,3 +106,17 @@ speed = 200.0
 
 [node name="Melee Enemy" parent="." unique_id=1835408748 instance=ExtResource("12_jaggr")]
 position = Vector2(1711, 3301)
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("13_jaggr")]
+offset_left = 1764.0
+offset_top = 3519.0
+offset_right = 1979.0
+offset_bottom = 3581.0
+placeholder_text = "Mushrooms can be damaged by floor slam"
+
+[node name="DeveloperNote2" parent="." unique_id=28704797 instance=ExtResource("13_jaggr")]
+offset_left = 607.0
+offset_top = 338.0
+offset_right = 822.0
+offset_bottom = 400.0
+placeholder_text = "Adjust to be fetched by a floor slam"

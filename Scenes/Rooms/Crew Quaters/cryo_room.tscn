@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c23c0urqh5mm5" path="res://Scenes/Components/ScaledTileMap.tscn" id="7_htoce"]
 [ext_resource type="TileSet" uid="uid://c5sbhtb73awsk" path="res://Tileset/EvironmentalNoneDamage.tres" id="8_yjv87"]
 [ext_resource type="Script" uid="uid://cdgswdrfivuin" path="res://Scripts/EnvironmentalHazards/moving_platform.gd" id="9_yjv87"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="10_g1vkq"]
 
 [node name="CryoRoom" type="Node2D" unique_id=1425201056]
 
@@ -51,3 +52,10 @@ metadata/_custom_type_script = "uid://6f15nb6r34b0"
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAACAAAAAAABAAEAAAAAAAEAAAADAAEAAAAAAAEAAAA=")
 tile_set = ExtResource("8_yjv87")
 script = ExtResource("9_yjv87")
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("10_g1vkq")]
+offset_left = 1625.0
+offset_top = 206.0
+offset_right = 1840.0
+offset_bottom = 376.0
+placeholder_text = "Don't know how but a total rework of this room is recommended. Probably a battle room rather than an explor room"

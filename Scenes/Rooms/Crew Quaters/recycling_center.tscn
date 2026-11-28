@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://6f15nb6r34b0" path="res://Scripts/EnvironmentalHazards/path.gd" id="11_id4x0"]
 [ext_resource type="TileSet" uid="uid://c5sbhtb73awsk" path="res://Tileset/EvironmentalNoneDamage.tres" id="12_wqrdn"]
 [ext_resource type="Script" uid="uid://cdgswdrfivuin" path="res://Scripts/EnvironmentalHazards/moving_platform.gd" id="13_5d38x"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="14_v4eek"]
 
 [node name="RecyclingCenter" type="Node2D" unique_id=1345596271]
 
@@ -124,3 +125,24 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAACAAA
 tile_set = ExtResource("12_wqrdn")
 script = ExtResource("13_5d38x")
 teleport_speed = 4000.0
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("14_v4eek")]
+offset_left = 770.0
+offset_top = 972.0
+offset_right = 985.0
+offset_bottom = 1115.0
+placeholder_text = "Complete rework: Platforms move left -> Right down here with sewage being dropped from above."
+
+[node name="DeveloperNote2" parent="." unique_id=738697027 instance=ExtResource("14_v4eek")]
+offset_left = 1978.0
+offset_top = 354.0
+offset_right = 2193.0
+offset_bottom = 470.0
+placeholder_text = "This part remains the same, except the elevator goes up an additional floor."
+
+[node name="DeveloperNote3" parent="." unique_id=1283990506 instance=ExtResource("14_v4eek")]
+offset_left = 2317.0
+offset_top = 1007.0
+offset_right = 2532.0
+offset_bottom = 1231.0
+placeholder_text = "Also the elevator ride up needs to change to be a few rows of  stuff going up with some things in the way, so going up means you have to jump between the platforms and fight to go up"

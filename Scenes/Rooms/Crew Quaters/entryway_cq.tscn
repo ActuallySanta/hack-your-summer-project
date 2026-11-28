@@ -102,7 +102,7 @@ scale = Vector2(1.1, 1.1)
 
 [node name="DifficultySelector" type="Node2D" parent="." unique_id=1322738998]
 script = ExtResource("12_mphvs")
-difficulty = Array[int]([2, 3])
+difficulty = Array[int]([1, 2, 3])
 metadata/_custom_type_script = "uid://bhji22p8wcn21"
 
 [node name="Path" type="Node2D" parent="DifficultySelector" unique_id=1281024964]

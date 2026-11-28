@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c23c0urqh5mm5" path="res://Scenes/Components/ScaledTileMap.tscn" id="3_ifaib"]
 [ext_resource type="TileSet" uid="uid://b0n86hn6rv2od" path="res://Tileset/CrewQuarters.tres" id="4_ifaib"]
 [ext_resource type="PackedScene" uid="uid://bnpsyl86ggbjm" path="res://Scenes/Pickups/health_extender.tscn" id="5_ryqu6"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="7_4alvt"]
 
 [node name="ShowersCQ" type="Node2D" unique_id=966531628]
 
@@ -29,3 +30,10 @@ tile_map_data = PackedByteArray("AAABAAgAAQAEAAAAABAAAAgAAQAFAAAAABABAAkAAQAEAAE
 
 [node name="HealthExtender" parent="." unique_id=545634817 instance=ExtResource("5_ryqu6")]
 position = Vector2(166, 458)
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("7_4alvt")]
+offset_left = 470.0
+offset_top = 410.0
+offset_right = 685.0
+offset_bottom = 499.0
+placeholder_text = "This room will be replaced with the dropping item"

@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://41tgjv6lxsko" path="res://Scenes/Enemies/melee_enemy.tscn" id="12_tpdop"]
 [ext_resource type="PackedScene" uid="uid://usl0ryav6sdi" path="res://Scenes/Components/door_blocker.tscn" id="13_30iq7"]
 [ext_resource type="PackedScene" uid="uid://b0fyg7kdjcyou" path="res://Scenes/Enemies/repair_drone.tscn" id="14_30iq7"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="15_50jfc"]
 
 [node name="SewageTreatmentPlantCQ" type="Node2D" unique_id=411595504]
 
@@ -84,7 +85,6 @@ stun_time = 10.0
 
 [node name="RepairDrone2" parent="Node2D2" unique_id=1111299553 instance=ExtResource("14_30iq7")]
 position = Vector2(720, 769)
-start_direction = "UR"
 speed = 400.0
 stun_time = 10.0
 
@@ -135,3 +135,17 @@ position = Vector2(25, 983)
 
 [node name="DoorBlocker3" parent="." unique_id=435069061 instance=ExtResource("13_30iq7")]
 position = Vector2(1116, 453)
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("15_50jfc")]
+offset_left = 1732.0
+offset_top = 1153.0
+offset_right = 1947.0
+offset_bottom = 1242.0
+placeholder_text = "Breakable floor into next area. Once broken, is saved "
+
+[node name="DeveloperNote2" parent="." unique_id=1297423757 instance=ExtResource("15_50jfc")]
+offset_left = 2525.0
+offset_top = 1003.0
+offset_right = 2740.0
+offset_bottom = 1092.0
+placeholder_text = "These two vertical shafts use moving platforms, that move up"

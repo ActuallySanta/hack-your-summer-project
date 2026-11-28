@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://41tgjv6lxsko" path="res://Scenes/Enemies/melee_enemy.tscn" id="5_ijmad"]
 [ext_resource type="TileSet" uid="uid://b0n86hn6rv2od" path="res://Tileset/CrewQuarters.tres" id="6_gbkk3"]
 [ext_resource type="PackedScene" uid="uid://6jbhsdtefk1p" path="res://Scenes/Components/door_tile_map_layer.tscn" id="7_gbkk3"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="9_javb0"]
 
 [node name="StorageCQ" type="Node2D" unique_id=77115801]
 
@@ -45,3 +46,11 @@ position = Vector2(1472, 474)
 
 [node name="DoorTileMapLayer" parent="." unique_id=197313074 instance=ExtResource("7_gbkk3")]
 tile_map_data = PackedByteArray("AAABAAgAAQAEAAAAABAAAAgAAQAFAAAAABABAAkAAQAEAAEAABAAAAkAAQAFAAEAABABAAoAAQAEAAIAABAAAAoAAQAFAAIAABA=")
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("9_javb0")]
+offset_left = 890.0
+offset_top = 288.0
+offset_right = 1105.0
+offset_bottom = 431.0
+placeholder_text = "Put more enemies in here along the ceiling
+Floor also needs to be shifted to make things more interesting"

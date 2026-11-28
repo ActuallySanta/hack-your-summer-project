@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dpls5hv23md53" path="res://Scenes/Components/small_access_door.tscn" id="11_0duyg"]
 [ext_resource type="Script" uid="uid://bwg3jvu3db8xy" path="res://Scripts/Level Elements/door_trigger.gd" id="11_6geur"]
 [ext_resource type="PackedScene" uid="uid://scnrv60doh5o" path="res://Scenes/Components/down_vertical_room_transistion_tool.tscn" id="12_sywyk"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="13_sywyk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sywyk"]
 size = Vector2(36, 288)
@@ -104,5 +105,12 @@ doors_to_open = [NodePath("../LockedAccessDoor")]
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2055823290]
 position = Vector2(447, 472)
 shape = SubResource("RectangleShape2D_u8wem")
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("13_sywyk")]
+offset_left = 448.0
+offset_top = 307.0
+offset_right = 663.0
+offset_bottom = 342.0
+placeholder_text = "This room is perfect as is"
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

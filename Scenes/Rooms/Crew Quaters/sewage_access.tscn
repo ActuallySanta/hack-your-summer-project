@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ba6450qhwuqee" path="res://Scenes/Components/break_ables.tscn" id="6_gsers"]
 [ext_resource type="PackedScene" uid="uid://c57qdtweo2yu6" path="res://Scenes/Components/up_vertical_room_transition_tool.tscn" id="6_lxcl8"]
 [ext_resource type="Script" uid="uid://bolhkxg50t11x" path="res://Scripts/Animation/tile_map_layer_hider.gd" id="8_3v3aa"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="9_3v3aa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bpmhk"]
 size = Vector2(188, 150)
@@ -59,3 +60,10 @@ script = ExtResource("5_lmuun")
 start_brightness = 0.5
 end_brightness = 0.1
 occilations_per_second = 0.25
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("9_3v3aa")]
+offset_left = 883.0
+offset_top = 577.0
+offset_right = 1098.0
+offset_bottom = 693.0
+placeholder_text = "This exit is getting replaced with the one in the next room, it can be removed."

@@ -11,6 +11,7 @@
 [ext_resource type="TileSet" uid="uid://c5sbhtb73awsk" path="res://Tileset/EvironmentalNoneDamage.tres" id="8_gtvbs"]
 [ext_resource type="PackedScene" uid="uid://b0fyg7kdjcyou" path="res://Scenes/Enemies/repair_drone.tscn" id="10_gtvbs"]
 [ext_resource type="PackedScene" uid="uid://usl0ryav6sdi" path="res://Scenes/Components/door_blocker.tscn" id="11_2sd5a"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="12_jjmbq"]
 
 [node name="ShowerAccessCQ" type="Node2D" unique_id=443880543]
 
@@ -84,7 +85,15 @@ position = Vector2(828, 287)
 mass = 0.001
 start_direction = "UL"
 speed = 200.0
-stun_time = 1.0
 
 [node name="DoorBlocker" parent="." unique_id=1139906443 instance=ExtResource("11_2sd5a")]
 position = Vector2(29, 455)
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("12_jjmbq")]
+offset_left = 1121.0
+offset_top = 321.0
+offset_right = 1336.0
+offset_bottom = 572.0
+placeholder_text = "This room connects with the one below it, with a breakable floor sperating left and right.
+
+The player comes up from the right, gets the item in the right room, and exits left."
