@@ -17,6 +17,7 @@ var _path : Path
 var _timer : SmartTimer
 var _player : Node2D
 var _min_time : float
+var _old_move_speed : float
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -50,10 +51,11 @@ func enable_repairing() -> void:
 	repair_node.can_repair = true
 
 func on_repair_start() -> void:
-	print("start repairs...")
+	visuals.run_repair_visual_sequence()
+	_timer.pause()
 
 func on_repair_fail() -> void:
-	print("failed")
+	_timer.unpause()
 
 func on_repair_success() -> void:
 	health_component.max_out()
@@ -64,7 +66,7 @@ func on_repair_success() -> void:
 
 func spawn_mine_task() -> void:
 	if _path == null: return
-	var old_speed := _path.node_speed
+	_old_move_speed = _path.node_speed
 	_path.node_speed = 0
 	_timer.pause()
 	
@@ -75,7 +77,7 @@ func spawn_mine_task() -> void:
 	
 	await get_tree().create_timer( 1.0 ).timeout
 	
-	_path.node_speed = old_speed
+	_path.node_speed = _old_move_speed
 	var new_time = randf_range(_min_time, spawn_time_in_seconds)
 	_timer.start( new_time )
 

@@ -5,6 +5,7 @@ extends Node2D
 @onready var body = $Flasher/Body
 @onready var eye = $Flasher/Eye
 @onready var panel = $Panel
+@onready var repairs = $Repairs
 
 var _heavy_damage : bool
 var _do_falling : bool
@@ -24,6 +25,15 @@ func _animate_panel() -> void:
 	panel.play("PanelFall")
 	await panel.animation_finished
 	_do_falling = true
+
+func run_repair_visual_sequence() -> void:
+	repairs.visible = true
+	repairs.play("Repair")
+	repairs.animation_finished.connect( repair_visual_close )
+
+func repair_visual_close() -> void:
+	switch_to_healed()
+	repairs.visible = false
 
 func switch_to_healed() -> void:
 	_heavy_damage = false

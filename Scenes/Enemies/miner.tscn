@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c744kphkhs1tv" path="res://Scenes/Components/flasher.tscn" id="3_ngnoe"]
 [ext_resource type="Script" uid="uid://p46g50v8y7y4" path="res://Scripts/Combat/Healths/robot_health_component.gd" id="6_6tgu0"]
 [ext_resource type="Script" uid="uid://dhgcprjrtfobr" path="res://Scripts/Combat/hurtbox.gd" id="7_n3qvy"]
+[ext_resource type="Texture2D" uid="uid://cga8cnfbqgpf4" path="res://Sprites/Characters/Enemy SpriteSheets/Miner/Miner_Repair.png" id="8_ug7bk"]
 [ext_resource type="Script" uid="uid://b51qvd5s4veat" path="res://Scripts/Level Elements/spawner.gd" id="9_q0q0e"]
 [ext_resource type="PackedScene" uid="uid://ubb50nvnsfg8" path="res://Scenes/Enemies/mines.tscn" id="10_yprqx"]
 [ext_resource type="Script" uid="uid://42wdk8m1e0ck" path="res://Scripts/Enemies/enemy_components/repair_node.gd" id="11_wwohx"]
@@ -79,6 +80,77 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_dfa8n"]
+atlas = ExtResource("8_ug7bk")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c784m"]
+atlas = ExtResource("8_ug7bk")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3t5x"]
+atlas = ExtResource("8_ug7bk")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgpf0"]
+atlas = ExtResource("8_ug7bk")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvcwg"]
+atlas = ExtResource("8_ug7bk")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dcsc"]
+atlas = ExtResource("8_ug7bk")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1ja4"]
+atlas = ExtResource("8_ug7bk")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8dqa"]
+atlas = ExtResource("8_ug7bk")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6pdbq"]
+atlas = ExtResource("8_ug7bk")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s0t5a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dfa8n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c784m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e3t5x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgpf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jvcwg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dcsc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1ja4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8dqa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6pdbq")
+}],
+"loop": 0,
+"name": &"Repair",
+"speed": 10.0
+}]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_bpmhk"]
 radius = 380.00525
 
@@ -117,6 +189,13 @@ position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_bpmhk")
 animation = &"PanelFall"
 
+[node name="Repairs" type="AnimatedSprite2D" parent="VisualManager" unique_id=399216555]
+visible = false
+sprite_frames = SubResource("SpriteFrames_s0t5a")
+animation = &"Repair"
+frame = 8
+frame_progress = 1.0
+
 [node name="RoboHealth" type="Node2D" parent="." unique_id=1317024677]
 script = ExtResource("6_6tgu0")
 destroy_on_death = true
@@ -152,7 +231,7 @@ metadata/_custom_type_script = "uid://b51qvd5s4veat"
 
 [node name="RepairNode" type="Node2D" parent="." unique_id=1323994081 groups=["Repairable"]]
 script = ExtResource("11_wwohx")
-repair_timer = 0.01
+repair_timer = 0.8
 start_repair_state = false
 destroy_on_completion = false
 metadata/_custom_type_script = "uid://42wdk8m1e0ck"
