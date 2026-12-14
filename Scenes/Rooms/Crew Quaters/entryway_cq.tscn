@@ -20,8 +20,6 @@
 
 [node name="EntrywayCQ" type="Node2D" unique_id=1502829557]
 
-[node name="RoomInstance" parent="." unique_id=60286276 instance=ExtResource("1_d8mms")]
-
 [node name="Background2" parent="." unique_id=1411061257 instance=ExtResource("2_x4nba")]
 position = Vector2(2304, 672)
 region_rect = Rect2(0, 0, 4608, 1344)
@@ -138,3 +136,5 @@ offset_top = 258.0
 offset_right = 3078.0
 offset_bottom = 320.0
 placeholder_text = "This jump should be doable with the Drill"
+
+[node name="RoomInstance" parent="." unique_id=717071100 instance=ExtResource("1_d8mms")]

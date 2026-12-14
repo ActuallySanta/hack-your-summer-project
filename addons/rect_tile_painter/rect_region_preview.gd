@@ -16,7 +16,7 @@ const GUTTER_TOP := 15.0
 const HEADER := 17.0
 const FOOTER := 15.0
 
-## Longest prefix wins, so the "Small ..." entries must come before "Corner".
+## Longest prefix wins, so the longer names must come before their prefixes.
 const ABBREVIATIONS: Dictionary[String, String] = {
 	"Vertical Column": "Col",
 	"Horizontal Bar": "Bar",
@@ -27,6 +27,7 @@ const ABBREVIATIONS: Dictionary[String, String] = {
 	"Small Cross": "S-X",
 	"Big Tee": "B-Tee",
 	"Step Corner": "StepC",
+	"Thick Step": "TStep",
 	"Step": "Step",
 	"Corner": "Cnr",
 	"Edge": "Edge",
@@ -35,7 +36,7 @@ const ABBREVIATIONS: Dictionary[String, String] = {
 var source: TileSetAtlasSource = null
 var source_id := 0
 var region_origin := Vector2i.ZERO
-var terrain := false
+var region_size := RectTileLayout.DEFAULT_SIZE
 
 
 func _init() -> void:
@@ -48,24 +49,24 @@ func configure(
 	new_source: TileSetAtlasSource,
 	new_source_id: int,
 	new_origin: Vector2i,
-	new_terrain: bool
+	new_size: int
 ) -> void:
 	source = new_source
 	source_id = new_source_id
 	region_origin = new_origin
-	terrain = new_terrain
+	region_size = new_size
 
-	var region := RectTileLayout.region_size(terrain)
+	var extent := RectTileLayout.extent(region_size)
 	custom_minimum_size = Vector2(
-		PAD * 2.0 + GUTTER_LEFT + region.x * TILE_PX,
-		PAD * 2.0 + HEADER + GUTTER_TOP + region.y * TILE_PX + FOOTER
+		PAD * 2.0 + GUTTER_LEFT + extent.x * TILE_PX,
+		PAD * 2.0 + HEADER + GUTTER_TOP + extent.y * TILE_PX + FOOTER
 	)
 	queue_redraw()
 
 
 func _draw() -> void:
-	var region := RectTileLayout.region_size(terrain)
-	var names := RectTileLayout.names_by_offset(terrain)
+	var extent := RectTileLayout.extent(region_size)
+	var names := RectTileLayout.pieces_by_offset(region_size)
 	var font := get_theme_default_font()
 
 	var dim := Color(1, 1, 1, 0.45)
@@ -74,12 +75,12 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.09, 0.10, 0.13, 0.97), true)
 	draw_rect(Rect2(Vector2.ZERO, size), Color(1, 1, 1, 0.12), false, 1.0)
 
-	var mode_text := "Terrain 6x6" if terrain else "Basic 4x4"
 	draw_string(
 		font,
 		Vector2(PAD, PAD + 11.0),
-		"%s  ·  source %d  ·  %s to %s" % [
-			mode_text, source_id, region_origin, region_origin + region - Vector2i.ONE
+		"%s layout  ·  source %d  ·  %s to %s" % [
+			RectTileLayout.SIZE_LABELS[region_size], source_id, region_origin,
+			region_origin + extent - Vector2i.ONE
 		],
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(1, 1, 1, 0.85)
 	)
@@ -87,7 +88,7 @@ func _draw() -> void:
 	var grid_origin := Vector2(PAD + GUTTER_LEFT, PAD + HEADER + GUTTER_TOP)
 	var missing := 0
 
-	for column in region.x:
+	for column in extent.x:
 		draw_string(
 			font,
 			Vector2(grid_origin.x + column * TILE_PX + 2.0, grid_origin.y - 4.0),
@@ -95,7 +96,7 @@ func _draw() -> void:
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 9, dim
 		)
 
-	for row in region.y:
+	for row in extent.y:
 		draw_string(
 			font,
 			Vector2(PAD, grid_origin.y + row * TILE_PX + TILE_PX * 0.5 + 3.0),
@@ -103,7 +104,7 @@ func _draw() -> void:
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 9, dim
 		)
 
-		for column in region.x:
+		for column in extent.x:
 			var offset := Vector2i(column, row)
 			var coords := region_origin + offset
 			var cell := Rect2(grid_origin + Vector2(column, row) * TILE_PX, Vector2(TILE_PX, TILE_PX))
@@ -111,10 +112,9 @@ func _draw() -> void:
 			var exists := source != null and source.texture != null and source.has_tile(coords)
 			if exists:
 				draw_texture_rect_region(source.texture, cell, Rect2(source.get_tile_texture_region(coords)))
-			else:
+			elif names.has(offset):
 				draw_rect(cell, Color(0.55, 0.16, 0.16, 0.35), true)
-				if names.has(offset):
-					missing += 1
+				missing += 1
 
 			draw_rect(cell, grid_line, false, 1.0)
 
@@ -127,7 +127,7 @@ func _draw() -> void:
 			draw_string(font, cell.position + Vector2(2.0, TILE_PX - 4.0), label,
 				HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 1, 1, 0.92))
 
-	var footer_y := grid_origin.y + region.y * TILE_PX + 11.0
+	var footer_y := grid_origin.y + extent.y * TILE_PX + 11.0
 	if missing > 0:
 		draw_string(
 			font,

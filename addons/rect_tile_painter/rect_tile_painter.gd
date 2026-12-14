@@ -1,50 +1,54 @@
 @tool
 extends EditorPlugin
 
-## Rect Tile Painter -- editor-only click-and-drag rectangle painting for
-## TileMapLayer nodes.
+## Rect Tile Painter -- editor-only drag painting of a region's terrain pieces on a TileMapLayer.
 ##
-## Select any TileMapLayer, flip "Rect Paint" on in the 2D viewport toolbar,
-## then drag a box.
+## Select any TileMapLayer, flip "Rect Paint" on in the 2D viewport toolbar, then drag. Rect drags out
+## a room, Path lays a hall through every tile it crosses, and the right button erases. Every cell's
+## piece is worked out from what it's joined to (see rect_grid.gd), and the drag draws live, so what
+## you see while dragging is what you get.
 ##
-## Two modes share one region origin:
+##   Hard -- rooms and halls come out exactly as drawn: tiles only join where a drag crosses between
+##     them, so a room drawn beside another keeps its wall.
+##   Soft -- every stroke merges into the region's tiles it touches, so overlapping and touching
+##     drags come out as one shape with as few walls as possible.
 ##
-##   Sum OFF -- the original behaviour. The plugin walks every cell in the box,
-##     asks RectTileLayout which named piece belongs there, looks that name up
-##     in the dictionary, and offsets it by the 4x4 region origin. Each drag
-##     stamps a raw rectangle over whatever was there.
-##
-##   Sum ON -- the box is a boolean op on a shape instead. The plugin reads
-##     back every cell around the drag that already belongs to this region,
-##     unions (LMB) or subtracts (RMB) the box, and re-picks tiles for the
-##     whole affected area out of a 6x6 region whose top-left 4x4 is the same
-##     block basic mode uses. Overlapping drags merge into one chunk of
-##     terrain instead of stacking.
-##
-## Toggle it off and the TileMapLayer edits exactly like it always did -- the
-## plugin stops consuming viewport input entirely.
+## Toggle it off and the TileMapLayer edits exactly like it always did -- the plugin stops consuming
+## viewport input entirely.
 
 const RectPaintToolbar := preload("res://addons/rect_tile_painter/rect_paint_toolbar.gd")
+const RectGrid := preload("res://addons/rect_tile_painter/rect_grid.gd")
 
-## Region choice belongs to the TILESET, not the layer -- every TileMapLayer
-## sharing a tileset should share the setting. Keyed by tileset resource path.
+## Region choice belongs to the TILESET, not the layer -- every TileMapLayer sharing a tileset shares
+## the setting. Keyed by tileset resource path.
 const SETTINGS_PATH := "res://addons/rect_tile_painter/tileset_regions.cfg"
 
-## Shared latch so this and the pipe path painter can't both swallow the same
-## drag. Whichever tool is switched on last owns the viewport.
+## Shared latch so this and Smart Draw can't both swallow the same drag. Whichever tool is switched
+## on last owns the viewport.
 const ACTIVE_TOOL_META := "tile_paint_active_tool"
 const TOOL_ID := "rect_paint"
+
+const PAINT_COLOR := Color(0.38, 0.78, 1.0)
+const ERASE_COLOR := Color(1.0, 0.42, 0.38)
 
 var _layer: TileMapLayer = null
 var _toolbar: RectPaintToolbar = null
 var _settings := ConfigFile.new()
 
-var _dragging := false
-var _erasing := false
-var _start_cell := Vector2i.ZERO
-var _end_cell := Vector2i.ZERO
 var _hover_cell := Vector2i.ZERO
 var _has_hover := false
+
+# The drag in progress, if _stroke_button isn't MOUSE_BUTTON_NONE.
+var _stroke_button: MouseButton = MOUSE_BUTTON_NONE
+var _stroke_is_rect := true
+var _stroke_cells: Array[Vector2i] = [] # The path so far, or the rectangle's two corners
+var _last_position := Vector2.ZERO # In cells
+var _grid_before: RectGrid
+var _tiles_before: Dictionary[Vector2i, Array] = {}
+var _data_before := PackedByteArray()
+var _changed := {} # Cells the drag has changed so far
+var _missing := {}
+var _substituted := {}
 
 
 func _enter_tree() -> void:
@@ -61,6 +65,7 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
+	_cancel_stroke()
 	if _toolbar != null:
 		remove_control_from_container(CONTAINER_CANVAS_EDITOR_MENU, _toolbar)
 		_toolbar.queue_free()
@@ -76,7 +81,7 @@ func _handles(object: Object) -> bool:
 
 
 func _edit(object: Object) -> void:
-	_cancel_drag()
+	_cancel_stroke()
 	_layer = object as TileMapLayer
 	_load_region_for_layer()
 	_load_presets_for_layer()
@@ -87,7 +92,7 @@ func _make_visible(visible: bool) -> void:
 	if _toolbar != null:
 		_toolbar.visible = visible
 	if not visible:
-		_cancel_drag()
+		_cancel_stroke()
 		_has_hover = false
 		_layer = null
 
@@ -95,211 +100,199 @@ func _make_visible(visible: bool) -> void:
 #region Input
 
 func _forward_canvas_gui_input(event: InputEvent) -> bool:
-	if not _owns_viewport():
+	if not _owns_viewport() or _layer.tile_set == null:
+		_cancel_stroke()
 		return false
-	if _layer.tile_set == null:
-		return false
 
-	if event is InputEventMouseButton:
-		return _handle_mouse_button(event as InputEventMouseButton)
+	var mouse := event as InputEventMouse
+	if mouse:
+		_set_hover(Vector2i(_to_cells(mouse.position).floor()))
 
-	if event is InputEventMouseMotion:
-		return _handle_mouse_motion(event as InputEventMouseMotion)
+	var motion := event as InputEventMouseMotion
+	if motion:
+		if _stroke_button == MOUSE_BUTTON_NONE:
+			# Let other tools see it, so panning and the rest of the editor still feel normal.
+			return false
+		# The button came up somewhere we didn't hear about, like outside the editor window.
+		var mask := MOUSE_BUTTON_MASK_LEFT if _stroke_button == MOUSE_BUTTON_LEFT else MOUSE_BUTTON_MASK_RIGHT
+		if not motion.button_mask & mask:
+			_end_stroke()
+			return false
+		_extend_stroke(_to_cells(motion.position))
+		return true
 
-	if event is InputEventKey and _dragging:
-		var key := event as InputEventKey
-		if key.pressed and key.keycode == KEY_ESCAPE:
-			_cancel_drag()
-			return true
+	var button := event as InputEventMouseButton
+	if button and (button.button_index == MOUSE_BUTTON_LEFT or button.button_index == MOUSE_BUTTON_RIGHT):
+		if button.pressed:
+			if button.button_index == _stroke_button:
+				# A second press without a release means the release got lost, so that drag is done.
+				_end_stroke()
+			elif _stroke_button != MOUSE_BUTTON_NONE:
+				# The other button pressed mid-drag cancels it.
+				_cancel_stroke()
+				return true
+			_begin_stroke(button.button_index, button.shift_pressed, _to_cells(button.position))
+		elif button.button_index == _stroke_button:
+			_end_stroke()
+		return true
+
+	var key := event as InputEventKey
+	if key and key.pressed and key.keycode == KEY_ESCAPE and _stroke_button != MOUSE_BUTTON_NONE:
+		_cancel_stroke()
+		return true
 
 	return false
 
 
-func _handle_mouse_button(event: InputEventMouseButton) -> bool:
-	var is_paint := event.button_index == MOUSE_BUTTON_LEFT
-	var is_erase := event.button_index == MOUSE_BUTTON_RIGHT
-	if not is_paint and not is_erase:
-		return false
+func _layer_to_viewport() -> Transform2D:
+	return _layer.get_viewport_transform() * _layer.get_global_transform()
 
-	if event.pressed:
-		if _dragging:
-			# Second button pressed mid-drag: treat as a cancel.
-			_cancel_drag()
-			return true
-		_dragging = true
-		_erasing = is_erase
-		_start_cell = _cell_at(event.position)
-		_end_cell = _start_cell
-		update_overlays()
-		return true
 
-	if not _dragging:
-		return false
-	# Only the button that started the drag can finish it.
-	if _erasing != is_erase:
-		return true
+## A position in the 2D viewport, in the layer's cells, so (2.5, 0.5) is the middle of cell (2, 0).
+func _to_cells(viewport_position: Vector2) -> Vector2:
+	var local := _layer_to_viewport().affine_inverse() * viewport_position
+	return local / Vector2(_layer.tile_set.tile_size)
 
-	_end_cell = _cell_at(event.position)
-	var rect := _current_rect()
-	var was_erasing := _erasing
-	_dragging = false
-	_apply_drag(rect, was_erasing)
+
+func _set_hover(cell: Vector2i) -> void:
+	if _has_hover and cell == _hover_cell:
+		return
+	_hover_cell = cell
+	_has_hover = true
 	update_overlays()
-	return true
-
-
-func _handle_mouse_motion(event: InputEventMouseMotion) -> bool:
-	var cell := _cell_at(event.position)
-
-	if _dragging:
-		if cell != _end_cell:
-			_end_cell = cell
-			update_overlays()
-		return true
-
-	# Not dragging: keep a 1x1 cursor on screen but let other tools see the
-	# event, so panning and the rest of the editor still feel normal.
-	if not _has_hover or cell != _hover_cell:
-		_hover_cell = cell
-		_has_hover = true
-		update_overlays()
-	return false
 
 #endregion
 
 
-#region Painting
+#region Strokes
 
-func _apply_drag(rect: Rect2i, erase: bool) -> void:
-	if _layer == null or rect.size.x <= 0 or rect.size.y <= 0:
-		return
-	if _toolbar.summation_enabled:
-		_apply_terrain(rect, erase)
+func _begin_stroke(button: MouseButton, use_other_mode: bool, position: Vector2) -> void:
+	_stroke_button = button
+	_stroke_is_rect = _toolbar.rect_mode != use_other_mode
+	var cell := Vector2i(position.floor())
+	_stroke_cells = [cell]
+	if _stroke_is_rect:
+		_stroke_cells.append(cell)
+	_last_position = position
+
+	_grid_before = RectGrid.new()
+	_grid_before.read_layer(_layer, _toolbar.source_id, _toolbar.region_origin, _toolbar.region_size)
+	_tiles_before.clear()
+	for used_cell in _layer.get_used_cells():
+		_tiles_before[used_cell] = [
+			_layer.get_cell_source_id(used_cell),
+			_layer.get_cell_atlas_coords(used_cell),
+			_layer.get_cell_alternative_tile(used_cell),
+		]
+	_data_before = _layer.tile_map_data
+	_changed.clear()
+	_update_stroke()
+
+
+func _extend_stroke(position: Vector2) -> void:
+	var old_cells := _stroke_cells.duplicate()
+	if _stroke_is_rect:
+		_stroke_cells[1] = Vector2i(position.floor())
 	else:
-		_apply_rect(rect, erase)
+		RectGrid.extend_path(_stroke_cells, _last_position, position)
+	_last_position = position
+	if _stroke_cells != old_cells:
+		_update_stroke()
 
 
-## Basic mode: stamp the rect, one tile per cell, straight off the shape of
-## the rect itself.
-func _apply_rect(rect: Rect2i, erase: bool) -> void:
-	var before := _layer.tile_map_data
-	var source_id := _toolbar.source_id
-	var origin := _toolbar.region_origin
+## Draws the layer as it will look if the drag ends here. Each update starts over from the layer as
+## it was before the drag, so shrinking a rectangle or backing up a path puts the old tiles back.
+func _update_stroke() -> void:
+	var stroke := _get_stroke_cells()
+	var erasing := _stroke_button == MOUSE_BUTTON_RIGHT
+	var soft := not _toolbar.hard_mode
+	_missing.clear()
+	_substituted.clear()
+
+	var grid := _grid_before.copy()
+	if erasing:
+		# Soft edits the region's shape, so it leaves other tiles alone. Hard clears what's there.
+		grid.erase(stroke, soft)
+	elif _stroke_is_rect:
+		grid.add_rect(RectGrid.get_rect(_stroke_cells[0], _stroke_cells[1]), soft)
+	else:
+		grid.add_path(_stroke_cells, soft)
+
+	# Cells changed last time get redrawn in case they're back to normal.
+	var to_draw := _changed
+	for cell in stroke:
+		for y in range(-RectGrid.REDRAW_MARGIN, RectGrid.REDRAW_MARGIN + 1):
+			for x in range(-RectGrid.REDRAW_MARGIN, RectGrid.REDRAW_MARGIN + 1):
+				to_draw[cell + Vector2i(x, y)] = true
+
 	var forced := _toolbar.forced_tile_name
-	var missing: Array[String] = []
-	var substituted: Array[String] = []
-
-	for row in rect.size.y:
-		for column in rect.size.x:
-			var cell := rect.position + Vector2i(column, row)
-
-			if erase:
-				_layer.erase_cell(cell)
-				continue
-
-			var tile_name := forced
-			if tile_name.is_empty():
-				tile_name = RectTileLayout.tile_name_at(column, row, rect.size.x, rect.size.y)
-
-			_paint_cell(cell, tile_name, source_id, origin, missing, substituted)
-
-	_commit(before, "Rect Tile Erase" if erase else "Rect Tile Paint", missing, substituted)
-
-
-## Summation mode: union or subtract the rect into whatever is already there,
-## then re-pick tiles for everything the change could have moved.
-func _apply_terrain(rect: Rect2i, subtract: bool) -> void:
-	var before := _layer.tile_map_data
-	var source_id := _toolbar.source_id
-	var origin := _toolbar.region_origin
-	var missing: Array[String] = []
-	var substituted: Array[String] = []
-
-	var terrain := RectTerrain.new()
-	terrain.read(
-		_layer,
-		source_id,
-		origin,
-		RectTileLayout.TERRAIN_REGION_SIZE,
-		rect.grow(RectTerrain.READ_MARGIN)
-	)
-	if subtract:
-		terrain.clear_rect(rect)
+	if forced.is_empty() or erasing:
+		_changed = grid.draw(
+			_layer, _toolbar.source_id, _toolbar.region_origin, _toolbar.region_size,
+			_tiles_before, to_draw, _missing, _substituted
+		)
 	else:
-		terrain.fill_rect(rect)
-
-	var affected := rect.grow(RectTerrain.RETILE_MARGIN)
-	for row in affected.size.y:
-		for column in affected.size.x:
-			var cell := affected.position + Vector2i(column, row)
-
-			if not terrain.is_filled(cell):
-				# Only ever clear cells this region put down. Anything else in
-				# the layer is somebody else's and stays put.
-				if terrain.was_owned(cell):
-					_layer.erase_cell(cell)
-				continue
-
-			_paint_cell(cell, terrain.tile_name(cell), source_id, origin, missing, substituted)
-
-	_commit(
-		before,
-		"Rect Terrain Subtract" if subtract else "Rect Terrain Add",
-		missing,
-		substituted
-	)
+		_changed = _draw_forced(forced, stroke, to_draw)
+	update_overlays()
 
 
-func _paint_cell(
-	cell: Vector2i,
-	tile_name: String,
-	source_id: int,
-	origin: Vector2i,
-	missing: Array[String],
-	substituted: Array[String]
-) -> void:
-	# Walk the piece's fallback chain rather than trusting the first coord, so
-	# a sheet that hasn't been extended with the newest pieces yet still paints
-	# the nearest thing it does have. Anything past the first entry is a
-	# SUBSTITUTION and gets reported -- a silent fallback just looks like the
-	# tool picking the wrong piece.
-	var chain := RectTileLayout.name_chain(tile_name)
-	for index in chain.size():
-		var candidate: String = chain[index]
-		var coords: Vector2i = origin + RectTileLayout.NAME_TO_TILE[candidate]
-		if not _tile_exists(source_id, coords):
-			continue
-		if index > 0 and not substituted.has(tile_name):
-			substituted.append(tile_name)
-		_layer.set_cell(cell, source_id, coords, 0)
+## The debug dropdown's flood: every cell of the stroke gets the one named tile, and everything the
+## last update touched goes back to how it was.
+func _draw_forced(piece: String, stroke: Array[Vector2i], to_draw: Dictionary) -> Dictionary:
+	var coords: Vector2i = _toolbar.region_origin + RectTileLayout.NAME_TO_TILE[piece]
+	var in_stroke := {}
+	for cell in stroke:
+		in_stroke[cell] = true
+	var changed := {}
+	for cell: Vector2i in to_draw:
+		var old_tile: Array = _tiles_before.get(cell, [])
+		var tile := [_toolbar.source_id, coords, 0] if in_stroke.has(cell) else old_tile
+		if tile.is_empty():
+			_layer.erase_cell(cell)
+		else:
+			_layer.set_cell(cell, tile[0], tile[1], tile[2])
+		if tile != old_tile:
+			changed[cell] = true
+	if not _tile_exists(_toolbar.source_id, coords):
+		_missing[piece] = true
+	return changed
+
+
+func _get_stroke_cells() -> Array[Vector2i]:
+	if not _stroke_is_rect:
+		return _stroke_cells
+	return RectGrid.rect_cells(RectGrid.get_rect(_stroke_cells[0], _stroke_cells[1]))
+
+
+func _end_stroke() -> void:
+	if _stroke_button == MOUSE_BUTTON_NONE:
 		return
+	var erasing := _stroke_button == MOUSE_BUTTON_RIGHT
+	_stroke_button = MOUSE_BUTTON_NONE
+	if not _changed.is_empty() and is_instance_valid(_layer):
+		var undo_redo := get_undo_redo()
+		var action := "%s %s" % [
+			"Erase" if erasing else ("Hard" if _toolbar.hard_mode else "Soft"),
+			"Rect Tiles" if _stroke_is_rect else "Path Tiles",
+		]
+		undo_redo.create_action(action, UndoRedo.MERGE_DISABLE, _layer)
+		undo_redo.add_do_property(_layer, &"tile_map_data", _layer.tile_map_data)
+		undo_redo.add_undo_property(_layer, &"tile_map_data", _data_before)
+		# The drag already drew the tiles, so the action only needs recording.
+		undo_redo.commit_action(false)
+	_changed.clear()
+	_report_problems()
+	update_overlays()
 
-	if not missing.has(tile_name):
-		missing.append(tile_name)
 
-
-## Roll the edit back, then let undo/redo re-apply it so Ctrl+Z works and the
-## scene is marked dirty properly.
-func _commit(
-	before: PackedByteArray,
-	action: String,
-	missing: Array[String],
-	substituted: Array[String]
-) -> void:
-	var after := _layer.tile_map_data
-	if after == before:
-		_report_problems(missing, substituted)
+func _cancel_stroke() -> void:
+	if _stroke_button == MOUSE_BUTTON_NONE:
 		return
-
-	_layer.tile_map_data = before
-
-	var undo_redo := get_undo_redo()
-	undo_redo.create_action(action, UndoRedo.MERGE_DISABLE, _layer)
-	undo_redo.add_do_property(_layer, "tile_map_data", after)
-	undo_redo.add_undo_property(_layer, "tile_map_data", before)
-	undo_redo.commit_action()
-
-	_report_problems(missing, substituted)
+	_stroke_button = MOUSE_BUTTON_NONE
+	if is_instance_valid(_layer):
+		_layer.tile_map_data = _data_before
+	_changed.clear()
+	update_overlays()
 
 
 func _tile_exists(source_id: int, coords: Vector2i) -> bool:
@@ -313,45 +306,41 @@ func _tile_exists(source_id: int, coords: Vector2i) -> bool:
 	return atlas.has_tile(coords)
 
 
-## Both lists mean "the tileset is missing a tile the layout points at". The
-## difference is only what happened next: a substituted cell got the fallback
-## piece, a missing one got nothing at all.
-func _report_problems(missing: Array[String], substituted: Array[String]) -> void:
-	if missing.is_empty() and substituted.is_empty():
+## A substituted piece got the next piece along its fallback chain, a missing one got nothing at all.
+## A silent fallback is indistinguishable from the tool picking the wrong piece, so both are reported.
+func _report_problems() -> void:
+	if _missing.is_empty() and _substituted.is_empty():
 		_refresh_status()
 		return
 
 	var source_id := _toolbar.source_id
 	var origin := _toolbar.region_origin
 
-	if not substituted.is_empty():
+	if not _substituted.is_empty():
 		var swaps: Array[String] = []
-		for tile_name in substituted:
-			var used := RectTileLayout.resolve_name(tile_name)
+		for piece: String in _substituted:
 			swaps.append("%s (wanted %s) -> drew %s" % [
-				tile_name,
-				origin + RectTileLayout.NAME_TO_TILE[tile_name],
-				used,
+				piece, origin + RectTileLayout.NAME_TO_TILE[piece], _substituted[piece],
 			])
 		push_warning(
 			"Rect Tile Painter: source %d has no tile for %s. Used the fallback piece instead."
 			% [source_id, ", ".join(swaps)]
 		)
 
-	if not missing.is_empty():
+	if not _missing.is_empty():
 		var details: Array[String] = []
-		for tile_name in missing:
-			details.append("%s -> %s" % [tile_name, RectTileLayout.atlas_coords(tile_name, origin)])
+		for piece: String in _missing:
+			details.append("%s -> %s" % [piece, origin + RectTileLayout.NAME_TO_TILE[piece]])
 		push_warning(
 			"Rect Tile Painter: source %d has no tile at %s. Skipped those cells."
 			% [source_id, ", ".join(details)]
 		)
 
 	var parts: Array[String] = []
-	if not missing.is_empty():
-		parts.append("%d missing" % missing.size())
-	if not substituted.is_empty():
-		parts.append("%d substituted" % substituted.size())
+	if not _missing.is_empty():
+		parts.append("%d missing" % _missing.size())
+	if not _substituted.is_empty():
+		parts.append("%d substituted" % _substituted.size())
 	_toolbar.set_status("%s -- see Output" % ", ".join(parts), true)
 
 #endregion
@@ -360,47 +349,44 @@ func _report_problems(missing: Array[String], substituted: Array[String]) -> voi
 #region Overlay
 
 func _forward_canvas_draw_over_viewport(overlay: Control) -> void:
-	if not _owns_viewport():
+	if not overlay.mouse_exited.is_connected(_on_viewport_mouse_exited):
+		overlay.mouse_exited.connect(_on_viewport_mouse_exited)
+	if not _owns_viewport() or _layer.tile_set == null:
 		return
 
-	if _layer.tile_set == null:
+	var dragging := _stroke_button != MOUSE_BUTTON_NONE
+	var rect: Rect2i
+	if dragging and _stroke_is_rect:
+		rect = RectGrid.get_rect(_stroke_cells[0], _stroke_cells[1])
+	elif _has_hover:
+		rect = Rect2i(_hover_cell, Vector2i.ONE)
+	else:
 		return
 
-	if not _dragging and not _has_hover:
-		return
-
-	var rect := _current_rect() if _dragging else Rect2i(_hover_cell, Vector2i.ONE)
 	var points := _rect_to_viewport_polygon(rect)
-	var color := (
-		Color(1.0, 0.42, 0.38) if _erasing and _dragging
-		else Color(0.38, 0.78, 1.0)
-	)
-	var fill_alpha := 0.18 if _dragging else 0.07
-
-	overlay.draw_colored_polygon(points, Color(color, fill_alpha))
-
+	var color := ERASE_COLOR if _stroke_button == MOUSE_BUTTON_RIGHT else PAINT_COLOR
+	overlay.draw_colored_polygon(points, Color(color, 0.12 if dragging else 0.07))
 	var outline := points.duplicate()
 	outline.append(points[0])
-	overlay.draw_polyline(outline, color, 2.0 if _dragging else 1.0)
+	overlay.draw_polyline(outline, color, 2.0 if dragging else 1.0)
 
-	if not _dragging:
+	if not (dragging and _stroke_is_rect):
 		return
-
 	var font := overlay.get_theme_default_font()
 	var label := "%d x %d" % [rect.size.x, rect.size.y]
-	if _toolbar.summation_enabled:
-		# In sum mode the button means add/subtract, not paint/erase, so say so.
-		label += "  -" if _erasing else "  +"
+	if not _toolbar.hard_mode:
+		# Soft edits one shape, so the buttons add and subtract rather than paint and erase.
+		label += "  -" if _stroke_button == MOUSE_BUTTON_RIGHT else "  +"
 	var anchor: Vector2 = points[0] + Vector2(2, -6)
 	overlay.draw_string(font, anchor + Vector2.ONE, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(0, 0, 0, 0.8))
 	overlay.draw_string(font, anchor, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, color)
 
 
 func _rect_to_viewport_polygon(rect: Rect2i) -> PackedVector2Array:
-	var transform := _layer.get_viewport_transform() * _layer.get_global_transform()
-	var half_tile := Vector2(_layer.tile_set.tile_size) * 0.5
-	var top_left := _layer.map_to_local(rect.position) - half_tile
-	var bottom_right := _layer.map_to_local(rect.end - Vector2i.ONE) + half_tile
+	var transform := _layer_to_viewport()
+	var tile_size := Vector2(_layer.tile_set.tile_size)
+	var top_left := Vector2(rect.position) * tile_size
+	var bottom_right := Vector2(rect.end) * tile_size
 	return PackedVector2Array([
 		transform * top_left,
 		transform * Vector2(bottom_right.x, top_left.y),
@@ -408,34 +394,10 @@ func _rect_to_viewport_polygon(rect: Rect2i) -> PackedVector2Array:
 		transform * Vector2(top_left.x, bottom_right.y),
 	])
 
-#endregion
 
-
-#region Helpers
-
-func _cell_at(viewport_position: Vector2) -> Vector2i:
-	var transform := _layer.get_viewport_transform() * _layer.get_global_transform()
-	return _layer.local_to_map(transform.affine_inverse() * viewport_position)
-
-
-func _current_rect() -> Rect2i:
-	var top_left := Vector2i(mini(_start_cell.x, _end_cell.x), mini(_start_cell.y, _end_cell.y))
-	var bottom_right := Vector2i(maxi(_start_cell.x, _end_cell.x), maxi(_start_cell.y, _end_cell.y))
-	return Rect2i(top_left, bottom_right - top_left + Vector2i.ONE)
-
-
-func _cancel_drag() -> void:
-	if _dragging:
-		_dragging = false
-		update_overlays()
-
-
-func _atlas_source() -> TileSetAtlasSource:
-	if _layer == null or _layer.tile_set == null:
-		return null
-	if not _layer.tile_set.has_source(_toolbar.source_id):
-		return null
-	return _layer.tile_set.get_source(_toolbar.source_id) as TileSetAtlasSource
+func _on_viewport_mouse_exited() -> void:
+	_has_hover = false
+	update_overlays()
 
 #endregion
 
@@ -454,28 +416,32 @@ func _load_region_for_layer() -> void:
 		return
 	var key := _settings_key()
 	if key.is_empty():
-		_toolbar.set_region(0, Vector2i.ZERO)
+		_toolbar.set_region(0, Vector2i.ZERO, RectTileLayout.DEFAULT_SIZE)
 		return
 	var source_id := int(_settings.get_value(key, "source_id", 0))
 	var origin_x := int(_settings.get_value(key, "origin_x", 0))
 	var origin_y := int(_settings.get_value(key, "origin_y", 0))
-	_toolbar.set_region(source_id, Vector2i(origin_x, origin_y))
+	var size := int(_settings.get_value(key, "size", RectTileLayout.DEFAULT_SIZE))
+	_toolbar.set_region(source_id, Vector2i(origin_x, origin_y), size)
 
 
 func _load_presets_for_layer() -> void:
 	if _toolbar == null:
 		return
 	var raw := _raw_presets()
-	var presets: Dictionary[String, Vector3i] = {}
+	var presets: Dictionary[String, Vector4i] = {}
 	for preset_name in raw:
 		var stored: Variant = raw[preset_name]
+		# Presets saved before regions had a size are the 8x6 summation mode always read.
 		if stored is Vector3i:
+			presets[str(preset_name)] = Vector4i(stored.x, stored.y, stored.z, RectTileLayout.DEFAULT_SIZE)
+		elif stored is Vector4i:
 			presets[str(preset_name)] = stored
 	_toolbar.set_presets(presets)
 
 
 ## Presets live beside the region in the same per-tileset section, as
-## name -> Vector3i(source_id, origin_x, origin_y).
+## name -> Vector4i(source_id, origin_x, origin_y, size).
 func _raw_presets() -> Dictionary:
 	var key := _settings_key()
 	if key.is_empty():
@@ -489,8 +455,8 @@ func _on_preset_save_requested(preset_name: String) -> void:
 		_toolbar.set_status("This TileSet has no resource path to save against", true)
 		return
 	var presets := _raw_presets()
-	presets[preset_name] = Vector3i(
-		_toolbar.source_id, _toolbar.region_origin.x, _toolbar.region_origin.y
+	presets[preset_name] = Vector4i(
+		_toolbar.source_id, _toolbar.region_origin.x, _toolbar.region_origin.y, _toolbar.region_size
 	)
 	_settings.set_value(key, "presets", presets)
 	_settings.save(SETTINGS_PATH)
@@ -509,18 +475,21 @@ func _on_preset_delete_requested(preset_name: String) -> void:
 	_load_presets_for_layer()
 
 
-func _on_region_changed(source_id: int, region_origin: Vector2i) -> void:
+func _on_region_changed(source_id: int, region_origin: Vector2i, region_size: int) -> void:
+	_cancel_stroke()
 	var key := _settings_key()
 	if not key.is_empty():
 		_settings.set_value(key, "source_id", source_id)
 		_settings.set_value(key, "origin_x", region_origin.x)
 		_settings.set_value(key, "origin_y", region_origin.y)
+		_settings.set_value(key, "size", region_size)
 		_settings.save(SETTINGS_PATH)
 	_refresh_status()
 	update_overlays()
 
 
-func _on_mode_changed(_summation: bool) -> void:
+func _on_mode_changed() -> void:
+	_cancel_stroke()
 	_refresh_status()
 	update_overlays()
 
@@ -529,7 +498,7 @@ func _on_enabled_changed(enabled: bool) -> void:
 	if enabled:
 		Engine.set_meta(ACTIVE_TOOL_META, TOOL_ID)
 	else:
-		_cancel_drag()
+		_cancel_stroke()
 		_has_hover = false
 		if Engine.has_meta(ACTIVE_TOOL_META) and str(Engine.get_meta(ACTIVE_TOOL_META)) == TOOL_ID:
 			Engine.set_meta(ACTIVE_TOOL_META, "")
@@ -537,14 +506,13 @@ func _on_enabled_changed(enabled: bool) -> void:
 	update_overlays()
 
 
-## False when another tile tool has claimed the viewport, so the two never
-## fight over one drag.
+## False when another tile tool has claimed the viewport, so the two never fight over one drag.
 func _owns_viewport() -> bool:
 	if _layer == null or _toolbar == null or not _toolbar.paint_enabled:
 		return false
 	if Engine.has_meta(ACTIVE_TOOL_META) and str(Engine.get_meta(ACTIVE_TOOL_META)) != TOOL_ID:
 		_toolbar.force_disable()
-		_cancel_drag()
+		_cancel_stroke()
 		return false
 	return true
 
@@ -553,7 +521,10 @@ func _refresh_status() -> void:
 	if _toolbar == null:
 		return
 
-	_toolbar.set_preview_source(_atlas_source())
+	var atlas: TileSetAtlasSource = null
+	if _layer != null and _layer.tile_set != null and _layer.tile_set.has_source(_toolbar.source_id):
+		atlas = _layer.tile_set.get_source(_toolbar.source_id) as TileSetAtlasSource
+	_toolbar.set_preview_source(atlas)
 
 	if not _toolbar.paint_enabled:
 		_toolbar.set_status("")
@@ -568,14 +539,12 @@ func _refresh_status() -> void:
 		return
 
 	var origin := _toolbar.region_origin
-	var fill_coords := RectTileLayout.atlas_coords("Fill", origin)
+	var fill_coords: Vector2i = origin + RectTileLayout.NAME_TO_TILE["Fill"]
 	if not _tile_exists(source_id, fill_coords):
 		_toolbar.set_status("No tile at Fill %s" % fill_coords, true)
 		return
 
-	var region := RectTileLayout.region_size(_toolbar.summation_enabled)
-	_toolbar.set_status(
-		"%dx%d @ %s ... %s" % [region.x, region.y, origin, origin + region - Vector2i.ONE]
-	)
+	var extent := RectTileLayout.extent(_toolbar.region_size)
+	_toolbar.set_status("%s ... %s" % [origin, origin + extent - Vector2i.ONE])
 
 #endregion

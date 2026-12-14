@@ -5,12 +5,13 @@ extends HBoxContainer
 ## Owns nothing but UI state; the plugin reads these properties.
 
 signal enabled_changed(enabled: bool)
-signal region_changed(source_id: int, region_origin: Vector2i)
-signal mode_changed(summation: bool)
+signal region_changed(source_id: int, region_origin: Vector2i, region_size: int)
+signal mode_changed
 signal preset_save_requested(preset_name: String)
 signal preset_delete_requested(preset_name: String)
 
 const RectRegionInfo := preload("res://addons/rect_tile_painter/rect_region_info.gd")
+const SETTINGS_SECTION := "rect_tile_painter"
 
 ## Item 0 of the preset dropdown is a placeholder, never a real preset.
 const PRESET_PLACEHOLDER := "Presets"
@@ -18,9 +19,13 @@ const PRESET_PLACEHOLDER := "Presets"
 var paint_enabled: bool:
 	get: return _toggle != null and _toggle.button_pressed
 
-## Summation mode: drags edit one shared shape instead of stamping rects.
-var summation_enabled: bool:
-	get: return _sum_toggle != null and _sum_toggle.button_pressed
+## Hard: rooms and halls come out exactly as drawn. Soft: every stroke merges into what it touches.
+var hard_mode: bool:
+	get: return _hard_toggle != null and _hard_toggle.button_pressed
+
+## Whether a plain drag draws a rectangle (true) or a path. Shift at the start of a drag swaps it.
+var rect_mode: bool:
+	get: return _rect_button == null or _rect_button.button_pressed
 
 var source_id: int:
 	get: return int(_source_spin.value) if _source_spin != null else 0
@@ -31,21 +36,27 @@ var region_origin: Vector2i:
 			return Vector2i.ZERO
 		return Vector2i(int(_origin_x.value), int(_origin_y.value))
 
-## "" means "pick procedurally". Anything else forces every cell in the rect
-## to that named tile -- for eyeballing that the dictionary is right. Only
-## honoured in basic mode; summation mode has to pick per cell.
+## How much of the 11x6 layout the region's art has drawn (a RectTileLayout.Size).
+var region_size: int:
+	get: return _size_option.selected if _size_option != null else RectTileLayout.DEFAULT_SIZE
+
+## "" means "pick from the shape". Anything else forces every cell of the stroke to that named
+## tile, for eyeballing that the dictionary points where you think it does.
 var forced_tile_name: String:
 	get:
-		if _tile_option == null or _tile_option.selected <= 0 or summation_enabled:
+		if _tile_option == null or _tile_option.selected <= 0:
 			return ""
 		return _tile_option.get_item_text(_tile_option.selected)
 
 var _toggle: CheckButton
-var _sum_toggle: CheckButton
 var _extras: HBoxContainer
+var _hard_toggle: CheckButton
+var _path_button: Button
+var _rect_button: Button
 var _source_spin: SpinBox
 var _origin_x: SpinBox
 var _origin_y: SpinBox
+var _size_option: OptionButton
 var _info: RectRegionInfo
 var _preset_option: OptionButton
 var _preset_delete: Button
@@ -55,8 +66,8 @@ var _tile_option: OptionButton
 var _status: Label
 var _suppress_signals := false
 
-## name -> Vector3i(source_id, origin_x, origin_y), owned by the plugin.
-var _presets: Dictionary[String, Vector3i] = {}
+## name -> Vector4i(source_id, origin_x, origin_y, region_size), owned by the plugin.
+var _presets: Dictionary[String, Vector4i] = {}
 
 
 func _init() -> void:
@@ -65,29 +76,41 @@ func _init() -> void:
 	_toggle = CheckButton.new()
 	_toggle.text = "Rect Paint"
 	_toggle.tooltip_text = (
-		"Drag with LMB to fill a rectangle, RMB to erase one.\n"
+		"LMB drag draws, RMB drag erases. Shift at the start of a drag swaps Rect and Path,\n"
+		+ "and Esc cancels a drag.\n"
 		+ "While this is on, normal tile painting in the viewport is suspended."
 	)
 	_toggle.toggled.connect(_on_toggled)
 	add_child(_toggle)
 
-	# Everything past the toggle is hidden while the tool is off, so two of
-	# these strips don't stretch the 2D viewport. The controls still exist, so
-	# their values survive being switched off and back on.
+	# Everything past the toggle is hidden while the tool is off, so two of these strips don't
+	# stretch the 2D viewport. The controls still exist, so their values survive.
 	_extras = HBoxContainer.new()
 	_extras.add_theme_constant_override("separation", 6)
 	add_child(_extras)
 
-	_sum_toggle = CheckButton.new()
-	_sum_toggle.text = "Sum"
-	_sum_toggle.tooltip_text = (
-		"Summation mode: treat everything painted from this region as ONE shape.\n"
-		+ "LMB drag adds a rectangle to it, RMB drag subtracts one, and the\n"
-		+ "outline is re-tiled so overlaps merge instead of stacking.\n"
-		+ "Off = the original behaviour: each drag stamps a raw rectangle."
+	_hard_toggle = CheckButton.new()
+	_hard_toggle.tooltip_text = (
+		"Soft: every stroke merges into the region's tiles it touches, with as few walls as\n"
+		+ "possible. Overlapping or touching drags come out as one shape.\n"
+		+ "Hard: rooms and halls come out exactly as drawn. Tiles only join where a drag\n"
+		+ "crosses between them, so drawing next to a room never connects to it."
 	)
-	_sum_toggle.toggled.connect(_on_mode_toggled)
-	_extras.add_child(_sum_toggle)
+	_hard_toggle.button_pressed = _get_setting("hard", false)
+	_hard_toggle.toggled.connect(_on_hard_toggled)
+	_extras.add_child(_hard_toggle)
+	_update_hard_label()
+
+	var shapes := ButtonGroup.new()
+	_rect_button = _make_mode_button("Rect", shapes,
+		"Drag out a rectangle. A one-wide rectangle is a hall.")
+	_path_button = _make_mode_button("Path", shapes,
+		"Lay a one-wide path through every tile you drag over. Dragging back shortens it.\n"
+		+ "In Hard mode it reads as a hall, joining rooms only where it crosses into them.")
+	(_rect_button if _get_setting("rect", true) else _path_button).button_pressed = true
+	_rect_button.toggled.connect(func(on: bool) -> void:
+		_set_setting("rect", on)
+		mode_changed.emit())
 
 	_extras.add_child(_make_separator())
 
@@ -101,17 +124,32 @@ func _init() -> void:
 	_origin_y = _make_spin(0, 4096, "Region origin: Y (in tiles).")
 	_extras.add_child(_origin_y)
 
+	_size_option = OptionButton.new()
+	_size_option.tooltip_text = (
+		"How much of the layout this region's art has drawn:\n"
+		+ "4x4 -- the original block: corners, edges, fill, columns and bars.\n"
+		+ "8x6 -- the terrain block: adds inner corners, tees, steps and the small pieces.\n"
+		+ "11x6 -- the full layout: adds the thick steps.\n"
+		+ "Pieces outside the size are never read or painted (they fall back to the\n"
+		+ "closest piece inside it), since most sheets keep other art there."
+	)
+	for label in RectTileLayout.SIZE_LABELS:
+		_size_option.add_item(label)
+	_size_option.select(RectTileLayout.DEFAULT_SIZE)
+	_size_option.item_selected.connect(func(_index: int) -> void: _emit_region_changed())
+	_extras.add_child(_size_option)
+
 	_info = RectRegionInfo.new()
 	_extras.add_child(_info)
 
 	_extras.add_child(_make_separator())
 
-	# Presets: the point is jumping between two tilesheets fast, so this is a
-	# dropdown plus save/delete rather than anything modal.
+	# Presets: the point is jumping between two tilesheets fast, so this is a dropdown plus
+	# save/delete rather than anything modal.
 	_preset_option = OptionButton.new()
 	_preset_option.tooltip_text = (
-		"Saved source + region coords for this TileSet.\n"
-		+ "Picking one applies it immediately, in either mode."
+		"Saved source, region and size for this TileSet.\n"
+		+ "Picking one applies it immediately."
 	)
 	_preset_option.custom_minimum_size.x = 104
 	_preset_option.item_selected.connect(_on_preset_selected)
@@ -119,7 +157,7 @@ func _init() -> void:
 
 	var preset_save := Button.new()
 	preset_save.text = "+"
-	preset_save.tooltip_text = "Save the current Src + Region under a name."
+	preset_save.tooltip_text = "Save the current Src, Region and size under a name."
 	preset_save.pressed.connect(_on_preset_save_pressed)
 	_extras.add_child(preset_save)
 
@@ -144,10 +182,9 @@ func _init() -> void:
 	_extras.add_child(_make_label("Tile", "Debug: force every painted cell to one named tile."))
 	_tile_option = OptionButton.new()
 	_tile_option.tooltip_text = (
-		"Auto picks corners/edges/fill from the rect shape.\n"
-		+ "Picking a name floods the whole rect with that one tile, so you can\n"
-		+ "confirm the dictionary entry points where you think it does.\n"
-		+ "Ignored in Sum mode, which has to decide per cell."
+		"Auto picks each cell's piece from the shape you draw.\n"
+		+ "Picking a name floods the whole stroke with that one tile, so you can\n"
+		+ "confirm the dictionary entry points where you think it does."
 	)
 	_tile_option.add_item("Auto")
 	for tile_name in RectTileLayout.tile_names():
@@ -165,15 +202,16 @@ func _init() -> void:
 
 
 ## Push values in without re-emitting change signals.
-func set_region(new_source_id: int, new_origin: Vector2i) -> void:
+func set_region(new_source_id: int, new_origin: Vector2i, new_size: int) -> void:
 	_suppress_signals = true
 	_source_spin.value = new_source_id
 	_origin_x.value = new_origin.x
 	_origin_y.value = new_origin.y
+	_size_option.select(clampi(new_size, 0, RectTileLayout.SIZE_LABELS.size() - 1))
 	_suppress_signals = false
 
 
-func set_presets(new_presets: Dictionary[String, Vector3i]) -> void:
+func set_presets(new_presets: Dictionary[String, Vector4i]) -> void:
 	_presets = new_presets
 	_rebuild_preset_items()
 
@@ -181,11 +219,10 @@ func set_presets(new_presets: Dictionary[String, Vector3i]) -> void:
 ## The atlas the (i) popover renders. Null is fine -- it draws empty slots.
 func set_preview_source(source: TileSetAtlasSource) -> void:
 	if _info != null:
-		_info.describe(source, source_id, region_origin, summation_enabled)
+		_info.describe(source, source_id, region_origin, region_size)
 
 
-## Used when the pipe path painter claims the viewport, so two tools can't
-## fight over the same drag.
+## Used when another tile tool claims the viewport, so two tools can't fight over the same drag.
 func force_disable() -> void:
 	if _toggle.button_pressed:
 		_toggle.set_pressed_no_signal(false)
@@ -202,17 +239,24 @@ func _on_toggled(pressed: bool) -> void:
 	enabled_changed.emit(pressed)
 
 
-func _on_mode_toggled(pressed: bool) -> void:
-	# Forcing one tile everywhere is meaningless once the shape decides, so
-	# the dropdown goes dim rather than silently lying about what it does.
-	_tile_option.disabled = pressed
-	mode_changed.emit(pressed)
+func _on_hard_toggled(pressed: bool) -> void:
+	_set_setting("hard", pressed)
+	_update_hard_label()
+	mode_changed.emit()
+
+
+func _update_hard_label() -> void:
+	_hard_toggle.text = "Hard" if _hard_toggle.button_pressed else "Soft"
 
 
 func _on_region_spin_changed(_value: float) -> void:
+	_emit_region_changed()
+
+
+func _emit_region_changed() -> void:
 	if _suppress_signals:
 		return
-	region_changed.emit(source_id, region_origin)
+	region_changed.emit(source_id, region_origin, region_size)
 
 
 func _on_preset_selected(index: int) -> void:
@@ -221,9 +265,9 @@ func _on_preset_selected(index: int) -> void:
 	var preset_name := _preset_option.get_item_text(index)
 	if not _presets.has(preset_name):
 		return
-	var stored: Vector3i = _presets[preset_name]
-	set_region(stored.x, Vector2i(stored.y, stored.z))
-	region_changed.emit(source_id, region_origin)
+	var stored: Vector4i = _presets[preset_name]
+	set_region(stored.x, Vector2i(stored.y, stored.z), stored.w)
+	_emit_region_changed()
 
 
 func _on_preset_save_pressed() -> void:
@@ -260,10 +304,21 @@ func _rebuild_preset_items() -> void:
 
 
 func _update_collapsed_state() -> void:
-	# Guarded: a script hot-reload can fire signals on an instance whose
-	# fields haven't been rebuilt yet, since _init doesn't re-run.
+	# Guarded: a script hot-reload can fire signals on an instance whose fields haven't been
+	# rebuilt yet, since _init doesn't re-run.
 	if _extras != null:
 		_extras.visible = paint_enabled
+
+
+func _make_mode_button(text: String, group: ButtonGroup, tooltip: String) -> Button:
+	var button := Button.new()
+	button.text = text
+	button.tooltip_text = tooltip
+	button.toggle_mode = true
+	button.button_group = group
+	button.theme_type_variation = &"FlatButton"
+	_extras.add_child(button)
+	return button
 
 
 func _make_label(text: String, tooltip: String) -> Label:
@@ -287,3 +342,14 @@ func _make_spin(min_value: float, max_value: float, tooltip: String) -> SpinBox:
 
 func _make_separator() -> VSeparator:
 	return VSeparator.new()
+
+
+func _get_setting(key: String, default: Variant) -> Variant:
+	if not Engine.is_editor_hint():
+		return default
+	return EditorInterface.get_editor_settings().get_project_metadata(SETTINGS_SECTION, key, default)
+
+
+func _set_setting(key: String, value: Variant) -> void:
+	if Engine.is_editor_hint():
+		EditorInterface.get_editor_settings().set_project_metadata(SETTINGS_SECTION, key, value)

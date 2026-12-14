@@ -6,11 +6,11 @@ extends Control
 
 const RectRegionPreview := preload("res://addons/rect_tile_painter/rect_region_preview.gd")
 
-## Set by the toolbar whenever the tileset, source or mode changes.
+## Set by the toolbar whenever the tileset, source, region or size changes.
 var source: TileSetAtlasSource = null
 var source_id := 0
 var region_origin := Vector2i.ZERO
-var terrain := false
+var region_size := RectTileLayout.DEFAULT_SIZE
 
 var _hovered := false
 
@@ -27,17 +27,17 @@ func describe(
 	new_source: TileSetAtlasSource,
 	new_source_id: int,
 	new_origin: Vector2i,
-	new_terrain: bool
+	new_size: int
 ) -> void:
 	source = new_source
 	source_id = new_source_id
 	region_origin = new_origin
-	terrain = new_terrain
+	region_size = new_size
 
 
 func _make_custom_tooltip(_for_text: String) -> Object:
 	var preview := RectRegionPreview.new()
-	preview.configure(source, source_id, region_origin, terrain)
+	preview.configure(source, source_id, region_origin, region_size)
 	return preview
 
 
