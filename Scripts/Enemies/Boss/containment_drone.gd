@@ -14,15 +14,13 @@ const WHEEL_STOP_SPEED := 1.0
 @export var intro_collider : Area2D
 @export_group("Attack")
 @export var chances_for_attack : Dictionary[ StringName, float ] = {
-	"CHARGE": 0.0, #0.49,
-	"CHARGE_LASER": 100.0, #0.01,
-	"MINIGUN": 0.0, #0.50,
+	"CHARGE": 0.49,
+	"CHARGE_LASER": 0.01,
+	"MINIGUN": 0.50,
 }
 @export var max_speed_when_charging : float
 @export var navigator_force_maximum_when_charging : float
 @export var max_speed_when_escaping : float
-@export var max_laser_time : float = 5.0
-@export var min_laser_time : float = 1.0
 @export var num_bullets_mingun_shoot : int = 5
 
 @export_category("Export for anim, no use in inspector")
@@ -69,7 +67,6 @@ var do_intro_cutscene : bool = true
 var left_tunnel_global_pos : float
 var right_tunnel_global_pos : float
 var do_random_big_laser_shot : bool
-var _laser_shot_id : int
 var alt_shoot_timer: float
 var bullets_to_fire : int
 var _last_wheel_pos : Vector2
@@ -166,17 +163,9 @@ func _on_attack_charge(use_big_gun: bool) -> void:
 	if use_big_gun:
 		do_random_big_laser_shot = true
 		big_gun.turn_on_gun()
-		_laser_shot_id += 1
 
 	bumper.flash()
 	behavior = state.NAV_TUNNEL
-	# BullShit holds the beam until the far tunnel, which this timer would cut short
-	if not use_big_gun or Difficulty.is_at_least(Difficulty.BULLSHIT): return
-	var shot := _laser_shot_id
-	await get_tree().create_timer( randf_range( min_laser_time, max_laser_time ) ).timeout
-	# A hurried drone can reach the tunnel and start its next beam before this
-	# fires, and that beam isn't this timer's to end
-	if shot == _laser_shot_id: big_gun.turn_off_gun()
 
 func _on_attack_mini_gun() -> void:
 	if animator.is_playing(): return
