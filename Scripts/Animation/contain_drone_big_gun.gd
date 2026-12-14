@@ -61,8 +61,10 @@ func iterate() -> void:
 		anim.OPEN_SHOOTER:
 			# Switch to firing mode
 			_set_just_shooting()
-			past_dir_magnitude = _dir_to_end()
 			set_position_end()
+			# After the move: before it, stop_point still sits where the last shot
+			# left it, which can be on the other side of the gun
+			past_dir_magnitude = _dir_to_end()
 			timer = INF
 			anim_state = anim.FIRING
 		anim.FIRING:

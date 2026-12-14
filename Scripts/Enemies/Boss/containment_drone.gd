@@ -69,6 +69,7 @@ var do_intro_cutscene : bool = true
 var left_tunnel_global_pos : float
 var right_tunnel_global_pos : float
 var do_random_big_laser_shot : bool
+var _laser_shot_id : int
 var alt_shoot_timer: float
 var bullets_to_fire : int
 var _last_wheel_pos : Vector2
@@ -165,11 +166,17 @@ func _on_attack_charge(use_big_gun: bool) -> void:
 	if use_big_gun:
 		do_random_big_laser_shot = true
 		big_gun.turn_on_gun()
-	
+		_laser_shot_id += 1
+
 	bumper.flash()
 	behavior = state.NAV_TUNNEL
+	# BullShit holds the beam until the far tunnel, which this timer would cut short
+	if not use_big_gun or Difficulty.is_at_least(Difficulty.BULLSHIT): return
+	var shot := _laser_shot_id
 	await get_tree().create_timer( randf_range( min_laser_time, max_laser_time ) ).timeout
-	big_gun.turn_off_gun()
+	# A hurried drone can reach the tunnel and start its next beam before this
+	# fires, and that beam isn't this timer's to end
+	if shot == _laser_shot_id: big_gun.turn_off_gun()
 
 func _on_attack_mini_gun() -> void:
 	if animator.is_playing(): return
@@ -203,8 +210,8 @@ func _handle_difficulty_changes() -> void:
 	max_speed_when_charging = Difficulty.scale_with_mode(max_speed_when_charging, 20)
 	if Difficulty.is_at_least(3 as Difficulty.DifficultyID): chances_for_attack = { "CHARGE_LASER": 1, "CHARGE": 0.2 }
 	navigator_force_maximum_when_charging = Difficulty.scale_with_mode(navigator_force_maximum_when_charging, 1.1)
-	big_gun.end_offset_from_center = Difficulty.pick_from_difficulty([-100.0, 0.0, 50.0, 500.0])
-	big_gun.end_offset_range = Difficulty.pick_from_difficulty([20.0, 100.0, 50.0, 0.0])
+	big_gun.end_offset_from_center = Difficulty.pick_from_difficulty([-200.0, -50.0, 50.0, 500.0])
+	big_gun.end_offset_range = Difficulty.pick_from_difficulty([120.0, 100.0, 50.0, 0.0])
 	
 	print("Containment Drone Difficulty settings:")
 	print("  Max speed: ", max_speed_when_charging)
@@ -252,7 +259,7 @@ func _swap_charge_chances() -> void:
 	}
 
 func on_death() -> void:
-	big_gun.turn_on_barrel()
+	big_gun._set_just_barrel()
 	mini_gun.despawn_bullets()
 	navigator.sudden_stop()
 	is_dead = true
