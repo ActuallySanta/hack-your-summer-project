@@ -203,8 +203,8 @@ func _handle_difficulty_changes() -> void:
 	max_speed_when_charging = Difficulty.scale_with_mode(max_speed_when_charging, 20)
 	if Difficulty.is_at_least(3 as Difficulty.DifficultyID): chances_for_attack = { "CHARGE_LASER": 1, "CHARGE": 0.2 }
 	navigator_force_maximum_when_charging = Difficulty.scale_with_mode(navigator_force_maximum_when_charging, 1.1)
-	big_gun.end_offset_from_center = Difficulty.pick_from_difficulty([0.0, 200.0, 500.0, 1000000.0])
-	big_gun.end_offset_range = Difficulty.pick_from_difficulty([200.0, 300.0, 500.0, 0.0])
+	big_gun.end_offset_from_center = Difficulty.pick_from_difficulty([-100.0, 0.0, 50.0, 500.0])
+	big_gun.end_offset_range = Difficulty.pick_from_difficulty([20.0, 100.0, 50.0, 0.0])
 	
 	print("Containment Drone Difficulty settings:")
 	print("  Max speed: ", max_speed_when_charging)

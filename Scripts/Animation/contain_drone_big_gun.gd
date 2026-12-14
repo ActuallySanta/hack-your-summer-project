@@ -3,6 +3,7 @@ class_name CDBigGun extends Node2D
 const ANIM_FRAME_TIME_SECONDS := 0.1
 
 static var base_position : Vector2 = Vector2.ZERO
+static var base_range : float = 0.0
 
 @export var stop_point : Marker2D
 
@@ -123,6 +124,7 @@ func set_position_end() -> void:
 	stop_point.global_position = start_position
 	stop_point.global_position.x += end_offset_from_center * _dir_to_end() * -1
 	base_position = stop_point.global_position
+	base_range = end_offset_range
 	stop_point.global_position.x += randf_range( -end_offset_range, end_offset_range )
 
 func _dir_to_end() -> int:
