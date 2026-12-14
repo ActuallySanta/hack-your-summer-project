@@ -304,8 +304,8 @@ func set_body_visible(shown: bool) -> void:
 ## component so the sprite has exactly one owner -- and so a blink cannot uncover the
 ## body in the middle of a vault, which two independent writers of [code]visible[/code]
 ## would otherwise do to each other.
-func set_body_hidden_for_blink(hidden: bool) -> void:
-	_body_hidden_by_blink = hidden
+func set_body_hidden_for_blink(is_hidden: bool) -> void:
+	_body_hidden_by_blink = is_hidden
 	_refresh_body_visibility()
 
 func _refresh_body_visibility() -> void:

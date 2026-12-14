@@ -223,13 +223,13 @@ $ln;Demo Level;NewMap
 [9,-3,0]
 0,0,-1,0|b78100,,,,||Scenes/Rooms/Docking Bay/storage_room.tscn
 [4,0,0]
--1,0,-1,0|0023ff,,,,||
+-1,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
 [5,0,0]
-1,0,-1,0|0023ff,,,,||
+1,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
 [3,0,0]
--1,-1,0,0|0023ff,,,,|0|
+-1,-1,0,0|0023ff,,,,|0|Scenes/Rooms/Crew Quaters/entryway_cq.tscn
 [3,1,0]
-1,0,0,-1|0023ff,,,,||
+1,0,0,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
 [4,1,0]
 -1,-1,1,0|0023ff,,,,||
 [5,1,0]
@@ -493,15 +493,15 @@ $ln;Demo Level;NewMap
 [18,-19,0]
 0,0,1,0|0023ff,,,,|3|Scenes/Rooms/Crew Quaters/crew_quarters_east_save_cq.tscn
 [16,-19,0]
--1,0,-1,1|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
+-1,0,-1,1|0023ff,,,,||
 [15,-19,0]
 -1,0,-1,0|0023ff,,,,||
 [14,-19,0]
--1,-1,0,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
+-1,-1,0,0|0023ff,,,,||
 [14,-18,0]
-1,0,0,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
+1,0,0,-1|0023ff,,,,||
 [17,-19,0]
-1,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
+1,0,-1,0|0023ff,,,,||
 [13,-19,0]
 0,-1,-1,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
 [12,-19,0]
