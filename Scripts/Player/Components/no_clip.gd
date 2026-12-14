@@ -20,6 +20,8 @@ var _no_clip_on : bool:
 		else: _turn_off_noclip()
 		_no_clip_on = new_value
 
+static var display_debug_graphics : bool = false
+
 func _ready() -> void:
 	_parent = get_parent()
 	_collision_mask_and_layer = PackedInt32Array([ _parent.collision_mask, _parent.collision_layer ])
@@ -44,13 +46,13 @@ func _turn_off_noclip() -> void:
 	for component in _parent._components:
 		component.component_enabled = true
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("Cheats"): 
 		_cheats_enabled = not _cheats_enabled
 		print("Cheats: ", _cheats_enabled)
 	if not _cheats_enabled: return
 	
+	if Input.is_action_just_pressed("Debug Graphics"): _toggle_debug_graphics()
 	if Input.is_action_just_pressed("Climb"): _no_clip_on = not _no_clip_on
 	do_no_clip( delta )
 	do_suicide()
@@ -69,3 +71,7 @@ func do_no_clip(delta: float) -> void:
 	var move_input_y := Input.get_axis("Up", "Down")
 	var double := 5 if Input.is_action_pressed("Jump") else 1
 	_parent.global_position += Vector2(move_input_x, move_input_y) * move_speed * delta * double
+
+func _toggle_debug_graphics() -> void:
+	print("Displaying debug graphics")
+	display_debug_graphics = !display_debug_graphics

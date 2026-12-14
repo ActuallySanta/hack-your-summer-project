@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://41tgjv6lxsko" path="res://Scenes/Enemies/melee_enemy.tscn" id="14_d4na7"]
 [ext_resource type="PackedScene" uid="uid://usl0ryav6sdi" path="res://Scenes/Components/door_blocker.tscn" id="16_fcnuh"]
 [ext_resource type="PackedScene" uid="uid://c323supseu85k" path="res://Scenes/Components/broken_small_door.tscn" id="17_e1ev5"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="18_gak41"]
 
 [node name="BayGammaDb" type="Node2D" unique_id=1040202241]
 
@@ -109,3 +110,10 @@ position = Vector2(19, 1799)
 
 [node name="BrokenSmallDoor" parent="." unique_id=126858313 instance=ExtResource("17_e1ev5")]
 position = Vector2(2136, 456)
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("18_gak41")]
+offset_left = 1072.0
+offset_top = 524.0
+offset_right = 1287.0
+offset_bottom = 613.0
+placeholder_text = "The item up here should be gotten-able as early as Drill "

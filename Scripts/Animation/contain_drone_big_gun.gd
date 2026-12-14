@@ -2,17 +2,14 @@ class_name CDBigGun extends Node2D
 
 const ANIM_FRAME_TIME_SECONDS := 0.1
 
-## Seconds to hold the beam once it is up. Values <= 0 hold it until something
-## calls turn_off_gun() or turn_on_barrel(); for the charge attack that is
-## _on_enter_tunnel(), so the beam lasts exactly as long as the charge does.
-@export var shoot_timer : float = 0.0
+@export var stop_point : Marker2D
 
 @onready var barrel := $BIGGUNBarrel
 @onready var flare := $BIGGUNFlare
 @onready var shooter := $Shoot
 @onready var shooter_visual := $Shoot/BIGGUNSHOOT
 @onready var hitbox := $Hitbox
-#sex
+#sfx
 @onready var hummer := $Hummer
 @onready var boomer := $Boomer
 
@@ -34,38 +31,55 @@ var anim_speed_adjust : float:
 
 var timer : float = 0
 var anim_state : anim = anim.IDLE
+var start_position : Vector2
+var past_dir_magnitude : int
+var reached_end : bool
+var end_offset_from_center : float = 0
+var end_offset_range : float = 0
 
 func _ready() -> void:
+	await get_tree().process_frame
 	hitbox.ignore_hits = true
 	hummer.volume_db = -80
+	start_position = stop_point.position
 
 func make_paused(value: bool) -> void:
 	barrel.make_paused(value)
 	flare.make_paused(value)
 	shooter_visual.make_paused(value)
 
+# Order of Operations:
+# 1. controller calls "turn_on_gun"
+# 2. Flare visual set is turned on
+# 3. After ANIM_FRAME_TIME_SECONDS have passed: Shooting visual set is turned on
+# 4. Wait until the controller passes the stop_point, then: call "turn_off_gun"
+# 5. Flare visual set is turned on
+# 6. After ANIM_FRAME_TIME_SECONDS have passed: Barrel visual set is turned on
 func iterate() -> void:
 	match anim_state:
 		anim.OPEN_FLARE:
-			turn_on_flare()
+			_set_just_flare()
 			timer += ANIM_FRAME_TIME_SECONDS
 			anim_state = anim.OPEN_SHOOTER
 		anim.OPEN_SHOOTER:
-			turn_on_shooter()
-			timer += shoot_timer if shoot_timer > 0.0 else INF
+			_set_just_shooting()
+			past_dir_magnitude = _dir_to_end()
+			timer = INF
 			anim_state = anim.FIRING
 		anim.FIRING:
 			turn_off_gun()
 		anim.CLOSE_FLARE:
-			turn_on_flare()
+			_set_just_flare()
 			timer += ANIM_FRAME_TIME_SECONDS
 			anim_state = anim.CLOSE_BARREL
 		anim.CLOSE_BARREL:
-			turn_on_barrel()
+			_set_just_barrel()
 
 func _process(delta: float) -> void:
 	if anim_state == anim.IDLE: return
 	timer -= delta
+	if anim_state == anim.FIRING:
+		_check_magnitude()
 	while timer <= 0 and anim_state != anim.IDLE:
 		iterate()
 
@@ -78,7 +92,7 @@ func turn_off_gun() -> void:
 	timer = 0.0
 	anim_state = anim.CLOSE_FLARE
 
-func turn_on_barrel() -> void:
+func _set_just_barrel() -> void:
 	timer = 0.0
 	anim_state = anim.IDLE
 	hummer.volume_db = -80
@@ -87,17 +101,33 @@ func turn_on_barrel() -> void:
 	flare.visible = false
 	shooter.visible = false
 
-func turn_on_flare() -> void:
+func _set_just_flare() -> void:
 	hummer.volume_db = -80
 	hitbox.ignore_hits = true
 	barrel.visible = false
 	flare.visible = true
 	shooter.visible = false
 
-func turn_on_shooter() -> void:
+func _set_just_shooting() -> void:
 	boomer.play()
 	hummer.volume_db = 0.0
 	hitbox.ignore_hits = false
 	barrel.visible = false
 	flare.visible = false
 	shooter.visible = true
+
+#region Handle Toggle
+
+func _dir_to_end() -> int:
+	return sign(global_position.x - stop_point.global_position.x)
+
+func _check_magnitude() -> void:
+	var delta : int = _dir_to_end()
+	if delta != past_dir_magnitude: _reached_end_point()
+	past_dir_magnitude = delta
+
+func _reached_end_point() -> void:
+	timer = 0.0
+	print("Reached end")
+
+#endregion

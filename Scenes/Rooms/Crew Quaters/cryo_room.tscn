@@ -57,5 +57,5 @@ script = ExtResource("9_yjv87")
 offset_left = 1625.0
 offset_top = 206.0
 offset_right = 1840.0
-offset_bottom = 376.0
-placeholder_text = "Don't know how but a total rework of this room is recommended. Probably a battle room rather than an explor room"
+offset_bottom = 349.0
+placeholder_text = "This room should be split into two halfs a portion accessible VIA drill and a crawling section."

@@ -8,13 +8,15 @@ const WHEEL_STOP_SPEED := 1.0
 
 @export var left_tunnel_pos : Marker2D
 @export var right_tunnel_pos : Marker2D
+@export var big_gun_end_pos : Marker2D
+
 @export var node_to_drop_on_destroy : Node2D
 @export var intro_collider : Area2D
 @export_group("Attack")
 @export var chances_for_attack : Dictionary[ StringName, float ] = {
-	"CHARGE": 0.49,
-	"CHARGE_LASER": 0.01,
-	"MINIGUN": 0.50,
+	"CHARGE": 0.0, #0.49,
+	"CHARGE_LASER": 100.0, #0.01,
+	"MINIGUN": 0.0, #0.50,
 }
 @export var max_speed_when_charging : float
 @export var navigator_force_maximum_when_charging : float
@@ -94,7 +96,7 @@ enum state {
 var behavior : state = state.INTRO
 
 #region Update Behaviors
-func _process(delta: float) -> void:
+func _process(delta: float) -> void:	
 	_update_wheel_spin(delta)
 	if is_dead: return
 	match behavior:
@@ -124,7 +126,7 @@ func _on_enter_tunnel() -> void:
 	if animator.is_playing(): return
 	
 	do_random_big_laser_shot = false
-	big_gun.turn_on_barrel()
+	big_gun._set_just_barrel()
 	is_in_background = true
 	animator.play("fade_out")
 	behavior = state.CHOOSE_ATTACK
@@ -199,10 +201,16 @@ func face_left() -> void:
 
 func _handle_difficulty_changes() -> void:
 	max_speed_when_charging = Difficulty.scale_with_mode(max_speed_when_charging, 20)
-	if Difficulty.is_at_least(3): chances_for_attack = { "CHARGE_LASER": 1, "CHARGE": 0.2 }
+	if Difficulty.is_at_least(3 as Difficulty.DifficultyID): chances_for_attack = { "CHARGE_LASER": 1, "CHARGE": 0.2 }
 	navigator_force_maximum_when_charging = Difficulty.scale_with_mode(navigator_force_maximum_when_charging, 1.1)
-	max_laser_time = Difficulty.pick_from_difficulty([ 2.00, 3.00, 3.10 ])
-	min_laser_time = Difficulty.pick_from_difficulty([ 1.00, 2.00, 3.00 ])
+	big_gun.end_offset_from_center = Difficulty.pick_from_difficulty([0.0, 200.0, 500.0, 1000000.0])
+	big_gun.end_offset_range = Difficulty.pick_from_difficulty([200.0, 300.0, 500.0, 0.0])
+	print("Containment Drone Difficulty settings:")
+	print("  Max speed: ", max_speed_when_charging)
+	print("  Max force: ", navigator_force_maximum_when_charging)
+	print("  Big gun difficulty:")
+	print("    Base end offset: ", big_gun.end_offset_from_center)
+	print("    Base end range:  ", big_gun.end_offset_range)
 
 func _ready() -> void:
 	if SaveManager.is_item_id_collected(SaveManager.ITEM_GUN):
@@ -221,6 +229,8 @@ func _ready() -> void:
 	if right_tunnel_pos != null:
 		right_tunnel_pos.global_position.y = global_position.y
 		right_tunnel_global_pos = right_tunnel_pos.global_position.x
+	if big_gun_end_pos != null:
+		big_gun.stop_point = big_gun_end_pos
 	
 	MusicManager.override_automatic_assignment( true )
 	MusicManager.set_background_track_from_name("BOSS", "Ambiance")
@@ -233,7 +243,7 @@ func _ready() -> void:
 	pause_sprite_animations = true
 
 func _swap_charge_chances() -> void:
-	if Difficulty.is_higher_than( 3 ): return
+	if Difficulty.is_higher_than( 3 as Difficulty.DifficultyID ): return
 	chances_for_attack = {
 		"CHARGE_LASER": 0.69,
 		"MINIGUN": 0.30,

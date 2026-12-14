@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://bhji22p8wcn21" path="res://Scenes/Components/difficulty_hider_node.gd" id="12_mphvs"]
 [ext_resource type="PackedScene" uid="uid://dst5y4sttk4ir" path="res://Scenes/Enemies/security_drone.tscn" id="13_c6fbr"]
 [ext_resource type="PackedScene" uid="uid://bnpsyl86ggbjm" path="res://Scenes/Pickups/health_extender.tscn" id="15_nhosp"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="17_esmdf"]
 
 [node name="EntrywayCQ" type="Node2D" unique_id=1502829557]
 
@@ -130,3 +131,10 @@ danger_threshold = 2
 
 [node name="HealthExtender" parent="." unique_id=545634817 instance=ExtResource("15_nhosp")]
 position = Vector2(184, 146)
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("17_esmdf")]
+offset_left = 2863.0
+offset_top = 258.0
+offset_right = 3078.0
+offset_bottom = 320.0
+placeholder_text = "This jump should be doable with the Drill"

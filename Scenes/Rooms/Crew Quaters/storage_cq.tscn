@@ -51,6 +51,5 @@ tile_map_data = PackedByteArray("AAABAAgAAQAEAAAAABAAAAgAAQAFAAAAABABAAkAAQAEAAE
 offset_left = 890.0
 offset_top = 288.0
 offset_right = 1105.0
-offset_bottom = 431.0
-placeholder_text = "Put more enemies in here along the ceiling
-Floor also needs to be shifted to make things more interesting"
+offset_bottom = 350.0
+placeholder_text = "This button should only be accessible VIA drill"

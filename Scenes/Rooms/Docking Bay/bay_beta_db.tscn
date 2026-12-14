@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://w5xke1tfkqvw" path="res://Scenes/Enemies/Boss/containment_drone.tscn" id="9_uhu62"]
 [ext_resource type="PackedScene" uid="uid://6jbhsdtefk1p" path="res://Scenes/Components/door_tile_map_layer.tscn" id="12_2dnxg"]
 [ext_resource type="PackedScene" uid="uid://cnni21xjkgr7b" path="res://Scenes/Pickups/strong_wrench.tscn" id="13_7tbyb"]
+[ext_resource type="Script" uid="uid://dbtoeyxm8e0ux" path="res://Scripts/Animation/debug_drawer.gd" id="14_g8rn3"]
 
 [sub_resource type="GDScript" id="GDScript_yx2ah"]
 resource_name = "HardBoundryBreaker"
@@ -100,10 +101,11 @@ scale = Vector2(3, 3)
 [node name="HealthExtender2" parent="." unique_id=648412909 instance=ExtResource("6_fo38q")]
 position = Vector2(519, 170)
 
-[node name="ContainmentDrone" parent="." unique_id=1774801713 node_paths=PackedStringArray("left_tunnel_pos", "right_tunnel_pos", "node_to_drop_on_destroy", "intro_collider") instance=ExtResource("9_uhu62")]
+[node name="ContainmentDrone" parent="." unique_id=1774801713 node_paths=PackedStringArray("left_tunnel_pos", "right_tunnel_pos", "big_gun_end_pos", "node_to_drop_on_destroy", "intro_collider") instance=ExtResource("9_uhu62")]
 position = Vector2(1332, 1200)
 left_tunnel_pos = NodePath("../LeftTunnel")
 right_tunnel_pos = NodePath("../RightTunnel")
+big_gun_end_pos = NodePath("../EndPoint")
 node_to_drop_on_destroy = NodePath("../Gun")
 intro_collider = NodePath("../Area2D")
 navigator_force_maximum_when_charging = 1.0
@@ -148,10 +150,14 @@ shape = SubResource("RectangleShape2D_85ri6")
 tile_map_data = PackedByteArray("AAAuAAgAAQACAAAAAAAuAAkAAQACAAEAAAAuAAoAAQACAAIAAAAvAAgAAQADAAAAAAAvAAkAAQADAAEAAAAvAAoAAQADAAIAAAAuAAYAAQAAAAgAAAAvAAYAAQABAAgAAAAuAAQAAQAAAAgAAAAvAAQAAQABAAgAAAA=")
 
 [node name="LeftTunnel" type="Marker2D" parent="." unique_id=518432698]
-position = Vector2(1324, 1194)
+position = Vector2(1323, 1198)
 
 [node name="RightTunnel" type="Marker2D" parent="." unique_id=1214008984]
-position = Vector2(2142, 1201)
+position = Vector2(2139, 1198)
+
+[node name="EndPoint" type="Marker2D" parent="." unique_id=1121758424]
+position = Vector2(1728, 1198)
+script = ExtResource("14_g8rn3")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1432653595]
 collision_layer = 5

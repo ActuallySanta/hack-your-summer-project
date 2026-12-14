@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CustomSaveData" format=3 uid="uid://cnpk4qsx1o3h0"]
+
+[ext_resource type="Script" uid="uid://cc3yvafs1yvnj" path="res://Scripts/DataTypes/custom_save_data.gd" id="1_l1csb"]
+
+[resource]
+script = ExtResource("1_l1csb")
+start_room = "uid://cuuio53gbrowg"
+start_position = Vector2(1500, 1000)
+wrench = 1
+health_upgrades = 5
+metadata/_custom_type_script = "uid://cc3yvafs1yvnj"

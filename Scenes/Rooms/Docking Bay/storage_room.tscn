@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://usl0ryav6sdi" path="res://Scenes/Components/door_blocker.tscn" id="8_j2we3"]
 [ext_resource type="PackedScene" uid="uid://hss23uqsvd7d" path="res://Scenes/Environmental Hazards/acid.tscn" id="9_hed6i"]
 [ext_resource type="PackedScene" uid="uid://bnpsyl86ggbjm" path="res://Scenes/Pickups/health_extender.tscn" id="10_vvrdy"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="11_fcbk6"]
 
 [node name="StorageRoom" type="Node2D" unique_id=1041062810]
 
@@ -66,3 +67,10 @@ tile_map_data = PackedByteArray("AAAFAAsAAAAAAAAAAAAFAAwAAAAAAAEAAAAFAA0AAAAAAAI
 
 [node name="HealthExtender" parent="." unique_id=545634817 instance=ExtResource("10_vvrdy")]
 position = Vector2(1859, 386)
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("11_fcbk6")]
+offset_left = 858.0
+offset_top = 331.0
+offset_right = 1073.0
+offset_bottom = 393.0
+placeholder_text = "Jump needs to be doable with Drill"
