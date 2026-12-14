@@ -205,6 +205,7 @@ func _handle_difficulty_changes() -> void:
 	navigator_force_maximum_when_charging = Difficulty.scale_with_mode(navigator_force_maximum_when_charging, 1.1)
 	big_gun.end_offset_from_center = Difficulty.pick_from_difficulty([0.0, 200.0, 500.0, 1000000.0])
 	big_gun.end_offset_range = Difficulty.pick_from_difficulty([200.0, 300.0, 500.0, 0.0])
+	
 	print("Containment Drone Difficulty settings:")
 	print("  Max speed: ", max_speed_when_charging)
 	print("  Max force: ", navigator_force_maximum_when_charging)

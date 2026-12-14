@@ -2,6 +2,8 @@ class_name CDBigGun extends Node2D
 
 const ANIM_FRAME_TIME_SECONDS := 0.1
 
+static var base_position : Vector2 = Vector2.ZERO
+
 @export var stop_point : Marker2D
 
 @onready var barrel := $BIGGUNBarrel
@@ -48,31 +50,30 @@ func make_paused(value: bool) -> void:
 	flare.make_paused(value)
 	shooter_visual.make_paused(value)
 
-# Order of Operations:
-# 1. controller calls "turn_on_gun"
-# 2. Flare visual set is turned on
-# 3. After ANIM_FRAME_TIME_SECONDS have passed: Shooting visual set is turned on
-# 4. Wait until the controller passes the stop_point, then: call "turn_off_gun"
-# 5. Flare visual set is turned on
-# 6. After ANIM_FRAME_TIME_SECONDS have passed: Barrel visual set is turned on
 func iterate() -> void:
 	match anim_state:
 		anim.OPEN_FLARE:
+			# Switch to wind up mode
 			_set_just_flare()
 			timer += ANIM_FRAME_TIME_SECONDS
 			anim_state = anim.OPEN_SHOOTER
 		anim.OPEN_SHOOTER:
+			# Switch to firing mode
 			_set_just_shooting()
 			past_dir_magnitude = _dir_to_end()
+			set_position_end()
 			timer = INF
 			anim_state = anim.FIRING
 		anim.FIRING:
+			# Start turning off
 			turn_off_gun()
 		anim.CLOSE_FLARE:
+			# Start wind down mode
 			_set_just_flare()
 			timer += ANIM_FRAME_TIME_SECONDS
 			anim_state = anim.CLOSE_BARREL
 		anim.CLOSE_BARREL:
+			# Fully turn off
 			_set_just_barrel()
 
 func _process(delta: float) -> void:
@@ -116,7 +117,13 @@ func _set_just_shooting() -> void:
 	flare.visible = false
 	shooter.visible = true
 
-#region Handle Toggle
+#region Turn off point
+
+func set_position_end() -> void:
+	stop_point.global_position = start_position
+	stop_point.global_position.x += end_offset_from_center * _dir_to_end() * -1
+	base_position = stop_point.global_position
+	stop_point.global_position.x += randf_range( -end_offset_range, end_offset_range )
 
 func _dir_to_end() -> int:
 	return sign(global_position.x - stop_point.global_position.x)
