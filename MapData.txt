@@ -1,97 +1,23 @@
 $ln;Demo Level;NewMap
-0;Crew Quarters:-8,-7,0:7,5,0:7,6,0:9,6,0:9,5,0:10,5,0:8,6,0:10,6,0:11,5,0:11,4,0:11,3,0:10,4,0:10,3,0:10,2,0:9,4,0:8,4,0:7,4,0:8,3,0:7,3,0:9,3,0:8,2,0:8,1,0:9,1,0:9,2,0:7,2,0:7,1,0:7,0,0:8,0,0:9,0,0:10,0,0:10,1,0:11,0,0:5,4,0:12,4,0:13,4,0:14,4,0
-1;Crew Quarters Hidden:-7,-7,0:6,6,0:6,5,0:6,4,0:6,3,0:6,2,0:6,1,0:6,0,0:5,0,0:5,3,0:5,2,0:5,1,0:3,2,0:4,2,0:4,3,0:4,4,0:4,5,0:4,6,0:5,6,0:5,5,0:12,6,0:11,6,0:13,6,0:13,5,0:12,5,0:8,5,0
-2;Maintainence:-8,-8,0:22,4,0:21,4,0:20,4,0:20,3,0:19,3,0:19,2,0:19,4,0:20,2,0:20,1,0:21,1,0:22,1,0:22,0,0:22,2,0:22,3,0:21,3,0:21,2,0:20,5,0:20,6,0:20,7,0:19,7,0:19,6,0:18,7,0:17,7,0:17,8,0:17,9,0:17,10,0:17,11,0:18,11,0:18,10,0:18,9,0:18,8,0:14,12,0
-3;Maintainence Hidden:-7,-8,0:18,6,0:17,6,0:16,6,0:16,7,0:16,8,0:16,9,0:16,10,0:16,11,0:15,11,0:15,10,0:15,9,0:15,8,0:14,11,0:13,12,0:12,12,0:12,11,0:13,11,0:13,10,0:12,10,0:11,10,0:10,10,0:9,10,0:9,11,0:9,12,0:8,12,0:8,13,0:7,13,0:6,13,0:6,12,0:6,11,0:6,10,0:7,10,0:7,11,0:7,12,0:8,11,0:10,11,0:11,11,0:11,12,0:10,12,0:9,13,0:19,1,0:19,0,0:20,0,0:21,0,0:21,-1,0:20,-1,0:19,-1,0
-4;Internals:-8,-10,0:15,7,0:15,6,0:15,5,0:16,5,0:14,5,0:19,5,0:14,10,0:14,9,0:13,9,0:12,9,0:11,9,0:10,9,0:9,9,0:8,9,0:7,9,0:6,9,0:5,9,0:8,10,0:6,7,0:5,7,0:4,7,0:3,7,0
-5;Internals Hidden:-7,-10,0:5,8,0:6,8,0:7,8,0:8,8,0:9,8,0:10,8,0:11,8,0:12,8,0:13,8,0:14,8,0:14,7,0:13,7,0:12,7,0:11,7,0:10,7,0:9,7,0:8,7,0:7,7,0:14,6,0:17,5,0:17,4,0:18,4,0:18,5,0
-6;BRS:-8,-9,0:14,-3,0:12,-2,0:12,-1,0:12,0,0:12,1,0:12,2,0:12,3,0:11,2,0:11,1,0:13,1,0:14,1,0:15,1,0:16,1,0:17,1,0:18,1,0:18,0,0:15,0,0:13,2,0:14,2,0:15,2,0:16,2,0:17,2,0:18,2,0:18,3,0:17,3,0:16,3,0:15,3,0:14,3,0:13,3,0:16,4,0:15,4,0
-7;BRS Hidden:-7,-9,0:13,0,0:14,0,0:14,-1,0:13,-1,0:13,-2,0:14,-2,0:15,-2,0:16,-2,0:17,-2,0:18,-2,0:18,-1,0:17,-1,0:16,-1,0:15,-1,0:16,0,0:17,0,0
-8;Docking Bay:-8,-6,0:6,-1,0:7,-1,0:8,-1,0:9,-1,0:10,-1,0:11,-1,0:11,-2,0:10,-2,0:9,-2,0:8,-2,0:7,-2,0:6,-2,0:6,-3,0:7,-3,0:8,-3,0:9,-3,0:10,-3,0:11,-3,0:9,-4,0:8,-4,0:7,-4,0:6,-4,0
-9;Docking Bay Hidden:-7,-6,0:13,-3,0:12,-3,0
-10;Operations:21,7,0:21,6,0:22,6,0:22,5,0:22,7,0:21,5,0:23,5,0:23,4,0:23,3,0:23,2,0:23,1,0:23,0,0:24,1,0:24,2,0:21,10,0:-10,-5,0:-8,-5,0
-11;Operations Hidden:20,10,0:19,10,0:19,9,0:19,8,0:20,8,0:20,9,0:21,9,0:22,9,0:23,9,0:23,8,0:22,8,0:24,8,0:21,8,0:23,7,0:23,6,0:24,6,0:24,7,0:25,6,0:25,5,0:25,4,0:24,4,0:24,3,0:24,5,0:25,3,0:-7,-5,0:-9,-5,0
-12;Limbo:5,-2,0:4,-2,0:3,-2,0:2,-2,0:2,-3,0:3,-3,0:4,-3,0:5,-3,0
-13;_BOSS_Matrix:14,-3,0
-14;_SPECIAL_Map:12,3,0:9,4,0:8,10,0:22,4,0:21,7,0
-15;_SPECIAL_Save:15,0,0:13,-2,0:5,4,0:11,0,0:21,6,0:21,10,0:14,12,0
-16;_SPECIAL_Pickup:3,2,0:4,2,0:9,13,0:8,13,0:8,12,0:9,12,0:15,10,0:15,9,0:15,8,0
-17;_NONE:8,5,0
-18;_MUSEFFECT_DockPower:11,-1,0:10,-1,0:9,-1,0:8,-1,0:7,-1,0:7,-2,0:6,-2,0:6,-1,0:8,-3,0:8,-4,0:8,-2,0:9,-2,0:9,-3,0:9,-4,0:10,-2,0:11,-2,0:11,-3,0:10,-3,0:12,-3,0:13,-3,0:7,-3,0:6,-3,0:6,-4,0:7,-4,0
-[13,-2,0]
-1,0,2,0|ad0000,,,,|3|Scenes/Rooms/Biological Research Sector/save_room_brs.tscn
-[14,-2,0]
-2,0,1,2|ad0000,,,,||Scenes/Rooms/Biological Research Sector/analysis_room_brs.tscn
-[14,-3,0]
-0,2,0,0|ff0000,,,,|5|Scenes/Rooms/Biological Research Sector/containment_room.tscn
-[12,-2,0]
-2,-1,0,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/elevator_shaft_brs.tscn
-[14,-1,0]
-1,-1,0,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/laboratories_brs.tscn
-[12,-1,0]
-0,-1,0,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/elevator_shaft_brs.tscn
-[16,-1,0]
--1,-1,1,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_brs.tscn
-[17,-1,0]
-1,-1,-1,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_brs.tscn
-[18,-2,0]
-0,-1,-1,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/genetic_modification_brs.tscn
-[18,-1,0]
-0,0,1,-1|ad0000,,,,||Scenes/Rooms/Biological Research Sector/genetic_modification_brs.tscn
-[17,-2,0]
--1,0,1,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/genetic_modification_brs.tscn
-[15,-2,0]
--1,0,2,0|ad0000,,,,|2|Scenes/Rooms/Biological Research Sector/containment_access_brs.tscn
-[16,-2,0]
-1,0,-1,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/containment_access_brs.tscn
-[11,1,0]
--1,0,2,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/entry_way_brs.tscn
-[12,1,0]
--1,0,-1,1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/entry_way_brs.tscn
-[13,1,0]
--1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/entry_way_brs.tscn
-[14,1,0]
-1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/entry_way_brs.tscn
-[15,1,0]
-1,-1,1,1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/stairway_brs.tscn
-[12,0,0]
-0,1,0,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/elevator_shaft_brs.tscn
-[15,2,0]
-0,-1,1,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/stairway_brs.tscn
-[14,0,0]
-0,0,-1,-1|ad0000,,,,||Scenes/Rooms/Biological Research Sector/laboratories_brs.tscn
-[13,0,0]
--1,0,4,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/laboratories_brs.tscn
-[16,0,0]
--1,0,0,-1|ad0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_brs.tscn
-[17,0,0]
-0,0,-1,-1|ad0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_brs.tscn
-[18,0,0]
-0,1,0,0|ff0000,,,,|0|Scenes/Rooms/Biological Research Sector/reactor_control_brs.tscn
-[15,3,0]
-1,0,1,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/stairway_brs.tscn
-[13,3,0]
--1,0,1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/map_access.tscn
-[14,3,0]
-1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/map_access.tscn
-[12,3,0]
-1,0,0,0|ff0000,,,,|4|Scenes/Rooms/Biological Research Sector/map_room_lower_brs.tscn
-[16,3,0]
--1,-1,1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/lower_entryway_brs.tscn
-[16,1,0]
-0,-1,1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_chamber_brs.tscn
-[16,2,0]
--1,0,0,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_chamber_brs.tscn
-[13,2,0]
--1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/communications_bay_brs.tscn
-[14,2,0]
-1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/communications_bay_brs.tscn
-[12,2,0]
--1,0,1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/communications_bay_brs.tscn
-[15,4,0]
-1,4,0,0|ff0000,,,,|0|Scenes/Rooms/Biological Research Sector/restrooms_brs.tscn
-[11,2,0]
-1,0,0,0|ff0000,,,,|0|Scenes/Rooms/Biological Research Sector/faulty_communications_chamber_brs.tscn
+0;Crew Quarters:-8,-7,0:18,-19,0:16,-19,0:15,-19,0:14,-19,0:14,-18,0:17,-19,0:16,-18,0:15,-18,0:15,-17,0:16,-17,0:14,-17,0:17,-18,0:17,-17,0:17,-16,0:17,-15,0:15,-16,0:14,-16,0:16,-16,0:16,-15,0:15,-15,0:14,-15,0:18,-16,0:18,-15,0:18,-14,0:19,-15,0:20,-15,0:21,-15,0:16,-14,0:16,-13,0:15,-13,0:14,-13,0:14,-14,0:17,-13,0:17,-14,0:12,-15,0
+1;Crew Quarters Hidden:-7,-7,0:13,-19,0:12,-19,0:13,-18,0:13,-17,0:13,-16,0:13,-15,0:13,-14,0:20,-14,0:19,-14,0:20,-13,0:19,-13,0:18,-13,0:15,-14,0:12,-17,0:12,-18,0:12,-16,0:11,-17,0:10,-17,0:11,-15,0:11,-16,0:11,-14,0:11,-13,0:12,-14,0:12,-13,0:13,-13,0
+2;Maintainence:-8,-8,0:28,-18,0:27,-18,0:29,-18,0:29,-19,0:26,-17,0:26,-16,0:28,-17,0:27,-17,0:27,-16,0:28,-16,0:29,-16,0:29,-17,0:29,-15,0:27,-15,0:26,-15,0:28,-15,0:27,-14,0:26,-13,0:26,-12,0:25,-12,0:24,-12,0:27,-12,0:27,-13,0:25,-11,0:25,-10,0:24,-10,0:24,-11,0:24,-9,0:24,-8,0:25,-9,0:25,-8,0:21,-7,0
+3;Maintainence Hidden:-7,-8,0:27,-20,0:26,-20,0:28,-20,0:28,-19,0:27,-19,0:26,-19,0:26,-18,0:24,-13,0:25,-13,0:23,-12,0:23,-13,0:23,-11,0:23,-10,0:23,-9,0:22,-11,0:22,-10,0:22,-9,0:17,-9,0:16,-9,0:18,-9,0:19,-9,0:20,-8,0:20,-9,0:21,-8,0:22,-8,0:23,-8,0:17,-8,0:17,-7,0:18,-7,0:18,-8,0:19,-8,0:19,-7,0:20,-7,0:14,-8,0:14,-9,0:13,-9,0:13,-8,0:13,-7,0:13,-6,0:14,-6,0:14,-7,0:16,-8,0:15,-8,0:16,-6,0:16,-7,0:15,-7,0:15,-6,0
+4;Internals:-8,-10,0:26,-14,0:22,-14,0:21,-14,0:23,-14,0:13,-12,0:12,-12,0:11,-12,0:10,-12,0:22,-13,0:22,-12,0:21,-10,0:20,-10,0:21,-9,0:19,-10,0:17,-10,0:16,-10,0:18,-10,0:12,-10,0:14,-10,0:13,-10,0:15,-10,0:15,-9,0
+5;Internals Hidden:-7,-10,0:25,-14,0:25,-15,0:24,-15,0:24,-14,0:14,-12,0:15,-12,0:16,-12,0:17,-12,0:18,-12,0:19,-12,0:20,-12,0:21,-12,0:21,-13,0:21,-11,0:20,-11,0:19,-11,0:18,-11,0:17,-11,0:16,-11,0:15,-11,0:14,-11,0:13,-11,0:12,-11,0
+6;BRS:-8,-9,0:21,-22,0:19,-21,0:19,-20,0:19,-19,0:22,-19,0:25,-19,0:24,-18,0:24,-17,0:23,-17,0:23,-18,0:25,-17,0:25,-18,0:22,-17,0:22,-18,0:22,-16,0:19,-18,0:18,-18,0:20,-18,0:21,-18,0:19,-17,0:20,-17,0:21,-17,0:18,-17,0:20,-16,0:21,-16,0:19,-16,0:23,-16,0:23,-15,0:24,-16,0:25,-16,0:22,-15,0
+7;BRS Hidden:-7,-9,0:20,-21,0:21,-21,0:22,-21,0:23,-21,0:24,-21,0:25,-21,0:25,-20,0:23,-20,0:23,-19,0:24,-19,0:24,-20,0:22,-20,0:20,-20,0:21,-20,0:21,-19,0:20,-19,0
+8;Docking Bay:-8,-6,0:2,-3,0:2,-4,0:3,-4,0:3,-3,0:4,-4,0:4,-3,0:2,-2,0:2,-1,0:3,-1,0:3,-2,0:4,-2,0:5,-1,0:4,-1,0:5,-3,0:5,-4,0:5,-2,0:6,-2,0:6,-3,0:7,-3,0:6,-1,0:7,-1,0:7,-2,0
+9;Docking Bay Hidden:-7,-6,0:8,-3,0:9,-3,0
+10;Operations:-10,-5,0:-8,-5,0:30,-19,0:30,-18,0:30,-17,0:31,-17,0:31,-18,0:30,-16,0:30,-15,0:30,-14,0:28,-14,0:29,-14,0:29,-13,0:29,-12,0:28,-13,0:28,-12,0:28,-9,0
+11;Operations Hidden:-7,-5,0:-9,-5,0:31,-16,0:31,-15,0:31,-14,0:32,-14,0:32,-13,0:31,-13,0:30,-13,0:30,-12,0:30,-11,0:30,-10,0:31,-11,0:31,-12,0:32,-15,0:32,-16,0:28,-11,0:27,-11,0:26,-11,0:26,-10,0:27,-10,0:28,-10,0:29,-10,0:29,-11,0:27,-9,0:26,-9,0
+12;Limbo:-1,-2,0:-2,-2,0:-2,-3,0:-1,-3,0:0,-3,0:0,-2,0:1,-3,0:1,-2,0
+13;_BOSS_Matrix:21,-22,0
+14;_SPECIAL_Map:16,-15,0:19,-16,0:29,-15,0:28,-12,0:15,-9,0
+15;_SPECIAL_Save:20,-21,0:22,-19,0:18,-19,0:28,-13,0:28,-9,0:12,-15,0:21,-7,0
+16;_SPECIAL_Pickup:11,-17,0:10,-17,0:22,-11,0:22,-10,0:22,-9,0:16,-6,0:16,-7,0:15,-7,0:15,-6,0
+17;_NONE:15,-14,0
+18;_MUSEFFECT_DockPower:2,-3,0:2,-4,0:3,-4,0:3,-3,0:4,-4,0:4,-3,0:2,-2,0:2,-1,0:3,-1,0:3,-2,0:4,-2,0:5,-1,0:4,-1,0:5,-3,0:5,-4,0:5,-2,0:6,-2,0:6,-3,0:7,-3,0:6,-1,0:7,-1,0:7,-2,0:8,-3,0:9,-3,0
 [-10,-9,0]
 -1,-1,0,-1|ff0000,,,,||
 [-9,-9,0]
@@ -110,26 +36,6 @@ $ln;Demo Level;NewMap
 0,-1,-1,-1|b78100,,,,||
 [-7,-9,0]
 0,0,-1,0|ad0000,,,,||
-[17,2,0]
--1,0,-1,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_chamber_brs.tscn
-[18,2,0]
-0,0,-1,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_chamber_brs.tscn
-[17,1,0]
-0,-1,0,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_chamber_brs.tscn
-[18,1,0]
-0,-1,0,1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_chamber_brs.tscn
-[17,3,0]
--1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/lower_entryway_brs.tscn
-[16,4,0]
-0,0,1,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/lower_entryway_brs.tscn
-[18,3,0]
-1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/lower_entryway_brs.tscn
-[15,-1,0]
-1,0,1,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/management_brs.tscn
-[15,0,0]
-0,1,0,0|ff0000,,,,|3|Scenes/Rooms/Biological Research Sector/central_save_brs.tscn
-[13,-1,0]
-4,0,0,0|ad0000,,,,|0|Scenes/Rooms/Biological Research Sector/specimen_storage_brs.tscn
 [-10,-10,0]
 -1,-1,0,0|f200ff,,,,||
 [-9,-10,0]
@@ -152,238 +58,6 @@ $ln;Demo Level;NewMap
 0,0,-1,0|b78100,,,,||
 [-8,-9,0]
 -1,0,0,0|ff0000,,,,||
-[10,4,0]
-0,0,1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/stairway_cq.tscn
-[10,3,0]
-1,-1,1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/stairway_cq.tscn
-[10,2,0]
-0,-1,1,1|0023ff,,,,||Scenes/Rooms/Crew Quaters/stairway_cq.tscn
-[11,5,0]
-0,0,1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/elevator_cq.tscn
-[11,4,0]
-1,-1,0,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/elevator_cq.tscn
-[11,3,0]
-0,-1,1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/elevator_cq.tscn
-[10,1,0]
-2,1,0,0|0023ff,,,,|2|Scenes/Rooms/Crew Quaters/theater_cq.tscn
-[9,1,0]
-0,-1,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria.tscn
-[8,1,0]
--1,-1,1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria.tscn
-[8,2,0]
--1,0,1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria.tscn
-[9,2,0]
-1,0,-1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria.tscn
-[7,1,0]
-1,0,0,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
-[7,2,0]
-1,0,0,0|0023ff,,,,|2|Scenes/Rooms/Crew Quaters/kitchen_cq.tscn
-[7,0,0]
--1,-1,0,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
-[8,0,0]
--1,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
-[9,0,0]
--1,0,-1,1|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
-[11,0,0]
-0,0,1,0|0023ff,,,,|3|Scenes/Rooms/Crew Quaters/crew_quarters_east_save_cq.tscn
-[10,0,0]
-1,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
-[7,3,0]
--1,0,1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cryo_room.tscn
-[8,3,0]
--1,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cryo_room.tscn
-[9,3,0]
-0,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cryo_room.tscn
-[6,0,0]
-0,-1,-1,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
-[6,1,0]
-0,-1,1,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
-[6,2,0]
-0,-1,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
-[6,3,0]
-1,-1,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
-[6,4,0]
-1,-1,1,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
-[7,4,0]
--1,0,0,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/storage_cq.tscn
-[8,4,0]
-0,0,-1,0|0023ff,,,,|2|Scenes/Rooms/Crew Quaters/storage_cq.tscn
-[9,4,0]
-1,0,0,0|0023ff,,,,|4|Scenes/Rooms/Crew Quaters/crew_quarters_map.tscn
-[7,5,0]
-4,-1,0,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
-[7,6,0]
--1,0,1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
-[8,6,0]
--1,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
-[9,6,0]
--1,0,-1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
-[9,5,0]
--1,-1,0,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
-[10,5,0]
-1,-1,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
-[10,6,0]
-1,0,-1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
-[8,5,0]
-0,0,4,0|0017a2,,,,|0|Scenes/Rooms/Crew Quaters/ship_operations_room_cq.tscn
-[6,5,0]
-0,1,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
-[6,6,0]
-1,4,0,1|0017a2,,,,||Scenes/Rooms/Crew Quaters/sewage_access.tscn
-[5,1,0]
-1,-1,0,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/green_room_cq.tscn
-[5,2,0]
-0,-1,1,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/green_room_cq.tscn
-[5,3,0]
-0,0,1,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/green_room_cq.tscn
-[4,3,0]
-1,-1,0,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/engine_room_cq.tscn
-[4,4,0]
-0,-1,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/engine_room_cq.tscn
-[4,5,0]
-0,-1,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/engine_room_cq.tscn
-[4,6,0]
-1,0,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/engine_room_cq.tscn
-[5,5,0]
-0,-1,0,0|0017a2,,,,|0|Scenes/Rooms/Crew Quaters/managers_office_cq.tscn
-[5,6,0]
-0,4,1,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/managers_office_cq.tscn
-[5,0,0]
--1,0,0,0|0017a2,,,,|0|Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
-[3,2,0]
--1,0,0,0|0017a2,,,,|0|Scenes/Rooms/Crew Quaters/armory_cq.tscn
-[4,2,0]
-1,0,-1,0|0017a2,,,,|0|Scenes/Rooms/Crew Quaters/armory_cq.tscn
-[5,4,0]
-1,0,0,0|0023ff,,,,|3|Scenes/Rooms/Crew Quaters/crew_quarters_west_save_cq.tscn
-[12,4,0]
--1,0,1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/shower_access_cq.tscn
-[13,4,0]
-1,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/shower_access_cq.tscn
-[14,4,0]
-0,4,1,0|0023ff,,,,|0|Scenes/Rooms/Crew Quaters/showers_cq.tscn
-[11,6,0]
--1,0,1,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/recycling_center.tscn
-[12,6,0]
--1,0,-1,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/recycling_center.tscn
-[13,6,0]
-0,0,-1,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/recycling_center.tscn
-[12,5,0]
--1,0,0,0|0017a2,,,,|2|Scenes/Rooms/Crew Quaters/recycling_center.tscn
-[13,5,0]
-0,-1,-1,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/recycling_center.tscn
-[19,3,0]
-1,1,1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/entrance_rs.tscn
-[22,2,0]
-0,-1,-1,0|00ff91,,,,||Scenes/Rooms/Research Sector/operations_rs.tscn
-[21,3,0]
--1,1,-1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/operations_rs.tscn
-[22,3,0]
-0,0,-1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/operations_rs.tscn
-[19,4,0]
--1,0,0,0|00ff91,,,,||Scenes/Rooms/Research Sector/labs_rs.tscn
-[20,4,0]
--1,1,-1,0|00ff91,,,,||Scenes/Rooms/Research Sector/labs_rs.tscn
-[21,4,0]
-1,0,-1,1|00ff91,,,,||Scenes/Rooms/Research Sector/labs_rs.tscn
-[20,5,0]
-4,1,4,1|00ff91,,,,||Scenes/Rooms/Research Sector/jetpack_development_rs.tscn
-[19,2,0]
-1,-1,0,1|00ff91,,,,||Scenes/Rooms/Research Sector/entrance_rs.tscn
-[22,4,0]
-0,0,1,0|00ff91,,,,|4|Scenes/Rooms/Research Sector/map_room_rs.tscn
-[3,7,0]
--1,0,0,0|f200ff,,,,|0|Scenes/Rooms/Ship Internals/station_two_access_in.tscn
-[4,7,0]
--1,0,-1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/station_two_access_in.tscn
-[16,11,0]
-1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_access_rs.tscn
-[18,4,0]
-0,-1,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/sealed_station_in.tscn
-[18,7,0]
--1,1,-1,0|00ff91,,,,||Scenes/Rooms/Research Sector/server_room_rs.tscn
-[17,4,0]
--1,-1,0,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/sealed_station_in.tscn
-[9,7,0]
--1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
-[10,7,0]
--1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
-[5,7,0]
--1,0,-1,4|f200ff,,,,||Scenes/Rooms/Ship Internals/station_two_access_in.tscn
-[6,7,0]
-2,0,-1,4|f200ff,,,,||Scenes/Rooms/Ship Internals/station_two_access_in.tscn
-[8,7,0]
--1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
-[11,7,0]
--1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
-[12,7,0]
--1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
-[19,6,0]
--1,-1,1,0|00ff91,,,,||Scenes/Rooms/Research Sector/server_room_rs.tscn
-[20,6,0]
-0,-1,-1,0|00ff91,,,,||Scenes/Rooms/Research Sector/server_room_rs.tscn
-[13,7,0]
-2,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
-[13,9,0]
--1,0,0,2|f200ff,,,,||Scenes/Rooms/Ship Internals/station_one_access_in.tscn
-[8,11,0]
--1,0,1,0|00ae63,,,,||Scenes/Rooms/Research Sector/security_rs.tscn
-[10,11,0]
--1,-1,1,0|00ae63,,,,||Scenes/Rooms/Research Sector/chemical_storage_rs.tscn
-[11,11,0]
--1,-1,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/chemical_storage_rs.tscn
-[12,11,0]
-1,1,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/chemical_storage_rs.tscn
-[17,7,0]
--1,0,0,0|00ff91,,,,||Scenes/Rooms/Research Sector/server_room_rs.tscn
-[15,7,0]
-0,0,2,-1|f200ff,,,,||Scenes/Rooms/Ship Internals/station_three_access_in.tscn
-[14,9,0]
-0,-1,-1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/station_one_access_in.tscn
-[14,10,0]
-0,0,4,-1|f200ff,,,,||Scenes/Rooms/Ship Internals/station_one_access_in.tscn
-[15,11,0]
--1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_access_rs.tscn
-[14,5,0]
--1,2,0,4|f200ff,,,,||Scenes/Rooms/Ship Internals/station_four_access_in.tscn
-[15,5,0]
--1,0,-1,4|f200ff,,,,||Scenes/Rooms/Ship Internals/station_four_access_in.tscn
-[19,7,0]
--1,0,-1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/server_room_rs.tscn
-[20,7,0]
-0,0,-1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/server_room_rs.tscn
-[24,3,0]
--1,-1,0,1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[25,3,0]
-0,-1,-1,0|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[24,4,0]
--1,-1,0,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[25,4,0]
-0,-1,-1,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[25,5,0]
-0,-1,-1,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[24,6,0]
--1,0,-1,0|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[25,6,0]
-0,0,-1,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[20,8,0]
--1,-1,-1,0|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
-[21,8,0]
--1,-1,-1,0|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
-[22,8,0]
-1,-1,-1,0|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
-[19,9,0]
--1,1,0,-1|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
-[20,9,0]
--1,0,-1,-1|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
-[21,9,0]
--1,0,-1,-1|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
-[22,9,0]
-0,0,-1,-1|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
-[17,5,0]
-0,0,1,-1|9d00a6,,,,||Scenes/Rooms/Ship Internals/sealed_station_in.tscn
-[19,5,0]
-4,0,2,0|f200ff,,,,||Scenes/Rooms/Ship Internals/damaged_shaft_in.tscn
 [39,16,0]
 -1,0,0,1|||
 [40,16,0]
@@ -484,869 +158,813 @@ $ln;Demo Level;NewMap
 -1,0,0,0|aeae94,,,,||
 [-7,-5,0]
 0,0,-1,0|77775d,,,,||
-[22,0,0]
-1,-1,0,0|00ff91,,,,||Scenes/Rooms/Research Sector/specimen_anaysis_rs.tscn
-[20,1,0]
--1,0,1,0|00ff91,,,,||Scenes/Rooms/Research Sector/specimen_anaysis_rs.tscn
-[21,1,0]
--1,0,-1,0|00ff91,,,,||Scenes/Rooms/Research Sector/specimen_anaysis_rs.tscn
-[22,1,0]
-0,0,-1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/specimen_anaysis_rs.tscn
-[5,-2,0]
-2,0,1,0|000000,,,,||Scenes/Rooms/Limbo/boarding_tunnel.tscn
-[4,-3,0]
-1,-1,0,0|000000,,,,||Scenes/Rooms/Limbo/crew_quarters.tscn
-[4,-2,0]
-1,0,1,-1|000000,,,,||Scenes/Rooms/Limbo/crew_quarters.tscn
-[5,-3,0]
-0,0,1,0|000000,,,,||Scenes/Rooms/Limbo/ControlRoom.tscn
-[2,-3,0]
--1,-1,0,0|000000,,,,||Scenes/Rooms/Limbo/storage_and_operations.tscn
-[3,-3,0]
-0,0,-1,0|000000,,,,||Scenes/Rooms/Limbo/storage_and_operations.tscn
-[2,-2,0]
--1,0,0,-1|000000,,,,||Scenes/Rooms/Limbo/storage_and_operations.tscn
-[3,-2,0]
+[-1,-2,0]
 1,0,-1,0|000000,,,,||Scenes/Rooms/Limbo/storage_and_operations.tscn
-[23,8,0]
--1,-1,1,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[23,9,0]
-0,0,0,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[24,8,0]
-0,0,-1,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[15,8,0]
-1,-1,0,0|00ae63,,,,||Scenes/Rooms/Research Sector/jetpack_exercise_course_rs.tscn
-[15,9,0]
-0,-1,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/jetpack_exercise_course_rs.tscn
-[15,10,0]
-0,0,0,-1|00ae63,,,,|0|Scenes/Rooms/Research Sector/jetpack_exercise_course_rs.tscn
-[16,6,0]
-1,-1,4,0|00ae63,,,,||Scenes/Rooms/Research Sector/workshop_rs.tscn
-[16,7,0]
-0,-1,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/workshop_rs.tscn
-[16,8,0]
-0,-1,1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/workshop_rs.tscn
-[16,9,0]
-0,-1,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/workshop_rs.tscn
-[16,10,0]
-1,0,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/workshop_rs.tscn
-[17,8,0]
-0,-1,0,0|00ff91,,,,|0|Scenes/Rooms/Research Sector/central_labs_rs.tscn
-[17,9,0]
-1,-1,0,-1|00ff91,,,,||Scenes/Rooms/Research Sector/central_labs_rs.tscn
-[17,10,0]
-1,-1,1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/central_labs_rs.tscn
-[17,11,0]
-1,0,1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/central_labs_rs.tscn
-[18,8,0]
-0,-1,0,1|00ff91,,,,||Scenes/Rooms/Research Sector/freezer_rs.tscn
-[18,9,0]
-0,0,1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/freezer_rs.tscn
-[18,10,0]
-0,-1,1,0|00ff91,,,,||Scenes/Rooms/Research Sector/simulation_chamber_rs.tscn
-[18,11,0]
-0,0,1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/simulation_chamber_rs.tscn
-[17,6,0]
--1,0,1,0|00ae63,,,,||Scenes/Rooms/Research Sector/ventilation_rs.tscn
-[18,6,0]
-1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/ventilation_rs.tscn
-[35,-11,0]
--1,0,0,0|ffc8c8,,,,||
-[36,-11,0]
--1,0,-1,0|ffc8c8,,,,||
-[37,-11,0]
-0,0,-1,-1|ffc8c8,,,,||
-[37,-12,0]
-0,-1,-1,0|ffc8c8,,,,||
-[36,-12,0]
--1,0,0,0|ffc8c8,,,,||
-[33,-12,0]
--1,-1,0,0|ffc8c8,,,,||
-[34,-12,0]
-1,-1,-1,0|ffc8c8,,,,||
-[33,-11,0]
--1,0,-1,-1|ffc8c8,,,,||
-[34,-11,0]
-0,0,-1,-1|ffc8c8,,,,||
-[31,-11,0]
--1,0,0,-1|ffc8c8,,,,||
-[32,-11,0]
--1,0,-1,0|ffc8c8,,,,||
-[31,-12,0]
-1,-1,0,0|ffc8c8,,,,||
-[30,-14,0]
-1,-1,0,-1|ffc8c8,,,,||
-[30,-13,0]
-1,-1,1,-1|ffc8c8,,,,||
-[31,-14,0]
--1,0,1,0|ffc8c8,,,,||
-[32,-14,0]
--1,0,-1,0|ffc8c8,,,,||
-[33,-14,0]
-1,0,-1,0|ffc8c8,,,,||
-[31,-13,0]
--1,0,1,0|ffc8c8,,,,||
-[32,-13,0]
-0,0,-1,0|ffc8c8,,,,||
-[33,-13,0]
-1,0,0,0|ffc8c8,,,,||
-[29,-13,0]
-1,0,0,0|ffc8c8,,,,||
-[35,-14,0]
-0,-1,1,0|ffc8c8,,,,||
-[35,-13,0]
-1,-1,0,-1|ffc8c8,,,,||
-[35,-12,0]
-0,0,1,-1|ffc8c8,,,,||
-[36,-13,0]
--1,0,1,0|ffc8c8,,,,||
-[37,-13,0]
-1,0,-1,0|ffc8c8,,,,||
-[38,-13,0]
-0,0,1,0|ffc8c8,,,,||
-[34,-15,0]
-0,-1,1,1|ffc8c8,,,,||
-[34,-14,0]
-1,-1,1,-1|ffc8c8,,,,||
-[34,-13,0]
-0,0,1,-1|ffc8c8,,,,||
-[34,-16,0]
-1,1,0,0|ffc8c8,,,,||
-[32,-16,0]
--1,-1,1,0|ffc8c8,,,,||
-[33,-16,0]
-0,-1,-1,0|ffc8c8,,,,||
-[32,-15,0]
--1,0,1,-1|ffc8c8,,,,||
-[33,-15,0]
-1,0,-1,-1|ffc8c8,,,,||
-[31,-15,0]
-1,0,0,0|ffc8c8,,,,||
-[31,-17,0]
--1,-1,0,0|ffc8c8,,,,||
-[31,-16,0]
-1,0,0,-1|ffc8c8,,,,||
-[32,-17,0]
--1,0,-1,0|ffc8c8,,,,||
-[33,-17,0]
--1,0,-1,1|ffc8c8,,,,||
-[34,-17,0]
-1,0,-1,0|ffc8c8,,,,||
-[35,-17,0]
-0,0,1,0|ffc8c8,,,,||
-[34,-20,0]
--1,-1,0,0|ffedc8,,,,||
-[35,-20,0]
-1,-1,-1,0|ffedc8,,,,||
-[34,-19,0]
--1,-1,1,-1|ffc8c8,,,,||
-[35,-19,0]
-0,-1,-1,-1|ffc8c8,,,,||
-[34,-18,0]
--1,0,1,-1|ffc8c8,,,,||
-[35,-18,0]
-0,0,-1,-1|ffc8c8,,,,||
-[36,-20,0]
--1,0,1,0|ffedc8,,,,||
-[37,-20,0]
-0,0,-1,0|ffedc8,,,,||
-[32,-18,0]
--1,0,1,0|ffc8c8,,,,||
-[33,-18,0]
-1,1,-1,0|ffc8c8,,,,||
-[30,-19,0]
--1,-1,0,0|ff0000,,,,||
-[31,-19,0]
-0,-1,-1,0|ffc8c8,,,,||
-[30,-18,0]
--1,0,0,-1|ffc8c8,,,,||
-[31,-18,0]
-1,0,-1,-1|ffc8c8,,,,||
-[30,-21,0]
--1,-1,0,0|ffc8c8,,,,||
-[31,-21,0]
-1,-1,-1,0|ffc8c8,,,,||
-[30,-20,0]
--1,0,0,-1|ffc8c8,,,,||
-[31,-20,0]
-0,0,-1,-1|ffc8c8,,,,||
-[32,-20,0]
-1,0,0,0|ffc8c8,,,,||
-[32,-21,0]
-1,0,1,0|ffc8c8,,,,||
-[32,-19,0]
-1,0,1,0|ffc8c8,,,,||
-[33,-21,0]
-0,-1,1,0|ffc8c8,,,,||
-[33,-20,0]
-0,-1,1,-1|ffc8c8,,,,||
-[33,-19,0]
-1,0,1,-1|ffc8c8,,,,||
-[30,-11,0]
-1,0,0,1|ffc8c8,,,,||
-[30,-12,0]
-0,1,0,-1|ffc8c8,,,,||
-[29,-12,0]
-0,-1,0,0|ffedc8,,,,||
-[29,-11,0]
-0,0,1,-1|ffedc8,,,,||
-[28,-14,0]
-1,-1,0,0|ffedc8,,,,||
-[28,-13,0]
-0,-1,0,-1|ffedc8,,,,||
-[28,-12,0]
-0,-1,0,-1|ffedc8,,,,||
-[28,-11,0]
-1,0,0,-1|ffedc8,,,,||
-[29,-16,0]
-1,-1,0,0|ffedc8,,,,||
-[29,-15,0]
-0,-1,1,-1|ffedc8,,,,||
-[29,-14,0]
-0,0,1,-1|ffedc8,,,,||
-[27,-15,0]
--1,0,0,0|ffedc8,,,,||
-[28,-15,0]
-1,0,-1,0|13ff00,,,,||
-[30,-17,0]
-0,-1,-1,0|ffedc8,,,,||
-[30,-16,0]
-0,-1,1,-1|ffedc8,,,,||
-[30,-15,0]
-0,-1,0,-1|ffedc8,,,,||
-[29,-17,0]
--1,0,0,0|ffedc8,,,,||
-[32,-12,0]
-0,0,0,0|ffedc8,,,,||
-[36,-14,0]
-1,0,0,0|ffc8c8,,,,||
-[37,-14,0]
--1,0,1,0|ffc8c8,,,,||
-[38,-14,0]
-1,0,-1,0|ffc8c8,,,,||
-[39,-16,0]
-1,-1,0,1|ffc8c8,,,,||
-[39,-15,0]
-0,-1,1,-1|ffc8c8,,,,||
-[39,-14,0]
-1,0,1,-1|ffc8c8,,,,||
-[39,-17,0]
-0,1,0,0|c8cdff,,,,||
-[40,-16,0]
-0,-1,1,0|ffc8c8,,,,||
-[40,-15,0]
--1,0,0,-1|ffedc8,,,,||
-[41,-15,0]
--1,0,-1,-1|ffedc8,,,,||
-[41,-16,0]
-0,-1,0,0|ffedc8,,,,||
-[42,-15,0]
-0,0,-1,-1|ffedc8,,,,||
-[42,-16,0]
-0,-1,0,1|ffedc8,,,,||
-[42,-17,0]
-0,1,0,0|ffedc8,,,,||
-[41,-14,0]
--1,0,-1,0|ffc8c8,,,,||
-[42,-14,0]
-0,0,-1,0|ffc8c8,,,,||
-[40,-14,0]
--1,-1,1,0|ffc8c8,,,,||
-[40,-13,0]
-0,0,1,-1|ffc8c8,,,,||
-[39,-13,0]
-1,0,0,0|ffc8c8,,,,||
-[36,-15,0]
--1,0,1,0|ffedc8,,,,||
-[37,-15,0]
--1,0,-1,0|ffedc8,,,,||
-[38,-15,0]
-1,0,-1,0|ffedc8,,,,||
-[35,-15,0]
-1,0,0,0|ffedc8,,,,||
-[35,-16,0]
--1,0,1,0|ffc8c8,,,,||
-[36,-16,0]
--1,0,-1,1|ffc8c8,,,,||
-[37,-16,0]
--1,0,-1,0|ffc8c8,,,,||
-[38,-16,0]
-0,0,-1,0|ffc8c8,,,,||
-[36,-19,0]
-1,-1,0,0|ffedc8,,,,||
-[36,-18,0]
-0,-1,0,-1|ffedc8,,,,||
-[36,-17,0]
-1,1,0,-1|ffc8c8,,,,||
-[37,-17,0]
--1,0,1,0|c8cdff,,,,||
-[38,-17,0]
-0,0,-1,-1|c8cdff,,,,||
-[38,-18,0]
-1,-1,1,0|c8cdff,,,,||
-[37,-18,0]
-1,0,0,0|c8cdff,,,,||
-[37,-19,0]
-1,0,1,0|c8cdff,,,,||
-[38,-19,0]
-1,0,1,1|c8cdff,,,,||
-[38,-20,0]
-0,1,0,0|c8cdff,,,,||
-[39,-19,0]
--1,0,1,0|c8cdff,,,,||
-[40,-19,0]
-1,0,-1,0|c8cdff,,,,||
-[41,-19,0]
--1,0,1,0|c8cdff,,,,||
-[42,-19,0]
-0,-1,-1,0|c8cdff,,,,||
-[42,-18,0]
-0,0,1,-1|c8cdff,,,,||
-[40,-18,0]
--1,-1,1,0|c8cdff,,,,||
-[41,-18,0]
-1,-1,-1,0|c8cdff,,,,||
-[40,-17,0]
--1,0,0,-1|c8cdff,,,,||
-[41,-17,0]
-0,0,-1,-1|c8cdff,,,,||
-[39,-18,0]
-1,0,1,0|c8cdff,,,,||
-[43,-15,0]
-0,-1,0,0|ffedc8,,,,||
-[43,-14,0]
-1,1,0,-1|ffc8c8,,,,||
-[46,-15,0]
-0,-1,-1,0|ffedc8,,,,||
-[45,-14,0]
--1,1,0,0|ffc8c8,,,,||
-[46,-14,0]
-0,0,-1,-1|ffedc8,,,,||
-[19,-1,0]
--1,0,0,0|00ae63,,,,|0|Scenes/Rooms/Research Sector/storage_rs.tscn
-[19,0,0]
--1,-1,0,0|00ae63,,,,||Scenes/Rooms/Research Sector/storage_rs.tscn
-[19,1,0]
-1,1,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/storage_rs.tscn
-[20,0,0]
--1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/storage_rs.tscn
-[21,0,0]
-0,0,-1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/storage_rs.tscn
-[21,-1,0]
-0,-1,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/storage_rs.tscn
-[20,-1,0]
--1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/storage_rs.tscn
-[20,2,0]
--1,-1,1,0|00ff91,,,,||Scenes/Rooms/Research Sector/operations_rs.tscn
-[21,2,0]
--1,-1,-1,0|00ff91,,,,||Scenes/Rooms/Research Sector/operations_rs.tscn
-[20,3,0]
--1,0,1,-1|00ff91,,,,|0|Scenes/Rooms/Research Sector/operations_rs.tscn
-[23,0,0]
-0,1,1,0|aeae94,,,,||Scenes/Rooms/Operations/view_port_op.tscn
-[23,3,0]
-0,-1,0,1|aeae94,,,,|0|Scenes/Rooms/Operations/elevator_op.tscn
-[23,4,0]
-0,-1,0,-1|aeae94,,,,||Scenes/Rooms/Operations/elevator_op.tscn
-[23,5,0]
-0,0,1,-1|aeae94,,,,||Scenes/Rooms/Operations/elevator_op.tscn
-[22,5,0]
-1,-1,1,0|aeae94,,,,||Scenes/Rooms/Operations/stairway_op.tscn
-[21,5,0]
-1,0,4,0|aeae94,,,,||Scenes/Rooms/Operations/closet_op.tscn
-[21,6,0]
-1,0,0,0|aeae94,,,,|3|Scenes/Rooms/Operations/save_room_op.tscn
-[21,7,0]
-1,0,0,0|aeae94,,,,|4|Scenes/Rooms/Operations/map_room_op.tscn
-[22,6,0]
-0,-1,1,-1|aeae94,,,,||Scenes/Rooms/Operations/stairway_op.tscn
-[22,7,0]
-0,0,1,-1|aeae94,,,,||Scenes/Rooms/Operations/stairway_op.tscn
-[23,1,0]
--1,-1,0,1|aeae94,,,,||Scenes/Rooms/Operations/bridge_op.tscn
-[24,1,0]
-0,-1,-1,0|aeae94,,,,||Scenes/Rooms/Operations/bridge_op.tscn
-[23,2,0]
--1,1,0,-1|aeae94,,,,||Scenes/Rooms/Operations/bridge_op.tscn
-[24,2,0]
-0,1,-1,-1|aeae94,,,,||Scenes/Rooms/Operations/bridge_op.tscn
-[23,6,0]
--1,-1,0,0|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[23,7,0]
--1,-1,0,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[24,7,0]
-0,-1,-1,0|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[24,5,0]
--1,0,0,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
-[19,8,0]
--1,-1,0,0|77775d,,,,|5|Scenes/Rooms/Operations/waterways_op.tscn
-[19,10,0]
--1,0,0,1|77775d,,,,||Scenes/Rooms/Operations/lower_viewport_op.tscn
-[20,10,0]
-1,0,-1,0|77775d,,,,|2|Scenes/Rooms/Operations/lower_viewport_op.tscn
-[21,10,0]
-0,0,1,0|aeae94,,,,|3|Scenes/Rooms/Operations/lower_save_room_op.tscn
-[12,12,0]
--1,0,0,1|00ae63,,,,||Scenes/Rooms/Research Sector/save_access_rs.tscn
-[13,12,0]
-1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/save_access_rs.tscn
-[14,12,0]
-0,0,1,0|00ff91,,,,|3|Scenes/Rooms/Research Sector/save_room_rs.tscn
-[10,12,0]
--1,0,0,-1|00ae63,,,,|0|Scenes/Rooms/Research Sector/chemical_storage_rs.tscn
-[14,6,0]
-0,-1,0,2|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_crossroads_in.tscn
-[14,7,0]
-2,2,2,-1|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_crossroads_in.tscn
-[15,6,0]
-4,-1,0,0|f200ff,,,,||Scenes/Rooms/Ship Internals/station_three_access_in.tscn
-[18,5,0]
-2,0,0,-1|9d00a6,,,,||Scenes/Rooms/Ship Internals/sealed_station_in.tscn
-[16,5,0]
-1,0,-1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/station_four_access_in.tscn
-[6,9,0]
--1,0,1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/management_access_in.tscn
-[7,9,0]
-1,0,-1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/management_access_in.tscn
-[7,7,0]
--1,0,2,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
-[14,11,0]
--1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_access_rs.tscn
-[13,10,0]
-4,-1,1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_access_rs.tscn
-[13,11,0]
--1,0,1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/classified_access_rs.tscn
-[12,10,0]
-1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_upper_labs_rs.tscn
-[9,10,0]
--1,0,0,0|00ae63,,,,|0|Scenes/Rooms/Research Sector/classified_upper_labs_rs.tscn
-[10,10,0]
--1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_upper_labs_rs.tscn
-[11,10,0]
--1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_upper_labs_rs.tscn
-[8,10,0]
-0,0,4,1|f200ff,,,,|4|Scenes/Rooms/Ship Internals/map_room_in.tscn
-[6,10,0]
--1,-1,0,0|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
-[7,10,0]
-4,-1,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
-[6,11,0]
--1,-1,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
-[7,11,0]
-1,-1,-1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
-[6,12,0]
--1,-1,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
-[7,12,0]
-0,-1,-1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
-[6,13,0]
--1,0,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
-[7,13,0]
-1,0,-1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
-[8,12,0]
--1,-1,0,0|00ae63,,,,||Scenes/Rooms/Research Sector/meta_physics_rnd_rs.tscn
-[9,12,0]
-0,-1,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/meta_physics_rnd_rs.tscn
-[8,13,0]
--1,0,1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/meta_physics_rnd_rs.tscn
-[9,13,0]
-0,0,-1,-1|00ae63,,,,|0|Scenes/Rooms/Research Sector/meta_physics_rnd_rs.tscn
-[8,9,0]
-1,1,1,2|f200ff,,,,||Scenes/Rooms/Ship Internals/lower_crossroads_in.tscn
-[5,8,0]
--1,0,0,0|9d00a6,,,,|0|Scenes/Rooms/Ship Internals/central_railway_in.tscn
-[6,8,0]
--1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
-[7,8,0]
--1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
-[8,8,0]
--1,2,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
-[9,8,0]
--1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
-[10,8,0]
--1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
-[11,8,0]
--1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
-[12,8,0]
--1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
-[13,8,0]
--1,2,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
-[14,8,0]
-0,0,-1,2|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
-[5,9,0]
-1,0,0,0|f200ff,,,,|0|Scenes/Rooms/Ship Internals/management_in.tscn
-[9,9,0]
--1,0,1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/escape_pods_in.tscn
-[10,9,0]
--1,0,-1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/escape_pods_in.tscn
-[11,9,0]
-1,0,-1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/escape_pods_in.tscn
-[12,9,0]
-0,0,1,0|f200ff,,,,|5|Scenes/Rooms/Ship Internals/station_auto_pilot_in.tscn
-[44,-16,0]
--1,0,0,0|ffedc8,,,,||
-[45,-16,0]
--1,0,-1,0|ffedc8,,,,||
-[46,-16,0]
-0,0,-1,-1|ffedc8,,,,||
-[46,-17,0]
-1,-1,0,0|ffedc8,,,,||
-[45,-15,0]
--1,0,-1,0|ffedc8,,,,||
-[44,-15,0]
--1,-1,0,0|ffedc8,,,,||
-[44,-14,0]
-0,0,1,-1|ffedc8,,,,||
-[43,-17,0]
--1,-1,0,0|ffedc8,,,,||
-[43,-16,0]
-0,0,0,-1|ffedc8,,,,||
-[44,-17,0]
--1,0,-1,0|ffedc8,,,,||
-[45,-17,0]
-0,0,-1,-1|ffedc8,,,,||
-[45,-18,0]
-0,-1,-1,0|ffedc8,,,,||
-[43,-18,0]
--1,0,0,0|ffedc8,,,,||
-[44,-18,0]
--1,0,-1,0|ffedc8,,,,||
-[47,-17,0]
-0,1,1,0|ffedc8,,,,||
-[47,-16,0]
--1,-1,0,1|ffedc8,,,,||
-[48,-16,0]
-0,-1,-1,0|ffedc8,,,,||
-[47,-15,0]
--1,1,0,-1|ffedc8,,,,||
-[48,-15,0]
-0,1,-1,-1|ffedc8,,,,||
-[48,-14,0]
--1,-1,0,1|ffedc8,,,,||
-[49,-14,0]
-0,-1,-1,0|ffedc8,,,,||
-[48,-13,0]
--1,-1,0,-1|ffedc8,,,,||
-[49,-13,0]
-0,-1,-1,-1|ffedc8,,,,||
-[48,-12,0]
--1,0,0,-1|ffedc8,,,,||
-[49,-12,0]
-0,-1,-1,-1|ffedc8,,,,||
-[49,-11,0]
-0,0,-1,-1|ffedc8,,,,||
-[47,-11,0]
--1,-1,0,0|ccffc8,,,,||
-[48,-11,0]
--1,0,-1,0|ffedc8,,,,||
-[47,-10,0]
--1,-1,0,-1|ccffc8,,,,||
-[48,-10,0]
-0,-1,-1,0|ccffc8,,,,||
-[47,-9,0]
--1,-1,1,-1|ccffc8,,,,||
-[48,-9,0]
-0,0,-1,-1|ccffc8,,,,||
-[47,-8,0]
-0,0,0,-1|ccffc8,,,,||
-[43,-9,0]
--1,-1,0,0|ccffc8,,,,||
-[44,-9,0]
--1,-1,-1,0|ccffc8,,,,||
-[45,-9,0]
--1,-1,-1,0|ccffc8,,,,||
-[46,-9,0]
-1,-1,-1,0|ccffc8,,,,||
-[43,-8,0]
--1,1,0,-1|ccffc8,,,,||
-[44,-8,0]
--1,0,-1,-1|ccffc8,,,,||
-[45,-8,0]
--1,0,-1,-1|ccffc8,,,,||
-[46,-8,0]
-0,0,-1,-1|ccffc8,,,,||
-[43,-7,0]
--1,0,0,1|ccffc8,,,,||
-[44,-7,0]
-1,0,-1,0|ccffc8,,,,||
-[45,-7,0]
-0,0,1,0|ccffc8,,,,||
-[42,-7,0]
-0,-1,1,0|ffedc8,,,,||
-[42,-6,0]
-0,0,1,-1|ffedc8,,,,||
-[42,-9,0]
-0,-1,0,1|ffc8c8,,,,||
-[42,-8,0]
-0,0,1,-1|ffc8c8,,,,||
-[41,-9,0]
-0,-1,0,0|ffedc8,,,,||
-[41,-8,0]
-1,-1,0,-1|ffc8c8,,,,||
-[41,-7,0]
-1,-1,1,-1|ffedc8,,,,||
-[41,-6,0]
-1,0,1,-1|ffedc8,,,,||
-[41,-10,0]
--1,0,0,0|ffc8c8,,,,||
-[42,-10,0]
--1,1,-1,0|ffc8c8,,,,||
-[43,-10,0]
--1,0,-1,-1|ffc8c8,,,,||
-[44,-10,0]
-0,0,-1,-1|ffc8c8,,,,||
-[43,-11,0]
--1,-1,1,0|ffc8c8,,,,||
-[44,-11,0]
-0,-1,-1,1|ffc8c8,,,,||
-[45,-10,0]
-1,0,0,0|ffedc8,,,,||
-[45,-11,0]
-1,0,0,0|ffedc8,,,,||
-[45,-12,0]
-1,0,1,0|ffedc8,,,,||
-[46,-12,0]
-1,-1,1,0|ffedc8,,,,||
-[46,-11,0]
-0,-1,1,-1|ffedc8,,,,||
-[46,-10,0]
-0,0,1,-1|ffedc8,,,,||
-[46,-13,0]
-0,0,1,0|ffc8c8,,,,||
-[43,-13,0]
--1,0,0,1|ffc8c8,,,,||
-[44,-13,0]
--1,1,-1,0|ffc8c8,,,,||
-[45,-13,0]
-1,0,-1,1|ffc8c8,,,,||
-[44,-12,0]
-1,1,1,1|ffc8c8,,,,||
-[43,-12,0]
-1,0,1,0|ccffc8,,,,||
-[47,-14,0]
-0,-1,0,1|ffedc8,,,,||
-[47,-13,0]
-0,-1,0,-1|ffedc8,,,,||
-[47,-12,0]
-0,0,1,-1|ffedc8,,,,||
-[42,-13,0]
-0,-1,-1,0|ccffc8,,,,||
-[42,-12,0]
-1,0,0,-1|ccffc8,,,,||
-[41,-13,0]
--1,-1,0,0|ccffc8,,,,||
-[41,-12,0]
-0,0,1,-1|ccffc8,,,,||
-[38,-12,0]
--1,1,0,0|ccffc8,,,,||
-[39,-12,0]
--1,0,-1,0|ccffc8,,,,||
-[40,-12,0]
-1,0,-1,0|ccffc8,,,,||
-[38,-11,0]
-0,-1,0,1|ccffc8,,,,||
-[38,-10,0]
-1,1,1,-1|ccffc8,,,,||
-[39,-11,0]
-1,-1,0,0|ccffc8,,,,||
-[39,-10,0]
-0,0,1,-1|ccffc8,,,,||
-[41,-11,0]
--1,0,1,0|ffc8c8,,,,||
-[42,-11,0]
-1,0,-1,0|ffc8c8,,,,||
-[40,-11,0]
-1,-1,1,0|ffc8c8,,,,||
-[40,-10,0]
-0,-1,0,-1|ffc8c8,,,,||
-[40,-9,0]
-0,-1,1,-1|ffc8c8,,,,||
-[40,-8,0]
-0,-1,0,-1|ffedc8,,,,||
-[40,-7,0]
-1,0,0,-1|ffedc8,,,,||
-[37,-6,0]
--1,0,1,-1|ccffc8,,,,||
-[38,-6,0]
--1,0,-1,0|ccffc8,,,,||
-[39,-6,0]
--1,0,-1,0|ccffc8,,,,||
-[40,-6,0]
-1,0,-1,0|ccffc8,,,,||
-[37,-7,0]
-1,-1,1,0|ccffc8,,,,||
-[38,-8,0]
-0,-1,-1,0|ccffc8,,,,||
-[38,-7,0]
-0,0,1,-1|ccffc8,,,,||
-[37,-8,0]
--1,0,0,1|ccffc8,,,,||
-[39,-9,0]
-1,-1,0,0|ffc8c8,,,,||
-[39,-8,0]
-0,-1,0,-1|ffc8c8,,,,||
-[39,-7,0]
-0,0,0,-1|fdff00,,,,||
-[27,-10,0]
--1,0,0,0|ccffc8,,,,||
-[28,-10,0]
--1,0,-1,0|ccffc8,,,,||
-[29,-10,0]
--1,0,-1,0|ccffc8,,,,||
-[30,-10,0]
-1,0,-1,0|ccffc8,,,,||
-[31,-10,0]
--1,0,1,0|ccffc8,,,,||
-[32,-10,0]
--1,0,-1,0|ccffc8,,,,||
-[33,-10,0]
--1,0,-1,0|ccffc8,,,,||
-[34,-10,0]
--1,0,-1,0|ccffc8,,,,||
-[35,-10,0]
--1,0,-1,0|ccffc8,,,,||
-[36,-10,0]
--1,0,-1,0|ccffc8,,,,||
-[37,-10,0]
-1,0,-1,0|ccffc8,,,,||
-[29,-9,0]
--1,0,0,0|ccffc8,,,,||
-[30,-9,0]
--1,0,-1,0|ccffc8,,,,||
-[31,-9,0]
--1,0,-1,0|ccffc8,,,,||
-[32,-9,0]
--1,1,-1,0|ccffc8,,,,||
-[33,-9,0]
--1,0,-1,0|ccffc8,,,,||
-[34,-9,0]
--1,0,-1,0|ccffc8,,,,||
-[35,-9,0]
--1,0,-1,0|ccffc8,,,,||
-[36,-9,0]
--1,0,-1,0|ccffc8,,,,||
-[37,-9,0]
--1,1,-1,0|ccffc8,,,,||
-[38,-9,0]
-0,0,-1,1|ccffc8,,,,||
-[29,-8,0]
-1,0,0,0|ccffc8,,,,||
-[30,-8,0]
--1,0,1,0|ccffc8,,,,||
-[31,-8,0]
-1,0,-1,0|ccffc8,,,,||
-[32,-8,0]
-1,1,1,1|ccffc8,,,,||
-[33,-8,0]
--1,0,1,0|ccffc8,,,,||
-[34,-8,0]
--1,0,-1,0|ccffc8,,,,||
-[35,-8,0]
-1,0,-1,0|ccffc8,,,,||
-[36,-8,0]
-0,0,1,0|ccffc8,,,,||
-[33,-7,0]
--1,0,0,0|ccffc8,,,,||
-[34,-7,0]
--1,0,-1,0|ccffc8,,,,||
-[35,-7,0]
--1,0,-1,0|ccffc8,,,,||
-[36,-7,0]
-1,0,-1,0|ccffc8,,,,||
-[32,-7,0]
-0,0,1,0|ccffc8,,,,||
-[30,-7,0]
--1,-1,0,0|ccffc8,,,,||
-[31,-7,0]
-1,-1,-1,0|ccffc8,,,,||
-[30,-6,0]
--1,-1,0,-1|ccffc8,,,,||
-[31,-6,0]
-1,-1,-1,-1|ccffc8,,,,||
-[30,-5,0]
--1,-1,0,-1|ccffc8,,,,||
-[31,-5,0]
-0,-1,-1,-1|ccffc8,,,,||
-[30,-4,0]
--1,0,0,-1|ccffc8,,,,||
-[31,-4,0]
-1,0,-1,-1|ccffc8,,,,||
-[32,-5,0]
--1,-1,0,0|ccffc8,,,,||
-[33,-5,0]
-0,-1,-1,0|ccffc8,,,,||
-[32,-4,0]
--1,0,1,-1|ccffc8,,,,||
-[33,-4,0]
-0,0,-1,-1|0200ff,,,,||
-[32,-6,0]
--1,0,1,0|ccffc8,,,,||
-[33,-6,0]
--1,0,-1,0|ccffc8,,,,||
-[34,-6,0]
--1,0,-1,0|ccffc8,,,,||
-[35,-6,0]
--1,0,-1,0|ccffc8,,,,||
-[36,-6,0]
-1,1,-1,0|ccffc8,,,,||
-[34,-5,0]
-1,0,0,0|ccffc8,,,,||
-[35,-5,0]
--1,0,1,0|ccffc8,,,,||
-[36,-5,0]
--1,0,-1,1|ccffc8,,,,||
-[37,-5,0]
-1,0,-1,0|ccffc8,,,,||
-[38,-5,0]
-0,0,1,0|ccffc8,,,,||
-[11,12,0]
-0,0,-1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/chemical_storage_rs.tscn
-[9,11,0]
-1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/security_rs.tscn
-[7,-1,0]
-2,0,-1,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_alpha_db.tscn
-[7,-2,0]
-4,-1,-1,0|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_alpha_db.tscn
-[6,-2,0]
--1,-1,2,0|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_alpha_db.tscn
-[6,-1,0]
--1,0,0,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_alpha_db.tscn
-[8,-1,0]
--1,0,2,0|ffb400,,,,||Scenes/Rooms/Docking Bay/waiting_room_db.tscn
-[9,-1,0]
-2,1,-1,0|ffb400,,,,||Scenes/Rooms/Docking Bay/waiting_room_db.tscn
-[8,-2,0]
-2,0,4,0|ffb400,,,,|0|Scenes/Rooms/Docking Bay/service_hall.tscn
-[10,-2,0]
--1,-1,2,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
-[10,-3,0]
--1,-1,0,0|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
-[11,-3,0]
-2,-1,-1,0|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
-[10,-1,0]
--1,0,2,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
-[11,-1,0]
-0,0,-1,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
-[11,-2,0]
-0,-1,-1,-1|ffb400,,,,|0|Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
-[12,-3,0]
--1,0,2,0|b78100,,,,||Scenes/Rooms/Docking Bay/storage_room.tscn
-[13,-3,0]
-0,0,-1,0|b78100,,,,||Scenes/Rooms/Docking Bay/storage_room.tscn
-[9,-2,0]
-2,0,2,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/service_crossroads.tscn
-[9,-3,0]
-0,-1,1,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/service_crossroads.tscn
-[9,-4,0]
-0,-1,2,0|ffb400,,,,||Scenes/Rooms/Docking Bay/service_crossroads.tscn
-[8,-3,0]
-1,0,0,0|ffb400,,,,|3|Scenes/Rooms/Docking Bay/save_room_db.tscn
-[8,-4,0]
-2,0,1,0|ffb400,,,,|2|Scenes/Rooms/Docking Bay/maintenence_room.tscn
-[7,-3,0]
-0,0,-1,-1|ffb400,,,,|5|Scenes/Rooms/Docking Bay/bay_beta_db.tscn
-[7,-4,0]
-1,-1,-1,0|ffb400,,,,|0|Scenes/Rooms/Docking Bay/bay_beta_db.tscn
-[6,-4,0]
--1,-1,0,0|ffb400,,,,|0|Scenes/Rooms/Docking Bay/bay_beta_db.tscn
-[6,-3,0]
+[-2,-2,0]
+-1,0,0,-1|000000,,,,||Scenes/Rooms/Limbo/storage_and_operations.tscn
+[-2,-3,0]
+-1,-1,0,0|000000,,,,||Scenes/Rooms/Limbo/storage_and_operations.tscn
+[-1,-3,0]
+0,0,-1,0|000000,,,,||Scenes/Rooms/Limbo/storage_and_operations.tscn
+[0,-3,0]
+1,-1,0,0|000000,,,,||Scenes/Rooms/Limbo/crew_quarters.tscn
+[0,-2,0]
+1,0,1,-1|000000,,,,||Scenes/Rooms/Limbo/crew_quarters.tscn
+[1,-3,0]
+0,0,1,0|000000,,,,||Scenes/Rooms/Limbo/ControlRoom.tscn
+[1,-2,0]
+2,0,1,0|000000,,,,||Scenes/Rooms/Limbo/boarding_tunnel.tscn
+[2,-3,0]
 -1,0,0,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_beta_db.tscn
+[2,-4,0]
+-1,-1,0,0|ffb400,,,,|0|Scenes/Rooms/Docking Bay/bay_beta_db.tscn
+[3,-4,0]
+1,-1,-1,0|ffb400,,,,|0|Scenes/Rooms/Docking Bay/bay_beta_db.tscn
+[3,-3,0]
+0,0,-1,-1|ffb400,,,,|5|Scenes/Rooms/Docking Bay/bay_beta_db.tscn
+[4,-4,0]
+2,0,1,0|ffb400,,,,|2|Scenes/Rooms/Docking Bay/maintenence_room.tscn
+[4,-3,0]
+1,0,0,0|ffb400,,,,|3|Scenes/Rooms/Docking Bay/save_room_db.tscn
+[2,-2,0]
+-1,-1,2,0|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_alpha_db.tscn
+[2,-1,0]
+-1,0,0,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_alpha_db.tscn
+[3,-1,0]
+2,0,-1,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_alpha_db.tscn
+[3,-2,0]
+4,-1,-1,0|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_alpha_db.tscn
+[4,-2,0]
+2,0,4,0|ffb400,,,,|0|Scenes/Rooms/Docking Bay/service_hall.tscn
+[5,-1,0]
+2,1,-1,0|ffb400,,,,||Scenes/Rooms/Docking Bay/waiting_room_db.tscn
+[4,-1,0]
+-1,0,2,0|ffb400,,,,||Scenes/Rooms/Docking Bay/waiting_room_db.tscn
+[5,-3,0]
+0,-1,1,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/service_crossroads.tscn
+[5,-4,0]
+0,-1,2,0|ffb400,,,,||Scenes/Rooms/Docking Bay/service_crossroads.tscn
+[5,-2,0]
+2,0,2,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/service_crossroads.tscn
+[6,-2,0]
+-1,-1,2,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
+[6,-3,0]
+-1,-1,0,0|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
+[7,-3,0]
+2,-1,-1,0|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
+[6,-1,0]
+-1,0,2,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
+[7,-1,0]
+0,0,-1,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
+[7,-2,0]
+0,-1,-1,-1|ffb400,,,,|0|Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
+[8,-3,0]
+-1,0,2,0|b78100,,,,||Scenes/Rooms/Docking Bay/storage_room.tscn
+[9,-3,0]
+0,0,-1,0|b78100,,,,||Scenes/Rooms/Docking Bay/storage_room.tscn
+[4,0,0]
+-1,0,-1,0|0023ff,,,,||
+[5,0,0]
+1,0,-1,0|0023ff,,,,||
+[3,0,0]
+-1,-1,0,0|0023ff,,,,|0|
+[3,1,0]
+1,0,0,-1|0023ff,,,,||
+[4,1,0]
+-1,-1,1,0|0023ff,,,,||
+[5,1,0]
+0,-1,-1,0|0023ff,,,,||
+[4,2,0]
+-1,0,1,-1|0023ff,,,,||
+[5,2,0]
+1,0,-1,-1|0023ff,,,,||
+[3,2,0]
+1,0,0,0|0023ff,,,,|2|
+[6,0,0]
+1,4,1,0|0023ff,,,,||
+[7,0,0]
+4,0,1,0|0023ff,,,,|3|
+[8,0,0]
+2,1,4,0|0023ff,,,,|2|
+[6,1,0]
+1,-1,0,4|0023ff,,,,||
+[6,2,0]
+0,4,1,-1|0023ff,,,,||
+[7,1,0]
+1,0,1,0|0023ff,,,,||
+[7,2,0]
+1,0,0,0|0023ff,,,,|4|
+[8,1,0]
+0,-1,1,1|0023ff,,,,||
+[8,2,0]
+1,-1,1,-1|0023ff,,,,||
+[8,3,0]
+0,0,1,-1|0023ff,,,,||
+[9,2,0]
+0,-1,1,0|0023ff,,,,||
+[9,3,0]
+1,-1,0,-1|0023ff,,,,||
+[9,4,0]
+0,0,0,-1|0023ff,,,,||
+[10,3,0]
+-1,0,1,0|0017a2,,,,||
+[11,3,0]
+1,-1,-1,0|0017a2,,,,||
+[10,4,0]
+-1,0,0,0|0017a2,,,,|2|
+[11,4,0]
+0,-1,-1,-1|0017a2,,,,||
+[11,5,0]
+0,0,-1,-1|0017a2,,,,||
+[9,5,0]
+-1,0,1,0|0017a2,,,,||
+[10,5,0]
+-1,0,-1,0|0017a2,,,,||
+[7,4,0]
+-1,-1,0,0|0023ff,,,,||
+[8,4,0]
+0,-1,-1,0|0023ff,,,,||
+[7,5,0]
+-1,0,-1,-1|0023ff,,,,||
+[8,5,0]
+1,0,-1,-1|0023ff,,,,||
+[5,5,0]
+-1,0,1,-1|0023ff,,,,||
+[6,5,0]
+-1,0,-1,0|0023ff,,,,||
+[5,4,0]
+1,-1,1,0|0023ff,,,,||
+[6,4,0]
+0,0,1,0|0017a2,,,,|2|
+[4,4,0]
+1,0,1,0|0017a2,,,,||
+[3,4,0]
+1,0,0,0|0017a2,,,,|5|
+[5,3,0]
+-1,0,1,0|0023ff,,,,||
+[6,3,0]
+-1,4,-1,4|0023ff,,,,||
+[7,3,0]
+1,0,-1,0|0023ff,,,,||
+[3,3,0]
+-1,0,1,0|0023ff,,,,||
+[4,3,0]
+1,0,-1,0|0023ff,,,,||
+[12,3,0]
+0,0,1,0|0017a2,,,,|0|
+[3,5,0]
+-1,0,1,0|0023ff,,,,||
+[4,5,0]
+1,0,-1,0|0023ff,,,,||
+[2,0,0]
+0,-1,-1,0|0017a2,,,,||
+[2,1,0]
+0,-1,0,-1|0017a2,,,,||
+[2,2,0]
+0,-1,0,-1|0017a2,,,,||
+[2,3,0]
+1,-1,0,-1|0017a2,,,,||
+[2,4,0]
+0,-1,1,-1|0017a2,,,,||
+[2,5,0]
+1,1,0,-1|0017a2,,,,||
+[1,0,0]
+-1,0,1,0|0017a2,,,,||
+[1,1,0]
+1,-1,0,0|0017a2,,,,|0|
+[1,2,0]
+0,-1,0,-1|0017a2,,,,||
+[1,3,0]
+0,0,1,-1|0017a2,,,,||
+[1,4,0]
+1,0,0,0|0023ff,,,,|3|
+[1,5,0]
+0,-1,1,0|0017a2,,,,||
+[-1,3,0]
+-1,-1,0,0|0017a2,,,,||
+[0,3,0]
+1,-1,-1,0|0017a2,,,,||
+[-1,4,0]
+-1,0,1,-1|0017a2,,,,||
+[0,4,0]
+0,0,-1,-1|0017a2,,,,||
+[-1,5,0]
+-1,-1,1,0|0017a2,,,,||
+[0,5,0]
+1,-1,-1,0|0017a2,,,,||
+[-1,6,0]
+-1,0,1,-1|0017a2,,,,||
+[0,6,0]
+0,0,-1,-1|0017a2,,,,||
+[1,6,0]
+1,0,0,-1|0017a2,,,,||
+[2,6,0]
+0,0,1,1|0017a2,,,,||
+[-2,2,0]
+1,-1,0,0|0017a2,,,,||
+[-2,3,0]
+0,-1,0,-1|0017a2,,,,||
+[-2,4,0]
+1,-1,0,-1|0017a2,,,,||
+[-2,5,0]
+1,0,0,-1|0017a2,,,,||
+[-1,2,0]
+1,0,1,0|0017a2,,,,||
+[0,0,0]
+1,-1,0,0|0017a2,,,,||
+[0,1,0]
+0,-1,0,-1|0017a2,,,,||
+[0,2,0]
+0,0,1,-1|0017a2,,,,||
+[-3,6,0]
+-1,0,0,0|0023ff,,,,|0|
+[-2,6,0]
+1,0,-1,0|0023ff,,,,|0|
+[13,-22,0]
+-1,0,0,-1|||
+[13,-23,0]
+-1,-1,0,0|||
+[14,-23,0]
+0,-1,-1,0|||
+[14,-22,0]
+0,0,-1,-1|||
+[13,-21,0]
+-1,-1,0,0|||
+[13,-20,0]
+-1,0,0,-1|||
+[14,-20,0]
+0,0,-1,-1|||
+[14,-21,0]
+0,-1,-1,0|||
+[15,-23,0]
+0,0,0,0|||
+[16,-23,0]
+0,-1,0,0|||
+[16,-22,0]
+0,-1,0,-1|||
+[16,-21,0]
+0,0,0,-1|||
+[15,-22,0]
+0,0,0,0|||
+[15,-21,0]
+0,0,0,0|||
+[15,-20,0]
+-1,0,0,0|||
+[16,-20,0]
+0,0,-1,0|||
+[18,-21,0]
+0,-1,-1,-1|||
+[18,-22,0]
+0,-1,-1,0|||
+[17,-22,0]
+-1,-1,0,0|||
+[17,-21,0]
+-1,-1,0,-1|||
+[17,-20,0]
+-1,0,0,-1|||
+[18,-20,0]
+0,0,-1,-1|||
+[19,-22,0]
+-1,0,0,0|||
+[20,-22,0]
+0,0,-1,0|||
+[21,-22,0]
+0,2,0,0|ff0000,,,,|5|Scenes/Rooms/Biological Research Sector/containment_room.tscn
+[19,-21,0]
+2,-1,0,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/elevator_shaft_brs.tscn
+[19,-20,0]
+0,-1,0,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/elevator_shaft_brs.tscn
+[19,-19,0]
+0,1,0,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/elevator_shaft_brs.tscn
+[20,-21,0]
+1,0,2,0|ad0000,,,,|3|Scenes/Rooms/Biological Research Sector/save_room_brs.tscn
+[21,-21,0]
+2,0,1,2|ad0000,,,,||Scenes/Rooms/Biological Research Sector/analysis_room_brs.tscn
+[22,-21,0]
+-1,0,2,0|ad0000,,,,|2|Scenes/Rooms/Biological Research Sector/containment_access_brs.tscn
+[23,-21,0]
+1,0,-1,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/containment_access_brs.tscn
+[24,-21,0]
+-1,0,1,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/genetic_modification_brs.tscn
+[25,-21,0]
+0,-1,-1,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/genetic_modification_brs.tscn
+[25,-20,0]
+0,0,1,-1|ad0000,,,,||Scenes/Rooms/Biological Research Sector/genetic_modification_brs.tscn
+[23,-20,0]
+-1,-1,1,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_brs.tscn
+[23,-19,0]
+-1,0,0,-1|ad0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_brs.tscn
+[24,-19,0]
+0,0,-1,-1|ad0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_brs.tscn
+[24,-20,0]
+1,-1,-1,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_brs.tscn
+[22,-20,0]
+1,0,1,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/management_brs.tscn
+[20,-20,0]
+4,0,0,0|ad0000,,,,|0|Scenes/Rooms/Biological Research Sector/specimen_storage_brs.tscn
+[21,-20,0]
+1,-1,0,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/laboratories_brs.tscn
+[21,-19,0]
+0,0,-1,-1|ad0000,,,,||Scenes/Rooms/Biological Research Sector/laboratories_brs.tscn
+[20,-19,0]
+-1,0,4,0|ad0000,,,,||Scenes/Rooms/Biological Research Sector/laboratories_brs.tscn
+[22,-19,0]
+0,1,0,0|ff0000,,,,|3|Scenes/Rooms/Biological Research Sector/central_save_brs.tscn
+[25,-19,0]
+0,1,0,0|ff0000,,,,|0|Scenes/Rooms/Biological Research Sector/reactor_control_brs.tscn
+[24,-18,0]
+0,-1,0,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_chamber_brs.tscn
+[24,-17,0]
+-1,0,-1,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_chamber_brs.tscn
+[23,-17,0]
+-1,0,0,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_chamber_brs.tscn
+[23,-18,0]
+0,-1,1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_chamber_brs.tscn
+[25,-17,0]
+0,0,-1,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_chamber_brs.tscn
+[25,-18,0]
+0,-1,0,1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/reactor_chamber_brs.tscn
+[22,-17,0]
+0,-1,1,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/stairway_brs.tscn
+[22,-18,0]
+1,-1,1,1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/stairway_brs.tscn
+[22,-16,0]
+1,0,1,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/stairway_brs.tscn
+[18,-19,0]
+0,0,1,0|0023ff,,,,|3|Scenes/Rooms/Crew Quaters/crew_quarters_east_save_cq.tscn
+[16,-19,0]
+-1,0,-1,1|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
+[15,-19,0]
+-1,0,-1,0|0023ff,,,,||
+[14,-19,0]
+-1,-1,0,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
+[14,-18,0]
+1,0,0,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
+[17,-19,0]
+1,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/entryway_cq.tscn
+[13,-19,0]
+0,-1,-1,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
+[12,-19,0]
+-1,0,0,0|0017a2,,,,|0|Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
+[13,-18,0]
+0,-1,1,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
+[13,-17,0]
+0,-1,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
+[13,-16,0]
+1,-1,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
+[13,-15,0]
+1,-1,1,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
+[13,-14,0]
+0,1,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/cross_roads_cq.tscn
+[16,-18,0]
+0,-1,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria.tscn
+[15,-18,0]
+-1,-1,1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria.tscn
+[15,-17,0]
+-1,0,1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria.tscn
+[16,-17,0]
+1,0,-1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria.tscn
+[14,-17,0]
+1,0,0,0|0023ff,,,,|2|Scenes/Rooms/Crew Quaters/kitchen_cq.tscn
+[17,-18,0]
+2,1,0,0|0023ff,,,,|2|Scenes/Rooms/Crew Quaters/theater_cq.tscn
+[17,-17,0]
+0,-1,1,1|0023ff,,,,||Scenes/Rooms/Crew Quaters/stairway_cq.tscn
+[17,-16,0]
+1,-1,1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/stairway_cq.tscn
+[17,-15,0]
+0,0,1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/stairway_cq.tscn
+[15,-16,0]
+-1,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cryo_room.tscn
+[14,-16,0]
+-1,0,1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cryo_room.tscn
+[16,-16,0]
+0,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cryo_room.tscn
+[16,-15,0]
+1,0,0,0|0023ff,,,,|4|Scenes/Rooms/Crew Quaters/crew_quarters_map.tscn
+[15,-15,0]
+0,0,-1,0|0023ff,,,,|2|Scenes/Rooms/Crew Quaters/storage_cq.tscn
+[14,-15,0]
+-1,0,0,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/storage_cq.tscn
+[19,-18,0]
+-1,0,-1,1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/entry_way_brs.tscn
+[18,-18,0]
+-1,0,2,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/entry_way_brs.tscn
+[20,-18,0]
+-1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/entry_way_brs.tscn
+[21,-18,0]
+1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/entry_way_brs.tscn
+[19,-17,0]
+-1,0,1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/communications_bay_brs.tscn
+[20,-17,0]
+-1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/communications_bay_brs.tscn
+[21,-17,0]
+1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/communications_bay_brs.tscn
+[18,-17,0]
+1,0,0,0|ff0000,,,,|0|Scenes/Rooms/Biological Research Sector/faulty_communications_chamber_brs.tscn
+[20,-16,0]
+-1,0,1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/map_access.tscn
+[21,-16,0]
+1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/map_access.tscn
+[19,-16,0]
+1,0,0,0|ff0000,,,,|4|Scenes/Rooms/Biological Research Sector/map_room_lower_brs.tscn
+[18,-16,0]
+0,-1,1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/elevator_cq.tscn
+[18,-15,0]
+1,-1,0,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/elevator_cq.tscn
+[18,-14,0]
+0,0,1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/elevator_cq.tscn
+[19,-15,0]
+-1,0,1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/shower_access_cq.tscn
+[20,-15,0]
+1,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/shower_access_cq.tscn
+[21,-15,0]
+0,4,1,0|0023ff,,,,|0|Scenes/Rooms/Crew Quaters/showers_cq.tscn
+[23,-16,0]
+-1,-1,1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/lower_entryway_brs.tscn
+[23,-15,0]
+0,0,1,-1|ff0000,,,,||Scenes/Rooms/Biological Research Sector/lower_entryway_brs.tscn
+[24,-16,0]
+-1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/lower_entryway_brs.tscn
+[25,-16,0]
+1,0,-1,0|ff0000,,,,||Scenes/Rooms/Biological Research Sector/lower_entryway_brs.tscn
+[22,-15,0]
+1,4,0,0|ff0000,,,,|0|Scenes/Rooms/Biological Research Sector/restrooms_brs.tscn
+[27,-20,0]
+-1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/storage_rs.tscn
+[26,-20,0]
+-1,0,0,0|00ae63,,,,|0|Scenes/Rooms/Research Sector/storage_rs.tscn
+[28,-20,0]
+0,-1,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/storage_rs.tscn
+[28,-19,0]
+0,0,-1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/storage_rs.tscn
+[27,-19,0]
+-1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/storage_rs.tscn
+[26,-19,0]
+-1,-1,0,0|00ae63,,,,||Scenes/Rooms/Research Sector/storage_rs.tscn
+[26,-18,0]
+1,1,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/storage_rs.tscn
+[28,-18,0]
+-1,0,-1,0|00ff91,,,,||Scenes/Rooms/Research Sector/specimen_anaysis_rs.tscn
+[27,-18,0]
+-1,0,1,0|00ff91,,,,||Scenes/Rooms/Research Sector/specimen_anaysis_rs.tscn
+[29,-18,0]
+0,0,-1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/specimen_anaysis_rs.tscn
+[29,-19,0]
+1,-1,0,0|00ff91,,,,||Scenes/Rooms/Research Sector/specimen_anaysis_rs.tscn
+[26,-17,0]
+1,-1,0,1|00ff91,,,,||Scenes/Rooms/Research Sector/entrance_rs.tscn
+[26,-16,0]
+1,1,1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/entrance_rs.tscn
+[28,-17,0]
+-1,-1,-1,0|00ff91,,,,||Scenes/Rooms/Research Sector/operations_rs.tscn
+[27,-17,0]
+-1,-1,1,0|00ff91,,,,||Scenes/Rooms/Research Sector/operations_rs.tscn
+[27,-16,0]
+-1,0,1,-1|00ff91,,,,|0|Scenes/Rooms/Research Sector/operations_rs.tscn
+[28,-16,0]
+-1,1,-1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/operations_rs.tscn
+[29,-16,0]
+0,0,-1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/operations_rs.tscn
+[29,-17,0]
+0,-1,-1,0|00ff91,,,,||Scenes/Rooms/Research Sector/operations_rs.tscn
+[29,-15,0]
+0,0,1,0|00ff91,,,,|4|Scenes/Rooms/Research Sector/map_room_rs.tscn
+[27,-15,0]
+-1,1,-1,0|00ff91,,,,||Scenes/Rooms/Research Sector/labs_rs.tscn
+[26,-15,0]
+-1,0,0,0|00ff91,,,,||Scenes/Rooms/Research Sector/labs_rs.tscn
+[28,-15,0]
+1,0,-1,1|00ff91,,,,||Scenes/Rooms/Research Sector/labs_rs.tscn
+[30,-19,0]
+0,1,1,0|aeae94,,,,||Scenes/Rooms/Operations/view_port_op.tscn
+[30,-18,0]
+-1,-1,0,1|aeae94,,,,||Scenes/Rooms/Operations/bridge_op.tscn
+[30,-17,0]
+-1,1,0,-1|aeae94,,,,||Scenes/Rooms/Operations/bridge_op.tscn
+[31,-17,0]
+0,1,-1,-1|aeae94,,,,||Scenes/Rooms/Operations/bridge_op.tscn
+[31,-18,0]
+0,-1,-1,0|aeae94,,,,||Scenes/Rooms/Operations/bridge_op.tscn
+[30,-16,0]
+0,-1,0,1|aeae94,,,,|0|Scenes/Rooms/Operations/elevator_op.tscn
+[30,-15,0]
+0,-1,0,-1|aeae94,,,,||Scenes/Rooms/Operations/elevator_op.tscn
+[30,-14,0]
+0,0,1,-1|aeae94,,,,||Scenes/Rooms/Operations/elevator_op.tscn
+[31,-16,0]
+-1,-1,0,1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[31,-15,0]
+-1,-1,0,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[31,-14,0]
+-1,0,0,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[32,-14,0]
+0,-1,-1,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[32,-13,0]
+0,0,-1,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[31,-13,0]
+-1,0,-1,0|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[30,-13,0]
+-1,-1,0,0|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[30,-12,0]
+-1,-1,0,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[30,-11,0]
+-1,-1,1,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[30,-10,0]
+0,0,0,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[31,-11,0]
+0,0,-1,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[31,-12,0]
+0,-1,-1,0|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[32,-15,0]
+0,-1,-1,-1|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[32,-16,0]
+0,-1,-1,0|77775d,,,,||Scenes/Rooms/Operations/terminal_and_boiler_op.tscn
+[28,-14,0]
+1,0,4,0|aeae94,,,,||Scenes/Rooms/Operations/closet_op.tscn
+[29,-14,0]
+1,-1,1,0|aeae94,,,,||Scenes/Rooms/Operations/stairway_op.tscn
+[29,-13,0]
+0,-1,1,-1|aeae94,,,,||Scenes/Rooms/Operations/stairway_op.tscn
+[29,-12,0]
+0,0,1,-1|aeae94,,,,||Scenes/Rooms/Operations/stairway_op.tscn
+[28,-13,0]
+1,0,0,0|aeae94,,,,|3|Scenes/Rooms/Operations/save_room_op.tscn
+[28,-12,0]
+1,0,0,0|aeae94,,,,|4|Scenes/Rooms/Operations/map_room_op.tscn
+[27,-14,0]
+4,1,4,1|00ff91,,,,||Scenes/Rooms/Research Sector/jetpack_development_rs.tscn
+[25,-14,0]
+2,0,0,-1|9d00a6,,,,||Scenes/Rooms/Ship Internals/sealed_station_in.tscn
+[25,-15,0]
+0,-1,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/sealed_station_in.tscn
+[24,-15,0]
+-1,-1,0,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/sealed_station_in.tscn
+[24,-14,0]
+0,0,1,-1|9d00a6,,,,||Scenes/Rooms/Ship Internals/sealed_station_in.tscn
+[26,-14,0]
+4,0,2,0|f200ff,,,,||Scenes/Rooms/Ship Internals/damaged_shaft_in.tscn
+[24,-13,0]
+-1,0,1,0|00ae63,,,,||Scenes/Rooms/Research Sector/ventilation_rs.tscn
+[25,-13,0]
+1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/ventilation_rs.tscn
+[26,-13,0]
+-1,-1,1,0|00ff91,,,,||Scenes/Rooms/Research Sector/server_room_rs.tscn
+[26,-12,0]
+-1,0,-1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/server_room_rs.tscn
+[25,-12,0]
+-1,1,-1,0|00ff91,,,,||Scenes/Rooms/Research Sector/server_room_rs.tscn
+[24,-12,0]
+-1,0,0,0|00ff91,,,,||Scenes/Rooms/Research Sector/server_room_rs.tscn
+[27,-12,0]
+0,0,-1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/server_room_rs.tscn
+[27,-13,0]
+0,-1,-1,0|00ff91,,,,||Scenes/Rooms/Research Sector/server_room_rs.tscn
+[28,-11,0]
+-1,-1,-1,0|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
+[27,-11,0]
+-1,-1,-1,0|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
+[26,-11,0]
+-1,-1,0,0|77775d,,,,|5|Scenes/Rooms/Operations/waterways_op.tscn
+[26,-10,0]
+-1,1,0,-1|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
+[27,-10,0]
+-1,0,-1,-1|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
+[28,-10,0]
+-1,0,-1,-1|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
+[29,-10,0]
+0,0,-1,-1|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
+[29,-11,0]
+1,-1,-1,0|77775d,,,,||Scenes/Rooms/Operations/waterways_op.tscn
+[27,-9,0]
+1,0,-1,0|77775d,,,,|2|Scenes/Rooms/Operations/lower_viewport_op.tscn
+[26,-9,0]
+-1,0,0,1|77775d,,,,||Scenes/Rooms/Operations/lower_viewport_op.tscn
+[28,-9,0]
+0,0,1,0|aeae94,,,,|3|Scenes/Rooms/Operations/lower_save_room_op.tscn
+[25,-11,0]
+0,-1,0,1|00ff91,,,,||Scenes/Rooms/Research Sector/freezer_rs.tscn
+[25,-10,0]
+0,0,1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/freezer_rs.tscn
+[24,-10,0]
+1,-1,0,-1|00ff91,,,,||Scenes/Rooms/Research Sector/central_labs_rs.tscn
+[24,-11,0]
+0,-1,0,0|00ff91,,,,|0|Scenes/Rooms/Research Sector/central_labs_rs.tscn
+[24,-9,0]
+1,-1,1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/central_labs_rs.tscn
+[24,-8,0]
+1,0,1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/central_labs_rs.tscn
+[25,-9,0]
+0,-1,1,0|00ff91,,,,||Scenes/Rooms/Research Sector/simulation_chamber_rs.tscn
+[25,-8,0]
+0,0,1,-1|00ff91,,,,||Scenes/Rooms/Research Sector/simulation_chamber_rs.tscn
+[22,-14,0]
+-1,0,-1,4|f200ff,,,,||Scenes/Rooms/Ship Internals/station_four_access_in.tscn
+[21,-14,0]
+-1,2,0,4|f200ff,,,,||Scenes/Rooms/Ship Internals/station_four_access_in.tscn
+[23,-14,0]
+1,0,-1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/station_four_access_in.tscn
+[20,-14,0]
+0,-1,-1,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/recycling_center.tscn
+[19,-14,0]
+-1,0,0,0|0017a2,,,,|2|Scenes/Rooms/Crew Quaters/recycling_center.tscn
+[20,-13,0]
+0,0,-1,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/recycling_center.tscn
+[19,-13,0]
+-1,0,-1,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/recycling_center.tscn
+[18,-13,0]
+-1,0,1,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/recycling_center.tscn
+[15,-14,0]
+0,0,4,0|0017a2,,,,|0|Scenes/Rooms/Crew Quaters/ship_operations_room_cq.tscn
+[16,-14,0]
+-1,-1,0,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
+[16,-13,0]
+-1,0,-1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
+[15,-13,0]
+-1,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
+[14,-13,0]
+-1,0,1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
+[14,-14,0]
+4,-1,0,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
+[17,-13,0]
+1,0,-1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
+[17,-14,0]
+1,-1,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
+[12,-17,0]
+0,-1,1,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/green_room_cq.tscn
+[12,-18,0]
+1,-1,0,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/green_room_cq.tscn
+[12,-16,0]
+0,0,1,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/green_room_cq.tscn
+[11,-17,0]
+1,0,-1,0|0017a2,,,,|0|Scenes/Rooms/Crew Quaters/armory_cq.tscn
+[10,-17,0]
+-1,0,0,0|0017a2,,,,|0|Scenes/Rooms/Crew Quaters/armory_cq.tscn
+[11,-15,0]
+0,-1,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/engine_room_cq.tscn
+[11,-16,0]
+1,-1,0,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/engine_room_cq.tscn
+[11,-14,0]
+0,-1,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/engine_room_cq.tscn
+[11,-13,0]
+1,0,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/engine_room_cq.tscn
+[12,-15,0]
+1,0,0,0|0023ff,,,,|3|Scenes/Rooms/Crew Quaters/crew_quarters_west_save_cq.tscn
+[12,-14,0]
+0,-1,0,0|0017a2,,,,|0|Scenes/Rooms/Crew Quaters/managers_office_cq.tscn
+[12,-13,0]
+0,4,1,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/managers_office_cq.tscn
+[13,-13,0]
+1,4,0,1|0017a2,,,,||Scenes/Rooms/Crew Quaters/sewage_access.tscn
+[13,-12,0]
+2,0,-1,4|f200ff,,,,||Scenes/Rooms/Ship Internals/station_two_access_in.tscn
+[12,-12,0]
+-1,0,-1,4|f200ff,,,,||Scenes/Rooms/Ship Internals/station_two_access_in.tscn
+[11,-12,0]
+-1,0,-1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/station_two_access_in.tscn
+[10,-12,0]
+-1,0,0,0|f200ff,,,,|0|Scenes/Rooms/Ship Internals/station_two_access_in.tscn
+[14,-12,0]
+-1,0,2,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
+[15,-12,0]
+-1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
+[16,-12,0]
+-1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
+[17,-12,0]
+-1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
+[18,-12,0]
+-1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
+[19,-12,0]
+-1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
+[20,-12,0]
+2,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/upper_railway_in.tscn
+[21,-12,0]
+2,2,2,-1|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_crossroads_in.tscn
+[21,-13,0]
+0,-1,0,2|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_crossroads_in.tscn
+[22,-13,0]
+4,-1,0,0|f200ff,,,,||Scenes/Rooms/Ship Internals/station_three_access_in.tscn
+[22,-12,0]
+0,0,2,-1|f200ff,,,,||Scenes/Rooms/Ship Internals/station_three_access_in.tscn
+[23,-12,0]
+0,-1,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/workshop_rs.tscn
+[23,-13,0]
+1,-1,4,0|00ae63,,,,||Scenes/Rooms/Research Sector/workshop_rs.tscn
+[23,-11,0]
+0,-1,1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/workshop_rs.tscn
+[23,-10,0]
+0,-1,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/workshop_rs.tscn
+[23,-9,0]
+1,0,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/workshop_rs.tscn
+[22,-11,0]
+1,-1,0,0|00ae63,,,,||Scenes/Rooms/Research Sector/jetpack_exercise_course_rs.tscn
+[22,-10,0]
+0,-1,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/jetpack_exercise_course_rs.tscn
+[22,-9,0]
+0,0,0,-1|00ae63,,,,|0|Scenes/Rooms/Research Sector/jetpack_exercise_course_rs.tscn
+[21,-11,0]
+0,0,-1,2|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
+[20,-11,0]
+-1,2,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
+[19,-11,0]
+-1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
+[18,-11,0]
+-1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
+[17,-11,0]
+-1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
+[16,-11,0]
+-1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
+[15,-11,0]
+-1,2,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
+[14,-11,0]
+-1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
+[13,-11,0]
+-1,0,-1,0|9d00a6,,,,||Scenes/Rooms/Ship Internals/central_railway_in.tscn
+[12,-11,0]
+-1,0,0,0|9d00a6,,,,|0|Scenes/Rooms/Ship Internals/central_railway_in.tscn
+[21,-10,0]
+0,-1,-1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/station_one_access_in.tscn
+[20,-10,0]
+-1,0,0,2|f200ff,,,,||Scenes/Rooms/Ship Internals/station_one_access_in.tscn
+[21,-9,0]
+0,0,4,-1|f200ff,,,,||Scenes/Rooms/Ship Internals/station_one_access_in.tscn
+[19,-10,0]
+0,0,1,0|f200ff,,,,|5|Scenes/Rooms/Ship Internals/station_auto_pilot_in.tscn
+[17,-10,0]
+-1,0,-1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/escape_pods_in.tscn
+[16,-10,0]
+-1,0,1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/escape_pods_in.tscn
+[18,-10,0]
+1,0,-1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/escape_pods_in.tscn
+[12,-10,0]
+1,0,0,0|f200ff,,,,|0|Scenes/Rooms/Ship Internals/management_in.tscn
+[14,-10,0]
+1,0,-1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/management_access_in.tscn
+[13,-10,0]
+-1,0,1,0|f200ff,,,,||Scenes/Rooms/Ship Internals/management_access_in.tscn
+[15,-10,0]
+1,1,1,2|f200ff,,,,||Scenes/Rooms/Ship Internals/lower_crossroads_in.tscn
+[15,-9,0]
+0,0,4,1|f200ff,,,,|4|Scenes/Rooms/Ship Internals/map_room_in.tscn
+[17,-9,0]
+-1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_upper_labs_rs.tscn
+[16,-9,0]
+-1,0,0,0|00ae63,,,,|0|Scenes/Rooms/Research Sector/classified_upper_labs_rs.tscn
+[18,-9,0]
+-1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_upper_labs_rs.tscn
+[19,-9,0]
+1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_upper_labs_rs.tscn
+[20,-8,0]
+-1,0,1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/classified_access_rs.tscn
+[20,-9,0]
+4,-1,1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_access_rs.tscn
+[21,-8,0]
+-1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_access_rs.tscn
+[22,-8,0]
+-1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_access_rs.tscn
+[23,-8,0]
+1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/classified_access_rs.tscn
+[17,-8,0]
+-1,-1,1,0|00ae63,,,,||Scenes/Rooms/Research Sector/chemical_storage_rs.tscn
+[17,-7,0]
+-1,0,0,-1|00ae63,,,,|0|Scenes/Rooms/Research Sector/chemical_storage_rs.tscn
+[18,-7,0]
+0,0,-1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/chemical_storage_rs.tscn
+[18,-8,0]
+-1,-1,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/chemical_storage_rs.tscn
+[19,-8,0]
+1,1,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/chemical_storage_rs.tscn
+[19,-7,0]
+-1,0,0,1|00ae63,,,,||Scenes/Rooms/Research Sector/save_access_rs.tscn
+[20,-7,0]
+1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/save_access_rs.tscn
+[21,-7,0]
+0,0,1,0|00ff91,,,,|3|Scenes/Rooms/Research Sector/save_room_rs.tscn
+[14,-8,0]
+1,-1,-1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
+[14,-9,0]
+4,-1,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
+[13,-9,0]
+-1,-1,0,0|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
+[13,-8,0]
+-1,-1,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
+[13,-7,0]
+-1,-1,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
+[13,-6,0]
+-1,0,0,-1|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
+[14,-6,0]
+1,0,-1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
+[14,-7,0]
+0,-1,-1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/restricted_labs_rs.tscn
+[16,-8,0]
+1,0,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/security_rs.tscn
+[15,-8,0]
+-1,0,1,0|00ae63,,,,||Scenes/Rooms/Research Sector/security_rs.tscn
+[16,-6,0]
+0,0,-1,-1|00ae63,,,,|0|Scenes/Rooms/Research Sector/meta_physics_rnd_rs.tscn
+[16,-7,0]
+0,-1,-1,0|00ae63,,,,||Scenes/Rooms/Research Sector/meta_physics_rnd_rs.tscn
+[15,-7,0]
+-1,-1,0,0|00ae63,,,,||Scenes/Rooms/Research Sector/meta_physics_rnd_rs.tscn
+[15,-6,0]
+-1,0,1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/meta_physics_rnd_rs.tscn

@@ -19,6 +19,7 @@ const NAME_TO_ATLAS : Dictionary[ StringName, int ] = {
 	"plasma_bullet": 2,
 	"bullet": 3,
 	"crumble": 4,
+	"drill": 5,
 }
 const READABLE :Dictionary[ int, StringName ] = {
 	0: "any", 
@@ -26,6 +27,7 @@ const READABLE :Dictionary[ int, StringName ] = {
 	2:"plasma_bullet",
 	3:"bullet",
 	4:"crumble",
+	5:"drill",
 }
 
 ## The attempt type the weight of the player counts as. Not an attack, which is
