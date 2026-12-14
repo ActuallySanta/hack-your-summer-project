@@ -8,7 +8,8 @@ extends RefCounted
 ##
 ## Hard and soft drawing are the same model. Hard only joins cells where a stroke crosses between them,
 ## so rooms and halls come out exactly as drawn. Soft also joins every cell it adds to every cell of
-## the region it touches, so overlapping and neighbouring strokes merge into one shape.
+## the region it touches, so overlapping and neighbouring strokes merge into one shape. Blind draws
+## a hard stroke after isolate(), so it joins nothing and nothing outside it is redrawn.
 
 const RectGrid := preload("res://addons/rect_tile_painter/rect_grid.gd")
 
@@ -184,6 +185,14 @@ func _join_all(added: Array[Vector2i]) -> void:
 				set_border(cell, cell + side, OPEN)
 
 
+## For a blind stroke: every tile already on the layer is kept exactly as it is, the way a foreign
+## tile is, and no border is left for the stroke to join. Whatever is added next is a shape of its own.
+func isolate() -> void:
+	for cell in cells:
+		cells[cell] = false
+	borders.clear()
+
+
 ## Removes the cells, walling off whatever they were joined to. With only_ours, foreign tiles in the
 ## way are left alone.
 func erase(to_erase: Array[Vector2i], only_ours: bool) -> void:
@@ -251,6 +260,7 @@ func get_piece(cell: Vector2i) -> String:
 ## [source_id, atlas_coords, alternative] from before the stroke, and the result lists the cells that
 ## no longer match it. A cell whose piece didn't change keeps its old tile, alternative and all.
 ## Pieces the atlas can't show go into missing (nothing drawn) or substituted (a fallback drawn).
+## Pieces the region's size leaves out go into stand_ins, as piece -> the piece drawn instead.
 func draw(
 	layer: TileMapLayer,
 	source_id: int,
@@ -259,7 +269,8 @@ func draw(
 	old_tiles: Dictionary[Vector2i, Array],
 	cells_to_draw: Dictionary,
 	missing: Dictionary,
-	substituted: Dictionary
+	substituted: Dictionary,
+	stand_ins: Dictionary
 ) -> Dictionary:
 	var atlas := layer.tile_set.get_source(source_id) as TileSetAtlasSource if layer.tile_set.has_source(source_id) else null
 	var changed := {}
@@ -270,7 +281,7 @@ func draw(
 			tile = []
 		elif cells[cell]:
 			var piece := get_piece(cell)
-			var coords := _resolve(piece, atlas, origin, size, missing, substituted)
+			var coords := _resolve(piece, atlas, origin, size, missing, substituted, stand_ins)
 			if coords == Vector2i(-1, -1):
 				pass # Nothing to draw it with. Leave the cell as it was rather than paint it wrong.
 			elif old_tile.is_empty() or old_tile[0] != source_id or old_tile[1] != coords:
@@ -293,10 +304,11 @@ static func _resolve(
 	origin: Vector2i,
 	size: int,
 	missing: Dictionary,
-	substituted: Dictionary
+	substituted: Dictionary,
+	stand_ins: Dictionary
 ) -> Vector2i:
 	# The chain leaves out pieces the region's size doesn't cover, so its first entry is the piece the
-	# region is meant to draw here. Only skipping past that one is a gap in the art worth reporting.
+	# region is meant to draw here. Only skipping past that one is a gap in the art worth warning about.
 	var chain := RectTileLayout.name_chain(piece, size)
 	for index in chain.size():
 		var coords: Vector2i = origin + RectTileLayout.NAME_TO_TILE[chain[index]]
@@ -304,6 +316,8 @@ static func _resolve(
 			continue
 		if index > 0:
 			substituted[chain[0]] = chain[index]
+		if chain[0] != piece:
+			stand_ins[piece] = chain[index]
 		return coords
 	missing[chain[0] if not chain.is_empty() else piece] = true
 	return Vector2i(-1, -1)

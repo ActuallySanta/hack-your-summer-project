@@ -20,7 +20,8 @@ including tiles placed by hand, joins up with new strokes.
    X/Y of the *top-left* tile of your block) and the region's size (see below).
 
 The region is remembered per **TileSet**, not per node: configure it once and
-every layer using that tileset picks it up. Settings live in
+every layer using that tileset picks it up. Swapping the selected layer's TileSet
+in the Inspector loads the new TileSet's region straight away. Settings live in
 `tileset_regions.cfg` next to this file.
 
 Toggle **Rect Paint** off and the layer edits exactly as it normally does. The
@@ -171,9 +172,14 @@ instead of leaving holes:
 
 **Every substitution is reported.** The status text turns orange with a count,
 and the Output panel names the piece, the coord it wanted and what it drew. A
-silent fallback is indistinguishable from the tool picking the wrong piece. The
-region's size is the exception: a `4x4` region drawing `Fill` where an inner
-corner would go is what you asked for, so that isn't reported.
+silent fallback is indistinguishable from the tool picking the wrong piece.
+
+Stand-ins for pieces outside the region's size get a quieter note instead: the
+status says how many the stroke drew, as in `4x4 region: 4 pieces drawn as
+stand-ins`, and hovering it lists them. On a `4x4` sheet that is expected, since
+a hall turning a corner can only get the plain corner. It is also exactly what a
+region saved with too small a size looks like, so check the size if the note
+shows up on a sheet that has the bigger pieces.
 
 A tile has to *exist in the atlas source*, not merely have pixels under it. Art
 drawn into the sheet after the tileset was set up is invisible to the painter

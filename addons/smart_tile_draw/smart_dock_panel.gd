@@ -22,9 +22,6 @@ const SETTINGS_SECTION := "smart_tile_draw"
 ## Item 0 of the preset dropdown is a placeholder, never a real preset.
 const PRESET_PLACEHOLDER := "Saved pools"
 
-const TILES_HINT := "Click a tile to draw with it.  Ctrl+click adds or removes one.  Drag a box to take several.  Ctrl+wheel zooms."
-const META_HINT := "Meta tiles are this TileSet's patterns.  Click one to draw with it, Ctrl+click adds or removes.  Capture turns tiles painted in the viewport into a new one."
-
 var _tile_set: TileSet
 var _key := "" # The TileSet's path, or empty when it has none to save against
 var _entries: Array = [] # SmartEntry
@@ -33,6 +30,7 @@ var _refresh_queued := false
 
 var _tiles_button: Button
 var _meta_button: Button
+var _add_toggle: CheckButton
 var _source_option: OptionButton
 var _capture_button: Button
 var _delete_button: Button
@@ -77,6 +75,19 @@ func _build_palette_side() -> void:
 		+ "A meta tile's parts can come from anywhere in the atlas and animate on their own.")
 	_meta_button.pressed.connect(_show_meta_view.bind(true))
 	bar.add_child(_meta_button)
+	bar.add_child(VSeparator.new())
+
+	_add_toggle = CheckButton.new()
+	_add_toggle.text = "Add to pool"
+	_add_toggle.tooltip_text = (
+		"On: clicking a tile or meta tile adds it to the pool, and clicking it again takes it\n"
+		+ "back out. A box adds every tile in it, and Capture adds the meta tile it makes.\n"
+		+ "Off: a click, a box or a Capture replaces the pool.\n"
+		+ "Holding Ctrl does the other one for that click."
+	)
+	_add_toggle.button_pressed = _get_setting("add_to_pool", false)
+	_add_toggle.toggled.connect(_on_add_toggled)
+	bar.add_child(_add_toggle)
 	bar.add_child(VSeparator.new())
 
 	_source_option = OptionButton.new()
@@ -282,9 +293,14 @@ func describe_pool() -> String:
 	return ", ".join(parts)
 
 
-## Makes `pattern` the whole pool, as when it's just been captured.
+## Makes `pattern` the whole pool, as when Make Meta Tile has just joined the pool's tiles into it.
 func use_pattern(pattern: TileMapPattern) -> void:
 	_set_pool([SmartEntry.new(SmartEntry.parts_for_pattern(pattern, _tile_set))])
+
+
+## A meta tile Capture just made: it joins the pool with Add to pool on, or becomes the pool.
+func take_pattern(pattern: TileMapPattern) -> void:
+	_pick([SmartEntry.new(SmartEntry.parts_for_pattern(pattern, _tile_set))], false, false)
 
 #endregion
 
@@ -330,35 +346,39 @@ func _tile_entry(source_id: int, coords: Vector2i) -> SmartEntry:
 	return entry
 
 
-func _on_tile_clicked(coords: Vector2i, additive: bool) -> void:
-	var entry := _tile_entry(_current_source_id(), coords)
-	if additive:
-		_add_entries([entry], true)
-	else:
-		_set_pool([entry])
-
-
-func _on_tiles_boxed(tiles: Array[Vector2i], additive: bool) -> void:
-	var entries := []
-	for coords in tiles:
-		entries.append(_tile_entry(_current_source_id(), coords))
-	if additive:
-		_add_entries(entries, false)
+## With Add to pool on a pick joins the pool, and with toggle a pick already in it comes back out.
+## With it off the pick replaces the pool. Ctrl swaps the two.
+func _pick(entries: Array, ctrl: bool, toggle: bool) -> void:
+	if _add_toggle.button_pressed != ctrl:
+		_add_entries(entries, toggle)
 	else:
 		_set_pool(entries)
 
 
-func _on_pattern_clicked(index: int, additive: bool) -> void:
+func _on_tile_clicked(coords: Vector2i, ctrl: bool) -> void:
+	_pick([_tile_entry(_current_source_id(), coords)], ctrl, true)
+
+
+func _on_tiles_boxed(tiles: Array[Vector2i], ctrl: bool) -> void:
+	var entries := []
+	for coords in tiles:
+		entries.append(_tile_entry(_current_source_id(), coords))
+	_pick(entries, ctrl, false)
+
+
+func _on_pattern_clicked(index: int, ctrl: bool) -> void:
 	_delete_button.disabled = false
 	var entry := SmartEntry.new(SmartEntry.parts_for_pattern(_tile_set.get_pattern(index), _tile_set))
 	if not SmartTiles.parts_exist(_tile_set, entry.parts):
 		_set_hint("Meta tile #%d uses tiles that aren't in the atlas anymore, so it can't be drawn. Delete removes it." % index, true)
 		return
-	_set_hint(META_HINT)
-	if additive:
-		_add_entries([entry], true)
-	else:
-		_set_pool([entry])
+	_set_hint(_view_hint())
+	_pick([entry], ctrl, true)
+
+
+func _on_add_toggled(on: bool) -> void:
+	_set_setting("add_to_pool", on)
+	_set_hint(_view_hint())
 
 
 func _on_weight_changed(value: float, entry: SmartEntry) -> void:
@@ -402,8 +422,21 @@ func _show_meta_view(meta: bool) -> void:
 	_source_option.visible = not meta
 	_capture_button.visible = meta
 	_delete_button.visible = meta
-	_set_hint(META_HINT if meta else TILES_HINT)
+	_set_hint(_view_hint())
 	_set_setting("meta_view", meta)
+
+
+func _view_hint() -> String:
+	var adding := _add_toggle.button_pressed
+	if _meta_scroll.visible:
+		return "Meta tiles are this TileSet's patterns.  " + (
+			"Click one to add it to the pool, again to take it out.  Ctrl+click replaces the pool." if adding
+			else "Click one to draw with just it.  Ctrl+click adds it to the pool, or turn on Add to pool."
+		) + "  Capture makes a new one from tiles painted in the viewport."
+	return (
+		"Click a tile to add it to the pool, again to take it out.  A box adds every tile in it.  Ctrl+click replaces the pool." if adding
+		else "Click a tile to draw with just it, or drag a box over several.  Ctrl+click adds to the pool, or turn on Add to pool."
+	) + "  Ctrl+wheel zooms."
 
 
 func _set_hint(text: String, is_warning := false) -> void:

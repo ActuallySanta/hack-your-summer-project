@@ -504,18 +504,20 @@ func _finish_capture() -> void:
 	if cells.is_empty():
 		_toolbar.set_status("Nothing painted there to capture", true)
 		return
-	_add_pattern(_layer.get_pattern(cells), "Capture Meta Tile")
+	var pattern := _layer.get_pattern(cells)
+	_add_pattern(pattern, "Capture Meta Tile")
+	_panel.take_pattern(pattern)
 
 
 func _on_make_meta_requested(pattern: TileMapPattern) -> void:
-	if is_instance_valid(_layer) and _layer.tile_set != null:
+	if is_instance_valid(_layer) and _layer.tile_set != null and not pattern.is_empty():
 		_add_pattern(pattern, "Make Meta Tile")
+		# The pool's tiles are what it was made from, so it takes their place.
+		_panel.use_pattern(pattern)
 
 
 ## Meta tiles are the TileSet's own patterns, so they also show in the TileMap tab's Patterns.
 func _add_pattern(pattern: TileMapPattern, action: String) -> void:
-	if pattern == null or pattern.is_empty():
-		return
 	var tile_set := _layer.tile_set
 	var index := tile_set.get_patterns_count()
 	var undo_redo := get_undo_redo()
@@ -523,7 +525,6 @@ func _add_pattern(pattern: TileMapPattern, action: String) -> void:
 	undo_redo.add_do_method(tile_set, &"add_pattern", pattern, index)
 	undo_redo.add_undo_method(tile_set, &"remove_pattern", index)
 	undo_redo.commit_action()
-	_panel.use_pattern(pattern)
 
 
 func _on_pattern_delete_requested(index: int) -> void:

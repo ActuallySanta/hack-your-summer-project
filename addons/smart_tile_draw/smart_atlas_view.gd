@@ -1,12 +1,12 @@
 @tool
 extends Control
 
-## One atlas source drawn as a palette. Click takes a tile, Ctrl+click adds or removes it, and
-## dragging a box takes every tile it touches. Any frame of an animated tile, or any cell of a big
-## one, stands for the whole tile.
+## One atlas source drawn as a palette. A click picks a tile and a dragged box picks every tile it
+## touches; whether that adds to the pool or replaces it is the panel's call. Any frame of an
+## animated tile, or any cell of a big one, stands for the whole tile.
 
-signal tile_clicked(coords: Vector2i, additive: bool)
-signal tiles_boxed(tiles: Array[Vector2i], additive: bool)
+signal tile_clicked(coords: Vector2i, ctrl: bool)
+signal tiles_boxed(tiles: Array[Vector2i], ctrl: bool)
 
 const NONE := Vector2i(-1, -1)
 
@@ -119,13 +119,13 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	if _press == NONE:
 		return
-	var additive := button.ctrl_pressed or button.meta_pressed
+	var ctrl := button.ctrl_pressed or button.meta_pressed
 	if _drag == _press or _drag == NONE:
 		var coords := _atlas.get_tile_at_coords(_press)
 		if coords != NONE:
-			tile_clicked.emit(coords, additive)
+			tile_clicked.emit(coords, ctrl)
 	else:
-		tiles_boxed.emit(_tiles_in_box(_press, _drag), additive)
+		tiles_boxed.emit(_tiles_in_box(_press, _drag), ctrl)
 	_press = NONE
 	_drag = NONE
 	queue_redraw()

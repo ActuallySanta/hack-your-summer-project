@@ -81,12 +81,23 @@ Erasing takes out whole tiles:
 
 ## The Smart Draw tab
 
+**Add to pool**, in the tab's bar, decides whether picking something adds it to
+the pool or replaces the pool with it:
+
+| | Off | On |
+| --- | --- | --- |
+| Click a tile or meta tile | It becomes the whole pool | It joins the pool, or comes back out if it's already in |
+| Drag a box over tiles | They become the whole pool | They all join the pool |
+| Capture | The new meta tile becomes the pool | The new meta tile joins the pool |
+
+Holding `Ctrl` does the other one for that click. The hint under the palette
+always says what a click will do, and the switch is remembered between sessions.
+
 ### Tiles
 
 The palette shows one atlas at a time; the dropdown picks which.
 
-- Click a tile to make it the whole pool. `Ctrl`+click adds or removes one.
-- Drag a box to take several. `Ctrl`+drag adds them to the pool.
+- Click a tile, or drag a box over several, to pick them.
 - `Ctrl`+wheel, or the **-** / **+** buttons, zoom.
 
 Pool tiles are highlighted. Big atlas tiles are outlined at their full size, and
@@ -97,9 +108,9 @@ animated tiles carry an orange flag in their corner.
 Meta tiles are the TileSet's own **patterns**, the same list as the *TileMap*
 tab's *Patterns*, so anything made in either shows in both.
 
-- Click a meta tile to make it the whole pool. `Ctrl`+click adds or removes one.
+- Click a meta tile to pick it.
 - **Capture**: click it, then drag over tiles painted in the viewport. Every tile
-  in the box becomes a new meta tile, which becomes the pool. Paint the parts
+  in the box becomes a new meta tile, which goes into the pool. Paint the parts
   where they belong first, with any tool.
 - **Delete** removes the last meta tile you clicked from the TileSet.
 - `Ctrl`+wheel resizes the thumbnails, and hovering one lists its parts.
@@ -115,7 +126,8 @@ Each row is one entry: a thumbnail, its name, its **weight** and a remove button
 - A single tile starts at its *Probability* from the TileSet. A meta tile starts
   at 1.
 - **Make Meta Tile** joins two or more single tiles from one atlas into a new
-  meta tile, laid out as they sit in the atlas.
+  meta tile, laid out as they sit in the atlas. The new meta tile takes their
+  place in the pool, whatever **Add to pool** is set to.
 - **Clear** empties the pool.
 - The **Saved pools** dropdown keeps named pools per TileSet: **+** saves the
   current one, **-** deletes the selected one. They're stored in

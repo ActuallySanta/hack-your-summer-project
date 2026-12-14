@@ -1,10 +1,10 @@
 @tool
 extends Control
 
-## The TileSet's patterns as a grid of thumbnails: Smart Draw's meta tiles. Click takes one, and
-## Ctrl+click adds or removes it.
+## The TileSet's patterns as a grid of thumbnails: Smart Draw's meta tiles. A click picks one;
+## whether that adds to the pool or replaces it is the panel's call.
 
-signal pattern_clicked(index: int, additive: bool)
+signal pattern_clicked(index: int, ctrl: bool)
 
 const SmartTiles := preload("res://addons/smart_tile_draw/smart_tiles.gd")
 const SmartEntry := preload("res://addons/smart_tile_draw/smart_entry.gd")

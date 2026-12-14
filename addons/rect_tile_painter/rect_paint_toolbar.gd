@@ -13,15 +13,29 @@ signal preset_delete_requested(preset_name: String)
 const RectRegionInfo := preload("res://addons/rect_tile_painter/rect_region_info.gd")
 const SETTINGS_SECTION := "rect_tile_painter"
 
+## How a stroke treats what's already on the layer.
+enum Join {
+	## Merges into the region's tiles it touches.
+	SOFT,
+	## Joins only where the drag crosses between tiles.
+	HARD,
+	## Joins nothing, and changes nothing outside the drag.
+	BLIND,
+}
+
 ## Item 0 of the preset dropdown is a placeholder, never a real preset.
 const PRESET_PLACEHOLDER := "Presets"
 
 var paint_enabled: bool:
 	get: return _toggle != null and _toggle.button_pressed
 
-## Hard: rooms and halls come out exactly as drawn. Soft: every stroke merges into what it touches.
-var hard_mode: bool:
-	get: return _hard_toggle != null and _hard_toggle.button_pressed
+## The Join the next stroke uses.
+var join_mode: int:
+	get:
+		for mode in _join_buttons.size():
+			if _join_buttons[mode].button_pressed:
+				return mode
+		return Join.SOFT
 
 ## Whether a plain drag draws a rectangle (true) or a path. Shift at the start of a drag swaps it.
 var rect_mode: bool:
@@ -50,7 +64,7 @@ var forced_tile_name: String:
 
 var _toggle: CheckButton
 var _extras: HBoxContainer
-var _hard_toggle: CheckButton
+var _join_buttons: Array[Button] = [] # Indexed by Join
 var _path_button: Button
 var _rect_button: Button
 var _source_spin: SpinBox
@@ -89,24 +103,31 @@ func _init() -> void:
 	_extras.add_theme_constant_override("separation", 6)
 	add_child(_extras)
 
-	_hard_toggle = CheckButton.new()
-	_hard_toggle.tooltip_text = (
-		"Soft: every stroke merges into the region's tiles it touches, with as few walls as\n"
-		+ "possible. Overlapping or touching drags come out as one shape.\n"
-		+ "Hard: rooms and halls come out exactly as drawn. Tiles only join where a drag\n"
-		+ "crosses between them, so drawing next to a room never connects to it."
-	)
-	_hard_toggle.button_pressed = _get_setting("hard", false)
-	_hard_toggle.toggled.connect(_on_hard_toggled)
-	_extras.add_child(_hard_toggle)
-	_update_hard_label()
+	var joins := ButtonGroup.new()
+	_join_buttons = [
+		_make_mode_button("Soft", joins,
+			"Every stroke merges into the region's tiles it touches, with as few walls as possible.\n"
+			+ "Overlapping or touching drags come out as one shape."),
+		_make_mode_button("Hard", joins,
+			"Rooms and halls come out exactly as drawn. Tiles only join where a drag crosses\n"
+			+ "between them, so drawing next to a room never connects to it."),
+		_make_mode_button("Blind", joins,
+			"Every stroke is a shape of its own, drawn over whatever is there. Nothing outside\n"
+			+ "the drag changes, and nothing joins it, not even what it overlaps."),
+	]
+	_join_buttons[_stored_join()].button_pressed = true
+	for mode in _join_buttons.size():
+		_join_buttons[mode].toggled.connect(_on_join_toggled.bind(mode))
+
+	_extras.add_child(_make_separator())
 
 	var shapes := ButtonGroup.new()
 	_rect_button = _make_mode_button("Rect", shapes,
 		"Drag out a rectangle. A one-wide rectangle is a hall.")
 	_path_button = _make_mode_button("Path", shapes,
 		"Lay a one-wide path through every tile you drag over. Dragging back shortens it.\n"
-		+ "In Hard mode it reads as a hall, joining rooms only where it crosses into them.")
+		+ "In Hard mode it reads as a hall, joining rooms only where it crosses into them.\n"
+		+ "In Blind mode it's a hall of its own, drawn over whatever it crosses.")
 	(_rect_button if _get_setting("rect", true) else _path_button).button_pressed = true
 	_rect_button.toggled.connect(func(on: bool) -> void:
 		_set_setting("rect", on)
@@ -195,6 +216,7 @@ func _init() -> void:
 	_status = Label.new()
 	_status.add_theme_font_size_override("font_size", 11)
 	_status.modulate = Color(1, 1, 1, 0.7)
+	_status.mouse_filter = Control.MOUSE_FILTER_PASS # So its tooltip shows
 	_extras.add_child(_status)
 
 	_rebuild_preset_items()
@@ -229,8 +251,9 @@ func force_disable() -> void:
 		_update_collapsed_state()
 
 
-func set_status(text: String, is_warning: bool = false) -> void:
+func set_status(text: String, is_warning: bool = false, details: String = "") -> void:
 	_status.text = text
+	_status.tooltip_text = details
 	_status.modulate = Color(1, 0.55, 0.45) if is_warning else Color(1, 1, 1, 0.7)
 
 
@@ -239,14 +262,18 @@ func _on_toggled(pressed: bool) -> void:
 	enabled_changed.emit(pressed)
 
 
-func _on_hard_toggled(pressed: bool) -> void:
-	_set_setting("hard", pressed)
-	_update_hard_label()
-	mode_changed.emit()
+func _on_join_toggled(on: bool, mode: int) -> void:
+	if on:
+		_set_setting("join", mode)
+		mode_changed.emit()
 
 
-func _update_hard_label() -> void:
-	_hard_toggle.text = "Hard" if _hard_toggle.button_pressed else "Soft"
+## Before Blind existed the choice was a Soft/Hard switch, saved as "hard".
+func _stored_join() -> int:
+	var stored: int = _get_setting("join", -1)
+	if stored < 0 or stored >= Join.size():
+		return Join.HARD if _get_setting("hard", false) else Join.SOFT
+	return stored
 
 
 func _on_region_spin_changed(_value: float) -> void:

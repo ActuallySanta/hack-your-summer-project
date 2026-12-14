@@ -12,6 +12,8 @@ extends EditorPlugin
 ##     them, so a room drawn beside another keeps its wall.
 ##   Soft -- every stroke merges into the region's tiles it touches, so overlapping and touching
 ##     drags come out as one shape with as few walls as possible.
+##   Blind -- every stroke is a shape of its own, drawn over whatever is there: nothing outside the
+##     drag changes, and nothing joins it, not even what it overlaps.
 ##
 ## Toggle it off and the TileMapLayer edits exactly like it always did -- the plugin stops consuming
 ## viewport input entirely.
@@ -32,6 +34,8 @@ const PAINT_COLOR := Color(0.38, 0.78, 1.0)
 const ERASE_COLOR := Color(1.0, 0.42, 0.38)
 
 var _layer: TileMapLayer = null
+## The TileSet the toolbar's region and presets were loaded for.
+var _region_tile_set: TileSet = null
 var _toolbar: RectPaintToolbar = null
 var _settings := ConfigFile.new()
 
@@ -49,6 +53,7 @@ var _data_before := PackedByteArray()
 var _changed := {} # Cells the drag has changed so far
 var _missing := {}
 var _substituted := {}
+var _stand_ins := {}
 
 
 func _enter_tree() -> void:
@@ -66,6 +71,7 @@ func _enter_tree() -> void:
 
 func _exit_tree() -> void:
 	_cancel_stroke()
+	_set_layer(null)
 	if _toolbar != null:
 		remove_control_from_container(CONTAINER_CANVAS_EDITOR_MENU, _toolbar)
 		_toolbar.queue_free()
@@ -82,7 +88,7 @@ func _handles(object: Object) -> bool:
 
 func _edit(object: Object) -> void:
 	_cancel_stroke()
-	_layer = object as TileMapLayer
+	_set_layer(object as TileMapLayer)
 	_load_region_for_layer()
 	_load_presets_for_layer()
 	_refresh_status()
@@ -94,7 +100,28 @@ func _make_visible(visible: bool) -> void:
 	if not visible:
 		_cancel_stroke()
 		_has_hover = false
-		_layer = null
+		_set_layer(null)
+
+
+func _set_layer(layer: TileMapLayer) -> void:
+	if is_instance_valid(_layer) and _layer.changed.is_connected(_on_layer_changed):
+		_layer.changed.disconnect(_on_layer_changed)
+	_layer = layer
+	if _layer != null:
+		_layer.changed.connect(_on_layer_changed)
+
+
+## Swapping the layer's TileSet in the Inspector doesn't select the layer again. Without this the
+## toolbar went on showing the old TileSet's region, and the first edit to it saved that region,
+## size and all, under the new TileSet.
+func _on_layer_changed() -> void:
+	if _layer == null or _layer.tile_set == _region_tile_set:
+		return
+	_cancel_stroke()
+	_load_region_for_layer()
+	_load_presets_for_layer()
+	_refresh_status()
+	update_overlays()
 
 
 #region Input
@@ -205,13 +232,16 @@ func _extend_stroke(position: Vector2) -> void:
 func _update_stroke() -> void:
 	var stroke := _get_stroke_cells()
 	var erasing := _stroke_button == MOUSE_BUTTON_RIGHT
-	var soft := not _toolbar.hard_mode
+	var soft := _toolbar.join_mode == RectPaintToolbar.Join.SOFT
 	_missing.clear()
 	_substituted.clear()
+	_stand_ins.clear()
 
 	var grid := _grid_before.copy()
+	if _toolbar.join_mode == RectPaintToolbar.Join.BLIND:
+		grid.isolate()
 	if erasing:
-		# Soft edits the region's shape, so it leaves other tiles alone. Hard clears what's there.
+		# Soft edits the region's shape, so it leaves other tiles alone. Hard and Blind clear what's there.
 		grid.erase(stroke, soft)
 	elif _stroke_is_rect:
 		grid.add_rect(RectGrid.get_rect(_stroke_cells[0], _stroke_cells[1]), soft)
@@ -229,7 +259,7 @@ func _update_stroke() -> void:
 	if forced.is_empty() or erasing:
 		_changed = grid.draw(
 			_layer, _toolbar.source_id, _toolbar.region_origin, _toolbar.region_size,
-			_tiles_before, to_draw, _missing, _substituted
+			_tiles_before, to_draw, _missing, _substituted, _stand_ins
 		)
 	else:
 		_changed = _draw_forced(forced, stroke, to_draw)
@@ -272,7 +302,7 @@ func _end_stroke() -> void:
 	if not _changed.is_empty() and is_instance_valid(_layer):
 		var undo_redo := get_undo_redo()
 		var action := "%s %s" % [
-			"Erase" if erasing else ("Hard" if _toolbar.hard_mode else "Soft"),
+			"Erase" if erasing else String(RectPaintToolbar.Join.keys()[_toolbar.join_mode]).capitalize(),
 			"Rect Tiles" if _stroke_is_rect else "Path Tiles",
 		]
 		undo_redo.create_action(action, UndoRedo.MERGE_DISABLE, _layer)
@@ -308,9 +338,22 @@ func _tile_exists(source_id: int, coords: Vector2i) -> bool:
 
 ## A substituted piece got the next piece along its fallback chain, a missing one got nothing at all.
 ## A silent fallback is indistinguishable from the tool picking the wrong piece, so both are reported.
+## Stand-ins for pieces outside the region's size are expected on a small sheet, so they only get a
+## quiet note. It's still worth one: a region saved with the wrong size looks exactly like that.
 func _report_problems() -> void:
 	if _missing.is_empty() and _substituted.is_empty():
-		_refresh_status()
+		if _stand_ins.is_empty():
+			_refresh_status()
+			return
+		var swaps: Array[String] = []
+		for piece: String in _stand_ins:
+			swaps.append("%s -> %s" % [piece, _stand_ins[piece]])
+		_refresh_status(
+			"%s region: %d piece%s drawn as stand-ins" % [
+				RectTileLayout.SIZE_LABELS[_toolbar.region_size], swaps.size(), "" if swaps.size() == 1 else "s",
+			],
+			"Pieces outside the region's size, and what drew instead:\n" + "\n".join(swaps)
+		)
 		return
 
 	var source_id := _toolbar.source_id
@@ -374,7 +417,7 @@ func _forward_canvas_draw_over_viewport(overlay: Control) -> void:
 		return
 	var font := overlay.get_theme_default_font()
 	var label := "%d x %d" % [rect.size.x, rect.size.y]
-	if not _toolbar.hard_mode:
+	if _toolbar.join_mode == RectPaintToolbar.Join.SOFT:
 		# Soft edits one shape, so the buttons add and subtract rather than paint and erase.
 		label += "  -" if _stroke_button == MOUSE_BUTTON_RIGHT else "  +"
 	var anchor: Vector2 = points[0] + Vector2(2, -6)
@@ -414,6 +457,7 @@ func _settings_key() -> String:
 func _load_region_for_layer() -> void:
 	if _toolbar == null:
 		return
+	_region_tile_set = _layer.tile_set if _layer != null else null
 	var key := _settings_key()
 	if key.is_empty():
 		_toolbar.set_region(0, Vector2i.ZERO, RectTileLayout.DEFAULT_SIZE)
@@ -517,7 +561,7 @@ func _owns_viewport() -> bool:
 	return true
 
 
-func _refresh_status() -> void:
+func _refresh_status(note: String = "", details: String = "") -> void:
 	if _toolbar == null:
 		return
 
@@ -544,6 +588,9 @@ func _refresh_status() -> void:
 		_toolbar.set_status("No tile at Fill %s" % fill_coords, true)
 		return
 
+	if not note.is_empty():
+		_toolbar.set_status(note, false, details)
+		return
 	var extent := RectTileLayout.extent(_toolbar.region_size)
 	_toolbar.set_status("%s ... %s" % [origin, origin + extent - Vector2i.ONE])
 
