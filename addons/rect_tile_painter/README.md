@@ -49,24 +49,38 @@ Switching one on switches the other off, so they never both act on one drag.
 - **Path** lays a one-wide path through every tile you drag over. Dragging back
   along it shortens it.
 
-The drag label in the viewport shows `+` while drawing and `-` while erasing.
+In Soft, the drag label in the viewport shows `+` while drawing and `-` while
+erasing.
 
-## Soft and Hard
+## Soft, Hard and Blind
 
-The **Soft / Hard** toggle decides what a stroke joins up with.
+The **Soft / Hard / Blind** buttons decide what a stroke joins up with.
 
-- **Hard** lays rooms and halls out exactly as drawn. Cells only join where a
-  stroke crosses between them. A rectangle is one room, and a room drawn right
-  beside another keeps both walls. A path is a hall that joins a room only where
-  it crosses into it.
 - **Soft** merges every stroke into the region's tiles it touches. Overlapping or
   touching drags come out as one shape with as few walls as possible. It never
   places a tile you didn't drag over; it only changes the pieces around the
   stroke so the walls between the joined parts go away.
+- **Hard** lays rooms and halls out exactly as drawn. Cells only join where a
+  stroke crosses between them. A rectangle is one room, and a room drawn right
+  beside another keeps both walls. A path is a hall that joins a room only where
+  it crosses into it.
+- **Blind** draws every stroke as a shape of its own, as if nothing else were on
+  the layer. Whatever it overlaps is replaced by its own complete shape, walls
+  all round, and no tile outside the drag changes. It's the way to put a block
+  inside a room, or overlap two shapes without merging them. A Blind path is a
+  hall of its own, drawn over whatever it crosses.
 
-Drawing replaces whatever is under the stroke in both modes. Erasing differs:
-Soft only takes the region's own tiles out, leaving any other tile alone, while
-Hard clears everything under the drag.
+Drawing replaces whatever is under the stroke in every mode. Erasing differs:
+
+- **Soft** only takes the region's own tiles out, leaving any other tile alone,
+  and walls off what's left.
+- **Hard** clears everything under the drag and walls off what's left.
+- **Blind** clears everything under the drag and leaves the tiles around it as
+  they were, so a shape you cut into keeps its open sides.
+
+Later strokes read a Blind shape like any other: its walls stay walls. A piece
+Blind left open toward it closes up the next time a Soft or Hard stroke within
+two cells redraws it.
 
 A cell belongs to the region when its source id matches and its atlas coord is
 one of the region's pieces. Any other tile is never joined to or redrawn, except
@@ -144,7 +158,7 @@ with any open corner is part of a big block and wears 4px walls; otherwise it is
 part of a one-wide run and wears 2px walls.
 
 Rooms open every border inside them, so a room at least two tiles across both ways
-is thick throughout. A Hard path joins
+is thick throughout. A Hard or Blind path joins
 its cells with doors, which open the sides but never the corners, so a path
 always reads as a one-wide hall even where it runs beside itself. A step looks at
 the cell its arm points to and becomes a thick step when that cell is thick.
