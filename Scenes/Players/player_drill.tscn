@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bncu0vpil4drq"]
+
+[ext_resource type="Script" uid="uid://b0g04camatcm3" path="res://Scenes/Players/player_drill.gd" id="1_7ib0j"]
+[ext_resource type="Texture2D" uid="uid://rbcjs14wc8vk" path="res://Sprites/Bullets/Drill.png" id="1_gnqnk"]
+
+[sub_resource type="Animation" id="Animation_1pfuv"]
+resource_name = "BRRRRR"
+length = 0.2
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_7ib0j"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer:current_animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&""]
+}
+
+[sub_resource type="Animation" id="Animation_gnqnk"]
+resource_name = "Startup"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer:current_animation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"BRRRRR"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7ib0j"]
+_data = {
+&"BRRRRR": SubResource("Animation_1pfuv"),
+&"RESET": SubResource("Animation_7ib0j"),
+&"Startup": SubResource("Animation_gnqnk")
+}
+
+[node name="PlayerDrill" type="CharacterBody2D" unique_id=1689483421]
+collision_layer = 64
+slide_on_ceiling = false
+floor_stop_on_slope = false
+platform_floor_layers = 1
+platform_wall_layers = 1
+script = ExtResource("1_7ib0j")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=789808049]
+libraries/ = SubResource("AnimationLibrary_7ib0j")
+autoplay = &"Startup"
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1059101218]
+position = Vector2(0, 48)
+scale = Vector2(3, 3)
+texture = ExtResource("1_gnqnk")
+hframes = 4
+vframes = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=808413376]
+visible = false
+polygon = PackedVector2Array(-42, 0, -39, 18, 0, 54, 39, 18, 42, 0)
+one_way_collision = true

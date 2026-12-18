@@ -21,7 +21,7 @@ radius = 17.507141
 radius = 21.505814
 
 [node name="RepairDrone" type="RigidBody2D" unique_id=1318393645]
-collision_layer = 64
+collision_layer = 4
 collision_mask = 257
 physics_material_override = ExtResource("1_vjkby")
 lock_rotation = true
