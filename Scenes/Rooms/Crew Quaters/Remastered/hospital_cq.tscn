@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dirbxdfevhwu1"]
+
+[ext_resource type="PackedScene" uid="uid://bsg0351mx3b4u" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="1_uoipb"]
+
+[node name="HospitalCQ" type="Node2D" unique_id=1053006132]
+
+[node name="RoomInstance" parent="." unique_id=1134629519 instance=ExtResource("1_uoipb")]

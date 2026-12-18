@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c5a33wgiq6edh"]
+
+[ext_resource type="PackedScene" uid="uid://bsg0351mx3b4u" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="1_rq0qa"]
+
+[node name="FunRoomCQ" type="Node2D" unique_id=1044818894]
+
+[node name="RoomInstance" parent="." unique_id=1804810247 instance=ExtResource("1_rq0qa")]

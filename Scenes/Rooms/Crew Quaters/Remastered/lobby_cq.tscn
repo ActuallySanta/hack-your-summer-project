@@ -18,7 +18,6 @@
 [ext_resource type="PackedScene" uid="uid://dst5y4sttk4ir" path="res://Scenes/Enemies/security_drone.tscn" id="14_fb1a4"]
 [ext_resource type="PackedScene" uid="uid://bnpsyl86ggbjm" path="res://Scenes/Pickups/health_extender.tscn" id="15_vg6s3"]
 [ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="16_m4o4g"]
-[ext_resource type="PackedScene" uid="uid://bncu0vpil4drq" path="res://Scenes/Players/player_drill.tscn" id="19_60ye2"]
 
 [node name="LobbyCQ" type="Node2D" unique_id=1636407156]
 
@@ -142,6 +141,3 @@ danger_threshold = 2
 position = Vector2(163, 445)
 
 [node name="RoomInstance" parent="." unique_id=2005928856 instance=ExtResource("1_31fib")]
-
-[node name="PlayerDrill" parent="." unique_id=1689483421 instance=ExtResource("19_60ye2")]
-position = Vector2(2552, 314)

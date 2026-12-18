@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://d1rve0n1qmyxa"]
+
+[ext_resource type="PackedScene" uid="uid://bsg0351mx3b4u" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="1_rwjyl"]
+
+[node name="StaircaseLeftCQ" type="Node2D" unique_id=2062906582]
+
+[node name="RoomInstance" parent="." unique_id=1134629519 instance=ExtResource("1_rwjyl")]
