@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://crhoj1q6iw1an" path="res://Scripts/Player/player_collision_manager.gd" id="9_k8qpn"]
 [ext_resource type="Script" uid="uid://cw6wvh74yo7h" path="res://Scripts/Player/Components/no_clip.gd" id="10_c60xn"]
 [ext_resource type="AudioStream" uid="uid://cuesku8232hdq" path="res://Sounds/Entities/Player/Gun Fire.wav" id="12_j8xm3"]
+[ext_resource type="Script" uid="uid://c2tmnlpdeiqxw" path="res://Scripts/Player/Components/drill_jump.gd" id="13_gno74"]
 [ext_resource type="AudioStream" uid="uid://8jtcqp1gbmcq" path="res://Sounds/Entities/Player/PlayerJump.wav" id="13_r5bcf"]
 [ext_resource type="AudioStream" uid="uid://y4se7p08x45o" path="res://Sounds/Entities/Player/PlayerHurt.ogg" id="14_7vh4w"]
 [ext_resource type="AudioStream" uid="uid://cgvbfwlbptv4w" path="res://Sounds/Entities/Player/PlayerMeleeSwing.wav" id="15_npdhm"]
@@ -569,6 +570,10 @@ script = ExtResource("25_wall_jump")
 apex_tiles = 4.0
 launch_speed = 700.0
 launch_hold_seconds = 0.05
+
+[node name="DrillJump" type="Node2D" parent="." unique_id=966953743]
+position = Vector2(0, 45)
+script = ExtResource("13_gno74")
 
 [node name="Jetpack" type="Node2D" parent="." unique_id=247300595]
 visible = false

@@ -107,17 +107,10 @@ func physics_update(delta: float) -> void:
 	_apply_gravity(delta)
 	_track_ground(delta)
 
-	if _jump_buffer <= 0.0:
-		return
-	# No launching from anywhere the player could not stand up -- the same test that
-	# keeps them crouched, so a crawl space is something to crawl out of rather than
-	# jump in. Asked here rather than in can_jump(), which the state machine reads to
-	# decide coyote time. The press still counts down in the buffer meanwhile, so one
-	# made just before crawling out of the gap jumps the moment there is room.
-	if can_jump() and player.has_headroom():
-		jump()
-	else:
-		_jump_buffer -= delta
+	if _jump_buffer <= 0.0:return
+
+	if can_jump() and player.has_headroom(): jump()
+	else: _jump_buffer -= delta
 
 ## Launches. Public so the mantle can decline a vault and hand the press straight
 ## back, and so a scripted moment can make the player jump.
@@ -132,11 +125,8 @@ func jump() -> void:
 func post_move_update(_delta: float) -> void:
 	# Rising into a ceiling is over: kill the climb rather than letting the body hold
 	# itself up there while the key is down.
-	if player.is_on_ceiling() and player.velocity.y < 0.0:
-		player.velocity.y = 0.0
-
-	if player.is_grounded() and player.velocity.y >= 0.0:
-		_grounded_since_jump = true
+	if player.is_on_ceiling() and player.velocity.y < 0.0: player.velocity.y = 0.0
+	if player.is_grounded() and player.velocity.y >= 0.0: _grounded_since_jump = true
 
 func on_respawn() -> void:
 	_jump_buffer = 0.0
@@ -171,8 +161,7 @@ func _gravity() -> float:
 		var relief := legacy_hold_relief / maxf(get_physics_process_delta_time(), 0.0001)
 		return base - relief if player.jump_held else base
 
-	if not is_rising():
-		return base * fall_gravity_scale
+	if not is_rising(): return base * fall_gravity_scale
 	return _gravity_for_apex(max_jump_tiles) if player.jump_held else _gravity_for_apex(min_jump_tiles)
 
 ## The gravity that brings a launch at [member jump_force] to rest exactly
