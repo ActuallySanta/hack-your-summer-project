@@ -54,7 +54,7 @@ const MAP_REGION_PREFIX := "MAP_REGION/"
 
 #region Item ids
 ## The ids of the pickups the save keeps a named field for. They are the
-## [code]custom_id[/code] on the pickup scenes, and MetSys knows the objects by them.
+## [code]custom_id[/code] on the pickups in the rooms, and MetSys knows the objects by them.
 const ITEM_FUSE := "Fuse"
 const ITEM_GUN := "Gun"
 const ITEM_PLASMA_GUN := "PlasmaGun"

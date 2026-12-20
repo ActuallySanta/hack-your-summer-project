@@ -9,8 +9,12 @@
 [ext_resource type="TileSet" uid="uid://4kj7b55i4dg8" path="res://Tileset/SpaceShip.tres" id="5_twqiq"]
 [ext_resource type="TileSet" uid="uid://c6crhgmkjugi7" path="res://Tileset/Textureless.tres" id="8_gpl06"]
 [ext_resource type="Script" uid="uid://dpm1m1a7ewttn" path="res://Scripts/LevelTileMap.gd" id="9_wlcmy"]
-[ext_resource type="PackedScene" uid="uid://b6kh65uke0ao6" path="res://Scenes/Pickups/wrench.tscn" id="10_wlcmy"]
+[ext_resource type="PackedScene" uid="uid://xaoeglb6lb5w" path="res://Scenes/Pickups/pickup.tscn" id="10_wlcmy"]
 [ext_resource type="Script" uid="uid://ppq0y0iwxyc2" path="res://Scripts/Level Elements/debug_spawn_point.gd" id="11_gaa1e"]
+[ext_resource type="Texture2D" uid="uid://cdjinjn33snoa" path="res://Sprites/Pickups/Wrench.png" id="11_wlcmy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wlcmy"]
+radius = 6.0
 
 [node name="StorageAndOperations" type="Node2D" unique_id=1723050400]
 
@@ -49,6 +53,11 @@ metadata/_custom_type_script = "uid://dpm1m1a7ewttn"
 
 [node name="Wrench" parent="." unique_id=265764009 instance=ExtResource("10_wlcmy")]
 position = Vector2(1203, 819.00006)
+type = 7
+image = ExtResource("11_wlcmy")
+custom_id = &"Wrench"
+collision_shape = SubResource("CircleShape2D_wlcmy")
+occilations_per_second = 0.25
 
 [node name="DebugSpawnPoint" type="Marker2D" parent="." unique_id=1561380723]
 position = Vector2(2016, 1060)

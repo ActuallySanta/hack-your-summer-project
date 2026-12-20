@@ -8,7 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://b3d6cwvyjev0s" path="res://Scenes/Level Elements/fusebox.tscn" id="6_x1qgj"]
 [ext_resource type="PackedScene" uid="uid://6jbhsdtefk1p" path="res://Scenes/Components/door_tile_map_layer.tscn" id="13_3dyav"]
 [ext_resource type="PackedScene" uid="uid://c23c0urqh5mm5" path="res://Scenes/Components/ScaledTileMap.tscn" id="13_5h6um"]
-[ext_resource type="PackedScene" uid="uid://drg4fijv5i2sf" path="res://Scenes/Pickups/fuse.tscn" id="14_3dyav"]
+[ext_resource type="PackedScene" uid="uid://xaoeglb6lb5w" path="res://Scenes/Pickups/pickup.tscn" id="14_3dyav"]
+[ext_resource type="Texture2D" uid="uid://ddgxo8dx7cjqj" path="res://Sprites/Pickups/Fuse.png" id="15_x1qgj"]
 
 [sub_resource type="GDScript" id="GDScript_ya864"]
 resource_name = "ActiveElectrical"
@@ -23,6 +24,9 @@ func immediate_open() -> void:
 func animate_open() -> void:
 	visible = true
 "
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x1qgj"]
+size = Vector2(36, 36)
 
 [node name="MaintenenceRoom" type="Node2D" unique_id=1690497050]
 script = ExtResource("1_yp3rd")
@@ -74,7 +78,12 @@ electrical = NodePath("../VisualAssets/ActivatedElectricals")
 
 [node name="Fuse" parent="." unique_id=866049687 instance=ExtResource("14_3dyav")]
 position = Vector2(282, 220)
+type = 4
+image = ExtResource("15_x1qgj")
+custom_id = &"Fuse"
 map_icon = 0
+collision_shape = SubResource("RectangleShape2D_x1qgj")
+occilations_per_second = 0.25
 
 [node name="DoorTileMapLayer" parent="." unique_id=197313074 instance=ExtResource("13_3dyav")]
 tile_map_data = PackedByteArray("AAAWAAYAAQACAAAAAAAWAAcAAQACAAEAAAAWAAgAAQACAAIAAAAXAAYAAQADAAAAAAAXAAcAAQADAAEAAAAXAAgAAQADAAIAAAABAAgAAQACAAAAABAAAAgAAQADAAAAABABAAkAAQACAAEAABAAAAkAAQADAAEAABABAAoAAQACAAIAABAAAAoAAQADAAIAABAAAAYAAQACAAgAAAABAAYAAQADAAgAAAAAAAQAAQACAAgAAAABAAQAAQADAAgAAAAWAAQAAQAAAAgAAAAXAAQAAQABAAgAAAA=")

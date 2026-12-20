@@ -7,8 +7,12 @@
 [ext_resource type="Script" uid="uid://chbj0tshh45ox" path="res://Scripts/background_paralax.gd" id="5_gnc46"]
 [ext_resource type="PackedScene" uid="uid://ba6450qhwuqee" path="res://Scenes/Components/break_ables.tscn" id="5_hvh47"]
 [ext_resource type="PackedScene" uid="uid://bnpsyl86ggbjm" path="res://Scenes/Pickups/health_extender.tscn" id="6_uvxu1"]
-[ext_resource type="PackedScene" uid="uid://6j22xuxo3foc" path="res://Scenes/Pickups/plasma_gun_pickup.tscn" id="8_pmb8q"]
+[ext_resource type="PackedScene" uid="uid://xaoeglb6lb5w" path="res://Scenes/Pickups/pickup.tscn" id="8_pmb8q"]
+[ext_resource type="Texture2D" uid="uid://ct4o47pp6q03a" path="res://Sprites/plasma_gun.png" id="8_uvxu1"]
 [ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="9_qpaqg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uvxu1"]
+radius = 17.0
 
 [node name="ArmoryCQ" type="Node2D" unique_id=1922806432]
 
@@ -45,6 +49,10 @@ position = Vector2(307, 331)
 
 [node name="PlasmaGunPickup" parent="." unique_id=1816067572 instance=ExtResource("8_pmb8q")]
 position = Vector2(1438, 252)
+type = 2
+image = ExtResource("8_uvxu1")
+custom_id = &"PlasmaGun"
+collision_shape = SubResource("CircleShape2D_uvxu1")
 
 [node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("9_qpaqg")]
 offset_left = 221.0
