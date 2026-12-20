@@ -30,6 +30,7 @@ const KEY_HEALTH_UPGRADES := "health_upgrades"
 const KEY_STATION_POWERED := "station_powered"
 const KEY_HAS_FUSE := "has_fuse"
 const KEY_HAS_JETPACK := "has_jetpack"
+const KEY_HAS_DRILL := "has_drill"
 const KEY_GUN := "gun"
 const KEY_WRENCH := "wrench"
 const KEY_VALUES := "values"
@@ -48,6 +49,7 @@ var station_powered := false
 var airlock_state := AirLockState.LimboClosed
 var has_fuse := false
 var has_jetpack := false
+var has_drill := false
 var gun := GunState.None
 var wrench := WrenchState.None
 #endregion
@@ -94,6 +96,7 @@ func to_dict() -> Dictionary:
 		KEY_STATION_POWERED: station_powered,
 		KEY_HAS_FUSE: has_fuse,
 		KEY_HAS_JETPACK: has_jetpack,
+		KEY_HAS_DRILL: has_drill,
 		KEY_GUN: gun,
 		KEY_WRENCH: wrench,
 		KEY_VALUES: values,
@@ -108,6 +111,7 @@ func _apply_dict(dict: Dictionary) -> void:
 	station_powered = bool(dict.get(KEY_STATION_POWERED, station_powered))
 	has_fuse = bool(dict.get(KEY_HAS_FUSE, has_fuse))
 	has_jetpack = bool(dict.get(KEY_HAS_JETPACK, has_jetpack))
+	has_drill = bool(dict.get(KEY_HAS_DRILL, has_drill))
 	gun = int(dict.get(KEY_GUN, gun)) as GunState
 	wrench = int(dict.get(KEY_WRENCH, wrench)) as WrenchState
 	airlock_state = int(dict.get(KEY_AIRLOCK, airlock_state)) as AirLockState

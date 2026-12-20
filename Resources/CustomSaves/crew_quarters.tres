@@ -8,4 +8,5 @@ start_room = "uid://cb82gfd5xt6ju"
 fuse = 2
 gun = 1
 wrench = 1
+has_drill = true
 metadata/_custom_type_script = "uid://cc3yvafs1yvnj"

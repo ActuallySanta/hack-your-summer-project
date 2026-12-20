@@ -76,6 +76,7 @@ const FACE_FORWARD_ANIMATION := &"face_forward"
 @onready var planar_movement := $PlanarMovement
 @onready var floor_jump := $FloorJump
 @onready var wall_jump := $WallJump
+@onready var drill_jump := $DrillJump
 @onready var jetpack := $Jetpack
 @onready var wrench := $WrenchAttack
 @onready var shooting := $Shooting
@@ -206,7 +207,7 @@ func _read_inputs() -> void:
 		shooting.on_shoot_pressed()
 
 ## A press goes to the mantle first: at a ledge it is a vault, and only otherwise a
-## jump. Both jump components hear about it either way, so their buffers stay in step.
+## jump. Every jump component hears about it either way, so their buffers stay in step.
 func _on_jump_pressed() -> void:
 	if mantle and mantle.try_mantle():
 		return
@@ -214,6 +215,8 @@ func _on_jump_pressed() -> void:
 		floor_jump.on_jump_pressed()
 	if wall_jump:
 		wall_jump.on_jump_pressed()
+	if drill_jump:
+		drill_jump.on_jump_pressed()
 
 ## Whether the player is allowed to act on input at all. Not during a knockback: its
 ## arc is fixed, and a jump or thrust mid-way would be overwritten by it anyway.
@@ -455,6 +458,14 @@ func enable_jetpack() -> void:
 func disable_jetpack() -> void:
 	if jetpack:
 		jetpack.set_unlocked(false)
+
+func enable_drill() -> void:
+	if drill_jump:
+		drill_jump.set_unlocked(true)
+
+func disable_drill() -> void:
+	if drill_jump:
+		drill_jump.set_unlocked(false)
 
 func enable_gun() -> void:
 	if shooting:

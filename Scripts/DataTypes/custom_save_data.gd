@@ -33,6 +33,7 @@ enum FuseState { Uncollected, Collected, Powered }
 @export var gun := SaveData.GunState.None
 @export var wrench := SaveData.WrenchState.None
 @export var has_jetpack := false
+@export var has_drill := false
 ## How many health extenders to count as already collected.
 @export_range(0, 32) var health_upgrades := 0
 
@@ -55,6 +56,7 @@ func to_save_data() -> SaveData:
 	data.gun = gun
 	data.wrench = wrench
 	data.has_jetpack = has_jetpack
+	data.has_drill = has_drill
 	data.values = extra_values.duplicate(true)
 
 	for i in health_upgrades:

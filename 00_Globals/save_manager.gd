@@ -59,6 +59,7 @@ const ITEM_FUSE := "Fuse"
 const ITEM_GUN := "Gun"
 const ITEM_PLASMA_GUN := "PlasmaGun"
 const ITEM_JETPACK := "Jetpack"
+const ITEM_DRILL := "Drill"
 const ITEM_WRENCH := "Wrench"
 const ITEM_STRONG_WRENCH := "StrongWrench"
 #endregion
@@ -466,6 +467,7 @@ func _load(data: SaveData) -> void:
 func _apply_carried_items() -> void:
 	_set_item_stored(ITEM_FUSE, _data.has_fuse)
 	_set_item_stored(ITEM_JETPACK, _data.has_jetpack)
+	_set_item_stored(ITEM_DRILL, _data.has_drill)
 	_set_item_stored(ITEM_GUN, _data.gun >= SaveData.GunState.Stun)
 	_set_item_stored(ITEM_PLASMA_GUN, _data.gun == SaveData.GunState.Plasma)
 	_set_item_stored(ITEM_WRENCH, _data.wrench >= SaveData.WrenchState.Basic)
@@ -488,6 +490,11 @@ func _apply_to_player() -> void:
 	else:
 		player.disable_jetpack()
 
+	if _data.has_drill:
+		player.enable_drill()
+	else:
+		player.disable_drill()
+
 	if _data.gun >= SaveData.GunState.Stun:
 		player.enable_gun()
 		player.set_gun(&"plasma" if _data.gun == SaveData.GunState.Plasma else &"stun")
@@ -505,6 +512,7 @@ func _capture_world_state(use_checkpoint: bool) -> void:
 	_data.metsys = MetSys.get_save_data()
 	_data.has_fuse = is_item_id_collected(ITEM_FUSE)
 	_data.has_jetpack = is_item_id_collected(ITEM_JETPACK)
+	_data.has_drill = is_item_id_collected(ITEM_DRILL)
 
 	if is_item_id_collected(ITEM_PLASMA_GUN): _data.gun = SaveData.GunState.Plasma
 	elif is_item_id_collected(ITEM_GUN): _data.gun = SaveData.GunState.Stun

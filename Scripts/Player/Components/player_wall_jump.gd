@@ -174,19 +174,24 @@ func _wall_in_reach() -> bool:
 	if not component_enabled or player.is_grounded() or is_zero_approx(player.move_input):
 		return false
 
-	for point in probe_points():
+	# The side opposite the held direction: the player holds away from the wall.
+	if not _wall_beside(-1.0 if player.move_input > 0.0 else 1.0):
+		return false
+	_contact_buffer = contact_buffer_seconds
+	return true
+
+func _wall_beside(direction: float) -> bool:
+	for point in probe_points(direction):
 		if PlayerGeometry.is_blocking_wall(player.get_world_2d(), point, geometry_layers, [player.get_rid()]):
-			_contact_buffer = contact_buffer_seconds
 			return true
 	return false
 
-## The points checked for wall: a band down the leading side of the active collider.
+## The points checked for wall: a band down one side of the active collider, the right
+## when [param direction] is positive and the left otherwise.
 ##
 ## Everything here is measured from the collider rather than from the player's origin,
 ## so the probes are inside the player's own height whichever shape is switched on.
-func probe_points() -> PackedVector2Array:
-	var direction := -1.0 if player.move_input > 0.0 else 1.0
-
+func probe_points(direction: float) -> PackedVector2Array:
 	var bounds := player.collision_manager.get_bounds()
 	var right_edge := maxf(bounds[0].x, bounds[1].x)
 	var left_edge := minf(bounds[0].x, bounds[1].x)
@@ -220,14 +225,28 @@ func is_wall_available() -> bool:
 func launched_recently() -> bool:
 	return _since_launch <= contact_buffer_seconds
 
+## Whether a press still in the input buffer could yet become a wall jump: there is a wall
+## in reach on one side or the other, so the player has only to turn away from it.
+##
+## The drill jump asks this before taking a press for itself. Jump often lands a frame or
+## two ahead of the turn, and answering on the spot spent a drill on what was meant as a
+## wall jump.
+func may_still_launch() -> bool:
+	return component_enabled and _input_buffer > 0.0 and (_wall_beside(-1.0) or _wall_beside(1.0))
+
+## Drops what is left of a wall jump -- the press waiting for one, and the hold and the
+## gravity of the last -- for a jump that takes over from it in mid-air.
+func cancel() -> void:
+	_input_buffer = 0.0
+	_hold_timer = 0.0
+	_since_launch = 999.0
+	player.horizontal_lock = 0.0
+	_release_gravity()
+
 func clear_pending_input() -> void:
 	_input_buffer = 0.0
 
 func on_respawn() -> void:
 	_available = false
 	_contact_buffer = 0.0
-	_input_buffer = 0.0
-	_hold_timer = 0.0
-	_since_launch = 999.0
-	player.horizontal_lock = 0.0
-	_release_gravity()
+	cancel()
