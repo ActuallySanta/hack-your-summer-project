@@ -241,7 +241,7 @@ func _on_pickup_collected(pickup: Pickup) -> void:
 			PlayerManager.player.enable_wrench()
 			PlayerManager.player.set_wrench(&"allen")
 		_:
-			printerr("No action defined for pickup " + pickup.get_type_as_str())
+			printerr("No action defined for pickup " + Pickup.PickupType.find_key(pickup.type))
 
 func _process(_delta: float) -> void:
 	if(!isInGame):

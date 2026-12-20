@@ -1,6 +1,8 @@
+@tool
 extends Pickup
 
 @export var do_float : bool = true
+
 
 func _ready_after_setup() -> void:
 	if not do_float:

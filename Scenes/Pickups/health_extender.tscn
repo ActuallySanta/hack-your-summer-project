@@ -13,20 +13,22 @@ collision_layer = 16
 collision_mask = 2
 script = ExtResource("2_xq6nv")
 type = 1
+image = ExtResource("2_jqxec")
+metadata/object_id = &""
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=825643651]
 shape = SubResource("CircleShape2D_xq6nv")
 
-[node name="HealthRuneImage" type="Sprite2D" parent="." unique_id=1893016829]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1893016829]
 scale = Vector2(3, 3)
 texture = ExtResource("2_jqxec")
 script = ExtResource("3_jqxec")
 
-[node name="GlowArc2" parent="HealthRuneImage" unique_id=1848313483 instance=ExtResource("4_47svb")]
+[node name="GlowArc2" parent="Sprite2D" unique_id=1848313483 instance=ExtResource("4_47svb")]
 self_modulate = Color(0.7750634, 0.7750634, 0.7750634, 0.5647059)
 offset_left = -40.0
-offset_top = -40.000004
+offset_top = -40.0
 offset_right = 24.0
-offset_bottom = 23.999996
-scale = Vector2(0.305, 0.305)
+offset_bottom = 24.0
+scale = Vector2(0.345, 0.345)
 color = Color(0.7750634, 0.7750634, 0.7750634, 0.5647059)

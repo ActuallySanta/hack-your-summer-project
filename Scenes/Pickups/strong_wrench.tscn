@@ -11,8 +11,6 @@ collision_layer = 16
 collision_mask = 2
 script = ExtResource("1_xbfu7")
 type = 6
-destroy_on_pickup = true
-use_custom_id = true
 custom_id = &"StrongWrench"
 metadata/_custom_type_script = "uid://cnrub5aht5y2k"
 
