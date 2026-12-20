@@ -5,6 +5,7 @@ const DRAG : float = 0.1
 
 @onready var animator := $AnimationPlayer
 @onready var collideros := $Collidors
+@onready var collision := $CollisionPolygon2D
 
 var player_ref : Player
 # Does the player stick onto this drill as it moves
@@ -44,6 +45,7 @@ func breakable_hit() -> void:
 
 func disintigrate() -> void:
 	collideros.queue_free()
+	collision.queue_free()
 	player_on_drill = false
 	sticky_player = false
 	can_break_the_breakables = false
