@@ -19,6 +19,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rhf1s"]
 size = Vector2(36, 36)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_7tbyb"]
+radius = 30.0
+
 [sub_resource type="GDScript" id="GDScript_yx2ah"]
 resource_name = "HardBoundryBreaker"
 script/source = "extends Node2D
@@ -96,22 +99,18 @@ tile_map_data = PackedByteArray("AAAEABYAAQAPAAMAAAAEABUAAQAPAAIAAAAEABQAAQAPAAI
 tile_set = ExtResource("5_6tfiu")
 
 [node name="Gun" parent="." unique_id=2024901390 instance=ExtResource("5_rhf1s")]
-position = Vector2(1967, 1451)
+position = Vector2(2021, 1455)
 type = 5
 image = ExtResource("6_rhf1s")
 custom_id = &"Gun"
-image_rotation = -1.5707964
 collision_shape = SubResource("RectangleShape2D_rhf1s")
-occilations_per_second = 0.25
 
 [node name="StrongWrench" parent="." unique_id=1586302829 instance=ExtResource("5_rhf1s")]
 position = Vector2(2120, 672)
-scale = Vector2(3, 3)
 type = 6
 image = ExtResource("13_7tbyb")
 custom_id = &"StrongWrench"
-image_scale = Vector2(1, 1)
-vertical_shift = 0.333
+collision_shape = SubResource("CircleShape2D_7tbyb")
 
 [node name="HealthExtender2" parent="." unique_id=648412909 instance=ExtResource("6_fo38q")]
 position = Vector2(519, 170)

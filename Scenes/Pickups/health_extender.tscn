@@ -1,33 +1,31 @@
 [gd_scene format=3 uid="uid://bnpsyl86ggbjm"]
 
+[ext_resource type="PackedScene" uid="uid://xaoeglb6lb5w" path="res://Scenes/Pickups/pickup.tscn" id="1_47svb"]
 [ext_resource type="Texture2D" uid="uid://dm054ynx1ejph" path="res://Sprites/Pickups/Soul.png" id="2_jqxec"]
 [ext_resource type="Script" uid="uid://day882ajb72fn" path="res://Scripts/Pickups/HealthRune.gd" id="2_xq6nv"]
-[ext_resource type="Script" uid="uid://whdtoijov1so" path="res://Scripts/occilator.gd" id="3_jqxec"]
 [ext_resource type="PackedScene" uid="uid://dairp1m0cp4k6" path="res://GeneralArt/Glows/glow.tscn" id="4_47svb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xq6nv"]
 radius = 22.022715
 
-[node name="HealthExtender" type="Area2D" unique_id=545634817]
-collision_layer = 16
-collision_mask = 2
+[node name="HealthExtender" unique_id=545634817 instance=ExtResource("1_47svb")]
 script = ExtResource("2_xq6nv")
+do_float = true
 type = 1
 image = ExtResource("2_jqxec")
+collision_shape = SubResource("CircleShape2D_xq6nv")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=825643651]
+[node name="CollisionShape2D" parent="." index="0" unique_id=1670335609]
 shape = SubResource("CircleShape2D_xq6nv")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1893016829]
-scale = Vector2(3, 3)
+[node name="Sprite2D" parent="." index="1" unique_id=129440146]
 texture = ExtResource("2_jqxec")
-script = ExtResource("3_jqxec")
 
-[node name="GlowArc2" parent="Sprite2D" unique_id=1848313483 instance=ExtResource("4_47svb")]
+[node name="GlowArc2" parent="Sprite2D" index="0" unique_id=1848313483 instance=ExtResource("4_47svb")]
 self_modulate = Color(0.7750634, 0.7750634, 0.7750634, 0.5647059)
 offset_left = -40.0
 offset_top = -40.0
 offset_right = 24.0
 offset_bottom = 24.0
-scale = Vector2(0.345, 0.345)
+scale = Vector2(0.28, 0.28)
 color = Color(0.7750634, 0.7750634, 0.7750634, 0.5647059)

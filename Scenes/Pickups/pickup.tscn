@@ -17,3 +17,5 @@ shape = SubResource("CircleShape2D_s0t5a")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=129440146]
 scale = Vector2(3, 3)
 script = ExtResource("2_s0t5a")
+vertical_shift = 0.1
+occilations_per_second = 0.8
