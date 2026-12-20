@@ -1,4 +1,4 @@
-extends CharacterBody2D
+class_name Drill extends CharacterBody2D
 
 const GRAVITY := Vector2(0.0, 30)
 const DRAG : float = 0.1
