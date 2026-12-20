@@ -2,23 +2,36 @@ extends Node2D
 
 @export var region_map : Dictionary[ StringName, String ]
 @export var event_map : Dictionary[ StringName, String ]
+@export var tool_map : Dictionary[ StringName, String ]
 
 const LOG_BOOK_ACCESS := ".../Log Book/"
 const REGIONS_ACCESS := LOG_BOOK_ACCESS + "Regions"
 const EVENTS_ACCESS := LOG_BOOK_ACCESS + "Environment"
+const ABILITIES_ACCESS := LOG_BOOK_ACCESS + "Tools"
 
 func _ready() -> void:
 	GlobalSignals.room_transition_complete.connect(_on_player_settled)
-	# Re-enable this if want the player to know the spawn location instantly, I say no since it can info overload :(
-	#GlobalSignals.player_spawned.connect(_on_player_settled)
 	GlobalSignals.player_spawned.connect(_match_list_to_save)
 
 func _on_player_settled() -> void:
 	var current_region := MSGroups.get_current_region()
-	if current_region == &"NONE":
-		return
+	if current_region == &"NONE": return
 
 	_collect_region_log( current_region )
+
+func _collect_item_log(tool: StringName) -> void:
+	if not SaveManager.update_logbook( tool ): 
+		_item_collected_already()
+		return
+	#TODO: New items flash the screen black as they open to the entry in the logbook
+	_add_item_entry( tool )
+
+func _item_collected_already() -> void:
+	#TODO: Shorter jingle and also only a brief message that can be closed basically instantly
+	pass
+
+func _add_item_entry(tool: StringName) -> void:
+	_add_entry(ABILITIES_ACCESS, tool, func(): ListDisplay.pause_panel.read_and_place( tool_map[ tool ] ))
 
 func _collect_region_log(region: StringName) -> void:
 	if region == "Limbo": region = "UNSS-Iliad"
@@ -26,11 +39,11 @@ func _collect_region_log(region: StringName) -> void:
 	MessageDisplay.add_log_pop_up("Region: %s" % region)
 	_add_region_entry( region )
 
-func _collect_lifeforms_log(creature_name: StringName) -> void:
-	pass
-
 func _add_region_entry(region: StringName) -> void:
 	_add_entry(REGIONS_ACCESS, region, func(): ListDisplay.pause_panel.read_and_place( region_map[ region ] ))
+
+func _collect_lifeforms_log(creature_name: StringName) -> void:
+	pass
 
 func collect_event_log(log_name: StringName, event_display: String) -> void:
 	if not SaveManager.update_logbook( log_name ): return
