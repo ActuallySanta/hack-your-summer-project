@@ -365,7 +365,11 @@ func _pose_for_state() -> StringName:
 				return &"wall_slide"
 			return &"jump"
 		MoveState.Crouching:
-			return &"crawl" if _is_moving() else &"crouch"
+			if _is_moving():
+				return &"crawl"
+			if drill_jump and drill_jump.is_grabbing():
+				return &"grab"
+			return &"crouch"
 		MoveState.Knockback:
 			if not is_grounded():
 				return &"jump"

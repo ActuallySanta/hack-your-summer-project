@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://b0g04camatcm3" path="res://Scenes/Players/player_drill.gd" id="1_7ib0j"]
 [ext_resource type="Texture2D" uid="uid://rbcjs14wc8vk" path="res://Sprites/Bullets/Drill.png" id="1_gnqnk"]
 [ext_resource type="Texture2D" uid="uid://dur6grcd4bo3r" path="res://Sprites/Bullets/DrillSpawn.png" id="3_1pfuv"]
+[ext_resource type="Texture2D" uid="uid://bbyn7rs8hjqlb" path="res://Sprites/Bullets/DrillDie.png" id="4_rbc0q"]
+[ext_resource type="Script" uid="uid://ctc17oyja7fup" path="res://Scripts/Combat/hitbox.gd" id="5_8yfd6"]
 
 [sub_resource type="Animation" id="Animation_1pfuv"]
 resource_name = "BRRRRR"
@@ -20,6 +22,76 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_rbc0q"]
+resource_name = "Death"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SpawnSprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SpriteDeath:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SpriteDeath:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"disintigrate"
+}, {
+"args": [],
+"method": &"destroy"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_7ib0j"]
@@ -67,6 +139,42 @@ tracks/3/path = NodePath("SpawnSprite:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SpawnSprite:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SpriteDeath:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SpriteDeath:frame")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -137,10 +245,23 @@ tracks/4/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SpriteDeath:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7ib0j"]
 _data = {
 &"BRRRRR": SubResource("Animation_1pfuv"),
+&"Death": SubResource("Animation_rbc0q"),
 &"RESET": SubResource("Animation_7ib0j"),
 &"Startup": SubResource("Animation_gnqnk")
 }
@@ -174,3 +295,34 @@ position = Vector2(0, 21)
 scale = Vector2(3, 3)
 texture = ExtResource("3_1pfuv")
 hframes = 4
+
+[node name="SpriteDeath" type="Sprite2D" parent="." unique_id=297839118]
+visible = false
+position = Vector2(0, 48)
+scale = Vector2(3, 3)
+texture = ExtResource("4_rbc0q")
+hframes = 5
+
+[node name="Collidors" type="Node2D" parent="." unique_id=190525460]
+
+[node name="Hitbox" type="Area2D" parent="Collidors" unique_id=1711364820]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("5_8yfd6")
+knockback_strength = 50.0
+hit_cooldown_seconds = 2.0
+metadata/_custom_type_script = "uid://ctc17oyja7fup"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collidors/Hitbox" unique_id=1428572992]
+polygon = PackedVector2Array(-6, 48, -21, 33, 21, 33, 6, 48)
+
+[node name="Hitbox2" type="Area2D" parent="Collidors" unique_id=1653580684]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("5_8yfd6")
+knockback_strength = 50.0
+hit_cooldown_seconds = 2.0
+metadata/_custom_type_script = "uid://ctc17oyja7fup"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collidors/Hitbox2" unique_id=180617685]
+polygon = PackedVector2Array(-36, 18, -24, 30, 24, 30, 36, 18)
