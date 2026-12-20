@@ -3,14 +3,6 @@
 ## It can be thought of as this games double jump
 class_name PlayerDrillJump extends PlayerComponent
 
-# Order of operations:
-# 1. Player in air?
-# 2. Player has spawns left?
-# 3. Player jumps?
-# 4. Spawn directly below 
-# 5. If player holds down "hold" drill
-# 6. Follow along exactly with hold drill
-
 const DRILL := preload("res://Scenes/Players/player_drill.tscn")
 
 var can_summon : bool = false
