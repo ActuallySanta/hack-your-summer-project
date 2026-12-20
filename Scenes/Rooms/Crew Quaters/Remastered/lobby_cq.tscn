@@ -17,16 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://bywk7doxfo4dy" path="res://Scenes/Enemies/miner.tscn" id="13_5cegb"]
 [ext_resource type="PackedScene" uid="uid://dst5y4sttk4ir" path="res://Scenes/Enemies/security_drone.tscn" id="14_fb1a4"]
 [ext_resource type="PackedScene" uid="uid://bnpsyl86ggbjm" path="res://Scenes/Pickups/health_extender.tscn" id="15_vg6s3"]
-[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="16_m4o4g"]
 
 [node name="LobbyCQ" type="Node2D" unique_id=1636407156]
-
-[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("16_m4o4g")]
-offset_left = 2863.0
-offset_top = 258.0
-offset_right = 3078.0
-offset_bottom = 320.0
-placeholder_text = "This jump should be doable with the Drill"
 
 [node name="Geometry" type="Node2D" parent="." unique_id=805319749]
 
