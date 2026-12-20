@@ -15,8 +15,6 @@ func _ready() -> void:
 	interact.on_player_confirm_interaction.connect( try_start )
 
 func _exit_tree() -> void:
-	GameManager.loadedRoom = false
-
 ## Attempts to run the save protocal
 ## Assumes that this function will never be called twice in a row; no stale interact calls
 func try_start() -> void:
