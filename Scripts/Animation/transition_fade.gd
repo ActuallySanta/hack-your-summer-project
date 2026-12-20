@@ -19,11 +19,13 @@
 ## [code]_process[/code] and [code]_physics_process[/code] in the game, which is the
 ## whole of what is wanted and cheaper than teaching every system a slowdown of its own.
 ##
-## Note what a scale of zero does and does not do. Frames carry on being run, idle and
-## physics alike, and they are handed a delta of zero -- so anything that integrates by
-## delta goes still (velocity stops moving bodies, timers stop counting), but code in a
-## [code]_physics_process[/code] that does not look at delta still runs every tick. It
-## is a world with the clock taken out of it, not a world that has stopped being asked.
+## Note what that does and does not do. Frames carry on being run, idle and physics
+## alike, and at full black they are handed a delta of next to nothing -- so anything
+## that integrates by delta goes still (velocity stops moving bodies, timers stop
+## counting), but code in a [code]_physics_process[/code] that does not look at delta
+## still runs every tick. It is a world with the clock taken out of it, not a world that
+## has stopped being asked. Next to nothing rather than nothing, because physics cannot
+## be stepped by zero: see [constant STOPPED_TIME_SCALE].
 ##
 ## Two things sit outside that, and both have to. This node is one -- it measures
 ## itself against the real clock and keeps processing while the tree is paused, because
@@ -41,6 +43,19 @@ enum State {
 	Covered, ## Fully black, waiting on a room swap or a load.
 	FadingIn, ## Clearing again, on the new room.
 }
+
+## The world's speed behind a fully black screen: stopped, as far as anyone can tell.
+##
+## Never exactly zero. Physics is still stepped while time is stopped, and the server
+## works out how fast a moving body ([AnimatableBody2D], or another character) is going as
+## distance / step. With a step of zero even one standing still comes out at 0 / 0 = NaN,
+## and a player put down on it picks that up as platform velocity and is lost for good.
+## Respawning on a save station did exactly that.
+##
+## Switching physics off instead, as the pause menu does, is no good here. A room is
+## swapped in behind the black, and things in it ask who is standing in them as they
+## arrive (the vertical room transition tools), which takes physics steps to answer.
+const STOPPED_TIME_SCALE := 0.001
 
 ## How long the screen takes to darken, and to clear again afterwards.
 @export var fade_out_time : float = 0.2
@@ -157,4 +172,4 @@ func _set_fade_amount(amount: float) -> void:
 # Assume amount is clamped to (0,1) in the method that calls this one
 func _time_scale(amount: float) -> void:
 	# Inverted: a screen fully covered is a world fully stopped.
-	Engine.time_scale = 1.0 - amount
+	Engine.time_scale = maxf(1.0 - amount, STOPPED_TIME_SCALE)

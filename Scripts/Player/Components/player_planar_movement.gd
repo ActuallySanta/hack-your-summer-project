@@ -136,7 +136,7 @@ func start_knockback(force: float) -> void:
 # That keeps the distance the same at any frame rate and whatever gravity is set to, and
 # the arc ends with almost no speed left over for the next state to carry on with.
 func _knockback(delta: float) -> void:
-	# A stopped clock (the pause menu, a room fade) still steps physics, with a delta of zero,
+	# A stopped clock (the pause menu) still runs this every tick, with a delta of zero,
 	# and the velocity below is distance over time: 0 / 0 would put the player at NaN for good.
 	# Nothing moves at a delta of zero anyway, so the arc just waits for time to come back.
 	if delta <= 0.0:
