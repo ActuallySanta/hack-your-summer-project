@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://b1ujnmnbsxx87"]
+
+[ext_resource type="Script" uid="uid://30ua5d1cfpe3" path="res://Scripts/Level Elements/access_button_manager.gd" id="1_kougl"]
+[ext_resource type="Script" uid="uid://dvjrh3j3w2bog" path="res://Scenes/Rooms/CommonRoomComponents/guide.gd" id="2_grk41"]
+[ext_resource type="TileSet" uid="uid://bdys8ne1jxmpx" path="res://Tileset/button_tileset.tres" id="2_o2x2k"]
+[ext_resource type="Script" uid="uid://dhgcprjrtfobr" path="res://Scripts/Combat/hurtbox.gd" id="3_grk41"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s0t5a"]
+radius = 24.0
+
+[node name="BigAssDoorButton" type="Node2D" unique_id=775097331 node_paths=PackedStringArray("five_size", "four_size", "three_size")]
+script = ExtResource("1_kougl")
+five_size = NodePath("Guide")
+four_size = NodePath("BigAssDoorButtonGuideTool")
+three_size = NodePath("BigAssDoorButtonGuideTool2")
+
+[node name="Guide" type="Node2D" parent="." unique_id=318852734 node_paths=PackedStringArray("default", "death")]
+script = ExtResource("2_grk41")
+default = NodePath("Five")
+death = NodePath("DeathFive")
+
+[node name="Five" type="TileMapLayer" parent="Guide" unique_id=151887073]
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0)
+tile_set = ExtResource("2_o2x2k")
+
+[node name="DeathFive" type="TileMapLayer" parent="Guide" unique_id=382363575]
+visible = false
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0)
+tile_set = ExtResource("2_o2x2k")
+
+[node name="BigAssDoorButtonGuideTool" type="Node2D" parent="." unique_id=1199940519 node_paths=PackedStringArray("default", "death")]
+visible = false
+script = ExtResource("2_grk41")
+default = NodePath("Four")
+death = NodePath("DeathFour")
+metadata/_custom_type_script = "uid://dvjrh3j3w2bog"
+
+[node name="Four" type="TileMapLayer" parent="BigAssDoorButtonGuideTool" unique_id=31922252]
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 6, 0, 0, 0)
+tile_set = ExtResource("2_o2x2k")
+
+[node name="DeathFour" type="TileMapLayer" parent="BigAssDoorButtonGuideTool" unique_id=1844475434]
+visible = false
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0, 0, 0)
+tile_set = ExtResource("2_o2x2k")
+
+[node name="BigAssDoorButtonGuideTool2" type="Node2D" parent="." unique_id=1534825391 node_paths=PackedStringArray("default", "death")]
+visible = false
+script = ExtResource("2_grk41")
+default = NodePath("Three")
+death = NodePath("DeathThree")
+metadata/_custom_type_script = "uid://dvjrh3j3w2bog"
+
+[node name="Three" type="TileMapLayer" parent="BigAssDoorButtonGuideTool2" unique_id=1891504411]
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 4, 0, 0, 0)
+tile_set = ExtResource("2_o2x2k")
+
+[node name="DeathThree" type="TileMapLayer" parent="BigAssDoorButtonGuideTool2" unique_id=853231291]
+visible = false
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0)
+tile_set = ExtResource("2_o2x2k")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=236686601]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("3_grk41")
+metadata/_custom_type_script = "uid://dhgcprjrtfobr"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2119395037]
+position = Vector2(24, 120)
+shape = SubResource("CircleShape2D_s0t5a")

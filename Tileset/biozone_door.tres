@@ -23,7 +23,9 @@ texture = ExtResource("1_2ccdb")
 16:0/0 = 0
 17:0/0 = 0
 18:0/0 = 0
+18:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 19:0/0 = 0
+19:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:1/0 = 0
 1:1/0 = 0
 2:1/0 = 0
@@ -163,7 +165,9 @@ texture = ExtResource("1_2ccdb")
 16:9/0 = 0
 17:9/0 = 0
 18:9/0 = 0
+18:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 19:9/0 = 0
+19:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:10/animation_separation = Vector2i(1, 0)
 0:10/animation_frame_0/duration = 1.0
 0:10/animation_frame_1/duration = 1.0
@@ -215,4 +219,6 @@ texture = ExtResource("1_2ccdb")
 19:11/0 = 0
 
 [resource]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 6
 sources/0 = SubResource("TileSetAtlasSource_01t55")

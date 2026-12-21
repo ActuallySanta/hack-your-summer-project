@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bvprd16o27y85" path="res://Textures/CommonRoomAssets/BiozoneDoor.png" id="1_8lukf"]
 [ext_resource type="Script" uid="uid://di0jni8u0s6t5" path="res://Scenes/Components/big_ass_door.gd" id="2_5tavs"]
 [ext_resource type="TileSet" uid="uid://ch70qj6gtn4d3" path="res://Tileset/biozone_door.tres" id="2_xjyvr"]
+[ext_resource type="AudioStream" uid="uid://dfgxi3itva0lt" path="res://Sounds/DoorAndTransition/HeavyDoorDepressurize.wav" id="4_tqw6r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_apnvg"]
 atlas = ExtResource("1_8lukf")
@@ -99,6 +100,12 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s0t5a"]
+size = Vector2(96, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqpxv"]
+size = Vector2(96, 240)
+
 [node name="BigAssDoor" type="Node2D" unique_id=780895185]
 script = ExtResource("2_5tavs")
 
@@ -106,10 +113,28 @@ script = ExtResource("2_5tavs")
 position = Vector2(48, 240.00002)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_hqpxv")
-animation = &"closed"
+animation = &"opening"
 autoplay = "closed"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="AnimatedSprite2D" unique_id=1978011214]
 z_index = -1
 tile_map_data = PackedByteArray(0, 0, 255, 255, 4, 0, 0, 0, 16, 0, 9, 0, 0, 0, 0, 0, 4, 0, 0, 0, 17, 0, 9, 0, 0, 0, 255, 255, 251, 255, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 251, 255, 0, 0, 17, 0, 0, 0, 0, 0)
 tile_set = ExtResource("2_xjyvr")
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="." unique_id=1605668036]
+stream = ExtResource("4_tqw6r")
+
+[node name="Closed Collider" type="StaticBody2D" parent="." unique_id=1759950899]
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Closed Collider" unique_id=958738655]
+position = Vector2(48, 240)
+shape = SubResource("RectangleShape2D_s0t5a")
+
+[node name="Top" type="CollisionShape2D" parent="Closed Collider" unique_id=273428596]
+position = Vector2(48, 120)
+shape = SubResource("RectangleShape2D_hqpxv")
+
+[node name="Bottom" type="CollisionShape2D" parent="Closed Collider" unique_id=1225084585]
+position = Vector2(48, 360)
+shape = SubResource("RectangleShape2D_hqpxv")

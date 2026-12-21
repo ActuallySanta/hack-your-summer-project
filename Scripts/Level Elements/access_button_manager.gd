@@ -1,30 +1,38 @@
 extends DoorTrigger
 
+const COLLIDER_HEIGHT : Array[ float ] = [ 120.0, 96.0, 72.0]
+
 @export var button_name: String
-@onready var icon_manager := $MonitorIconManager
+@export_enum("Five", "Four", "Three") var mode : int
 
-signal OnButtonInteract
+@export var five_size : BigAssDoorButtonGuideTool
+@export var four_size : BigAssDoorButtonGuideTool
+@export var three_size : BigAssDoorButtonGuideTool
 
+@onready var collider := $Hurtbox/CollisionShape2D
+@onready var hurtbox : Hurtbox = $Hurtbox
+
+var active : BigAssDoorButtonGuideTool
 var has_been_collected := false
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	SaveManager.register_item(self, switch_to_activated_with_icon_manager)
-	has_been_collected = SaveManager.is_item_collected(self)
+	hurtbox.hit.connect( _die )
+	collider.position.y = COLLIDER_HEIGHT[ mode ]
+	
+	match mode:
+		0: active = five_size
+		1: active = four_size
+		2: active = three_size
+	
+	active.enable()
+	
+	SaveManager.register_item( self, func(): return, SaveManager.MapIcon.None )
+	has_been_collected = SaveManager.is_item_collected( self )
 
-func OnButtonInteraction(body: Node2D) -> void:
-	if has_been_collected:
-		return
-
-	if body.is_in_group("player"):
-		SaveManager.save_item(self)
-		icon_manager.switch_to_activated()
-		has_been_collected = true
-		OnButtonInteract.emit()
-		open_doors()
-
-func switch_to_activated_with_icon_manager() -> void:
-	icon_manager.switch_to_activated()
+func _die(_hurtBox: Hurtbox, _hit_info: HitInfo, _source: Hitbox) -> void:
+	print("Switching to: ", mode)
+	active.toggle()
+	collider.position.y += 10000
 
 func _get_object_id() -> String:
 	return button_name 

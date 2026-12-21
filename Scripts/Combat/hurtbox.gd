@@ -17,6 +17,5 @@ var ignore_hits : bool
 signal hit(hurtBox: Hurtbox, hit_info: HitInfo, source: Hitbox)
 
 func register_hit(hit_info: HitInfo, source: Hitbox) -> void:
-	if ignore_hits:
-		return
+	if ignore_hits: return
 	hit.emit(self, hit_info, source)
