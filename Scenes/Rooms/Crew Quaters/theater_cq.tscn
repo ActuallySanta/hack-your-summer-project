@@ -245,7 +245,7 @@ position = Vector2(576, 336)
 [node name="Doors" type="TileMapLayer" parent="." unique_id=2138322309]
 z_index = 10
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAWAAgAAQAEAAAAAAAWAAkAAQAEAAEAAAAWAAoAAQAEAAIAAAAXAAgAAQAFAAAAAAAXAAkAAQAFAAEAAAAXAAoAAQAFAAIAAAABAAwAAQAEAAMAAAABAA0AAQAEAAQAAAACAAwAAQAFAAMAAAACAA0AAQAFAAQAAAADAAwAAQAGAAMAAAADAA0AAQAGAAQAAAAEAAwAAQAHAAMAAAAEAA0AAQAHAAQAAAA=")
+tile_map_data = PackedByteArray("AAAWAAgAAQAEAAAAAAAWAAkAAQAEAAEAAAAWAAoAAQAEAAIAAAAXAAgAAQAFAAAAAAAXAAkAAQAFAAEAAAAXAAoAAQAFAAIAAAABAAwAAQAEAAMAAAABAA0AAQAEAAQAAAACAAwAAQAFAAMAAAACAA0AAQAFAAQAAAADAAwAAQAGAAMAAAADAA0AAQAGAAQAAAAEAAwAAQAHAAMAAAAEAA0AAQAHAAQAAAAAAAYAAQAGAAgAAAABAAYAAQAHAAgAAAA=")
 tile_set = ExtResource("8_jpsfx")
 
 [node name="Foreground2" type="TileMapLayer" parent="." unique_id=1270070412 groups=["Geometry", "PathFindingWalls"]]
@@ -334,9 +334,9 @@ hframes = 20
 vframes = 12
 frame = 221
 
-[node name="AccessButtonLeft" parent="BigAssDoorManager" unique_id=775097331 node_paths=PackedStringArray("doors_to_open") instance=ExtResource("6_jpsfx")]
-position = Vector2(-364, -62)
+[node name="AccessButtonLeft" parent="." unique_id=775097331 node_paths=PackedStringArray("doors_to_open") instance=ExtResource("6_jpsfx")]
+position = Vector2(167, 88)
 button_name = "Test Button"
-doors_to_open = [NodePath("..")]
+doors_to_open = [NodePath("../BigAssDoorManager")]
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
