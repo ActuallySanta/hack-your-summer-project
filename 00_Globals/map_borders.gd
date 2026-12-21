@@ -35,7 +35,8 @@
 ## save whose locks were open comes back with them open — including in rooms the
 ## player has not returned to yet, since none of this needs the room to be loaded. A
 ## lock opened by doors keeps no flag at all: it is open when its doors are, so it is
-## saved, and taken back, along with them.
+## saved, and taken back, along with them. The airlock keeps none either: it is open
+## while the save has the airlock open.
 extends Node
 
 #region What the border numbers mean
@@ -65,8 +66,11 @@ const SECRET := 4
 ## The station's main power. Everything the fuse brings back to life.
 const STATION_POWER := &"station_power"
 
-## The airlock to the player's own ship. Not on the station's power — it is opened by
-## its own event, with [code]MapBorders.open_lock(MapBorders.SHIP_AIRLOCK)[/code].
+## The airlock to the player's own ship. Not on the station's power, and not opened with
+## [method open_lock]: it is drawn open exactly while the save has the airlock open
+## ([method SaveManager.is_airlock_open]). That is from when the console in Limbo's
+## control room is destroyed until the player passes the point of no return in the
+## service hall, where it shuts behind them for good.
 const SHIP_AIRLOCK := &"ship_airlock"
 
 ## The way out of the Crew Quarters at the end of the theater: four doors in a row, the
@@ -94,6 +98,9 @@ const BRS_ACCESS := &"brs_access"
 ## map catches up as the last of them finishes opening (see
 ## [signal GlobalSignals.door_opened]).
 ##
+## The airlock ([constant SHIP_AIRLOCK]) is the one lock that is neither: it follows the
+## airlock itself.
+##
 ## [b]To add a latch:[/b] draw it in the map editor as [constant LOCKED] on both sides.
 ## Inside a region a lock already owns, that is the whole job. Anywhere else, name it
 ## here under the lock that should open it. A latch no lock owns can never open, and
@@ -104,7 +111,8 @@ const LOCKS := {
 		"region": &"Docking Bay",
 	},
 	# The one door into the docking bay the power does not open. It is on the bay's
-	# edge, so the region above leaves it out already; this says what does open it.
+	# edge, so the region above leaves it out already; this names it, and
+	# SHIP_AIRLOCK says what opens it.
 	SHIP_AIRLOCK: {
 		"borders": ["1,-2,0:R"], # boarding tunnel -> bay alpha
 	},
@@ -169,6 +177,7 @@ func _ready() -> void:
 	GlobalSignals.player_spawned.connect(_on_player_spawned)
 	GlobalSignals.RestoreStationPower.connect(open_lock.bind(STATION_POWER))
 	GlobalSignals.door_opened.connect(_on_door_opened)
+	GlobalSignals.airlock_changed.connect(_redraw_lock.bind(SHIP_AIRLOCK))
 	MetSys.cell_changed.connect(_on_cell_changed)
 	# Anything that redraws the map announces itself here first, and every map view
 	# listens to the same signal. Being an autoload we are connected before any of
@@ -207,6 +216,9 @@ func open_lock(lock: StringName) -> void:
 	if not lock in LOCKS:
 		push_warning("MapBorders: no lock named \"%s\" in LOCKS, so opening it does nothing." % lock)
 		return
+	if lock == SHIP_AIRLOCK:
+		push_warning("MapBorders: the airlock is drawn as the save has it, so open_lock() does nothing to it. Use SaveManager.open_airlock().")
+		return
 	if not SaveManager.is_loaded():
 		return
 	# Written down and drawn even when the lock already reads as open. What makes it read
@@ -216,8 +228,12 @@ func open_lock(lock: StringName) -> void:
 	SaveManager.open_map_lock(lock)
 	_apply_lock(lock, true)
 
-## Whether a lock has been opened.
+## Whether a lock is open.
 func is_lock_open(lock: StringName) -> bool:
+	# The airlock is a fact the save keeps for itself, and the one lock that shuts again.
+	# So it is that fact alone, read ahead of the flag, which could only hold it open.
+	if lock == SHIP_AIRLOCK:
+		return SaveManager.is_airlock_open()
 	if SaveManager.is_map_lock_open(lock):
 		return true
 	# The station's power is a fact the save keeps for itself, and a [CustomSaveData]
@@ -313,7 +329,11 @@ func _apply_all() -> void:
 func _on_door_opened(door_name: String) -> void:
 	for lock: StringName in LOCKS:
 		if door_name in LOCKS[lock].get("doors", []):
-			_apply_lock(lock, is_lock_open(lock))
+			_redraw_lock(lock)
+
+## Draws every latch [param lock] owns as open or shut, whichever it is now.
+func _redraw_lock(lock: StringName) -> void:
+	_apply_lock(lock, is_lock_open(lock))
 
 ## Draws every latch [param lock] owns as open or shut.
 func _apply_lock(lock: StringName, open: bool) -> void:

@@ -15,24 +15,19 @@ func setup() -> void:
 
 func should_be_opened_check() -> bool:
 	SaveManager.register_item( self, func(): return, SaveManager.MapIcon.None )
-	if SaveManager.is_item_collected(self):
-		return true
+	if SaveManager.is_item_collected( self ): return true
 
 	for button_name in button_names:
-		if not SaveManager.is_item_id_collected(button_name):
-			return false
+		if not SaveManager.is_item_id_collected(button_name): return false
 	return true
 
 func animate_open() -> void:
 	# Check if the door is already open
-	if SaveManager.is_item_id_collected(door_name):
-		return
+	if SaveManager.is_item_id_collected(door_name): return
 	
 	# Remove the collider
-	if not collider == null:
-		collider.queue_free()
-	else:
-		printerr("collider already removed...") 
+	if not collider == null: collider.queue_free()
+	else: printerr("collider already removed...") 
 	
 	# Do animation and save door as open
 	for door in door_controls: door.play( "Opening" )
@@ -54,8 +49,7 @@ func _finish_opening() -> void:
 
 func immediate_open() -> void:
 	for door in door_controls: door.play( "IdleOpen" )
-	if not collider == null:
-		collider.queue_free()
+	if not collider == null: collider.queue_free()
 
 func get_children_with_name(identifier: String) -> Array[ Node ]:
 	return get_children().filter(func(child: Node): return identifier in child.name)

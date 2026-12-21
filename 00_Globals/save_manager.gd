@@ -304,12 +304,20 @@ func is_airlock_open() -> bool:
 func open_airlock() -> void:
 	if _data == null or _data.airlock_state == _data.AirLockState.ClosedForever:
 		return
-	_data.airlock_state = _data.AirLockState.LimboOpen
+	_set_airlock_state(_data.AirLockState.LimboOpen)
 
 func seal_truth() -> void:
 	if _data == null:
 		return
-	_data.airlock_state = _data.AirLockState.ClosedForever
+	_set_airlock_state(_data.AirLockState.ClosedForever)
+
+## Moves the airlock on, and announces it if that changed anything. The airlock's doors
+## read the state as their rooms load; the map has to be told.
+func _set_airlock_state(state: SaveData.AirLockState) -> void:
+	if _data.airlock_state == state:
+		return
+	_data.airlock_state = state
+	GlobalSignals.airlock_changed.emit()
 
 ## Whether the fuse has gone in and the station has power.
 func is_station_powered() -> bool:

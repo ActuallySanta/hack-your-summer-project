@@ -78,7 +78,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_30s0l")
 }],
-"loop": false,
+"loop": 0,
 "name": &"DoorClose",
 "speed": 20.0
 }, {
@@ -101,7 +101,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1gugy")
 }],
-"loop": false,
+"loop": 0,
 "name": &"DoorOpen",
 "speed": 40.0
 }, {
@@ -109,7 +109,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_iwfew")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Idle",
 "speed": 5.0
 }]

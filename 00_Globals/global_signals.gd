@@ -16,6 +16,9 @@ signal RestoreStationPower
 ## is clear. [param door_name] is the name it is saved under. Not emitted by a door that
 ## was already open when its room loaded. [MapBorders] redraws the map's latches on it.
 signal door_opened(door_name: String)
+## Emitted by [SaveManager] whenever the airlock to the player's ship opens or shuts. Ask
+## [method SaveManager.is_airlock_open] which. [MapBorders] redraws the airlock on it.
+signal airlock_changed
 ## Emitted right after the player has been teleported to a spawn point (level
 ## load or checkpoint respawn). Nodes that react to the player's presence should
 ## re-check it here: a teleport produces no enter/exit signals until the physics

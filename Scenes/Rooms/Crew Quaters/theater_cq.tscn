@@ -1,116 +1,342 @@
 [gd_scene format=4 uid="uid://mctfp5srksup"]
 
 [ext_resource type="PackedScene" uid="uid://bsg0351mx3b4u" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="1_bttu3"]
-[ext_resource type="TileSet" uid="uid://hkvfy5by8aqr" path="res://Tileset/Main_Level.tres" id="3_dvpyl"]
 [ext_resource type="PackedScene" uid="uid://sjty08w4065m" path="res://Scenes/Rooms/CommonRoomComponents/space_background.tscn" id="3_o7vim"]
 [ext_resource type="Script" uid="uid://q5q152xvydxb" path="res://Scripts/brightness_oscillator.gd" id="5_nsswl"]
 [ext_resource type="PackedScene" uid="uid://bfsfgju5vfw3f" path="res://Scenes/Rooms/CommonRoomComponents/access_button_left.tscn" id="6_jpsfx"]
-[ext_resource type="TileSet" uid="uid://b0n86hn6rv2od" path="res://Tileset/CrewQuarters.tres" id="7_k2hd1"]
-[ext_resource type="PackedScene" uid="uid://ci0kv7wdsqpnc" path="res://Scenes/Rooms/CommonRoomComponents/locked_access_door.tscn" id="7_wjj4r"]
-[ext_resource type="SpriteFrames" uid="uid://cce626m4hwbbm" path="res://Tileset/BigassDoor.tres" id="8_6geur"]
 [ext_resource type="TileSet" uid="uid://c0dbvnpaoeomc" path="res://Tileset/TransitionTileSet.tres" id="8_jpsfx"]
-[ext_resource type="PackedScene" uid="uid://dpls5hv23md53" path="res://Scenes/Components/small_access_door.tscn" id="11_0duyg"]
+[ext_resource type="PackedScene" uid="uid://blvbpm0iowpbv" path="res://Scenes/Components/big_ass_door.tscn" id="9_jpsfx"]
+[ext_resource type="TileSet" uid="uid://ch70qj6gtn4d3" path="res://Tileset/biozone_door.tres" id="9_wjj4r"]
+[ext_resource type="TileSet" uid="uid://d22wsvh4n8u00" path="res://Tileset/Remaster/CQ_2.tres" id="10_sywyk"]
+[ext_resource type="Texture2D" uid="uid://bvprd16o27y85" path="res://Textures/CommonRoomAssets/BiozoneDoor.png" id="10_wjj4r"]
 [ext_resource type="Script" uid="uid://bwg3jvu3db8xy" path="res://Scripts/Level Elements/door_trigger.gd" id="11_6geur"]
 [ext_resource type="PackedScene" uid="uid://scnrv60doh5o" path="res://Scenes/Components/down_vertical_room_transistion_tool.tscn" id="12_sywyk"]
-[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="13_sywyk"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sywyk"]
-size = Vector2(36, 288)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8wem"]
-size = Vector2(210, 128)
+size = Vector2(248, 119)
+
+[sub_resource type="GDScript" id="GDScript_4vj60"]
+resource_name = "b_a_d_manager"
+script/source = "extends Door
+
+@export var big_ass_doors : Array[ BigAssDoor ]
+@export var br_tile : Vector2i
+
+@onready var animator := $Animator
+
+func should_be_opened_check() -> bool:
+	SaveManager.register_item( self, func(): return, SaveManager.MapIcon.None )
+	return SaveManager.is_item_collected( self )
+
+func immediate_open() -> void: 
+	pass
+
+func animate_open() -> void:
+	animator.play( \"start_anim\" )
+	
+	for door in big_ass_doors:
+		if door.is_opened: continue
+		if not door.are_buttons_pressed(): continue
+		
+		door.animate_open()
+		await get_tree().create_timer( 0.25 ).timeout
+
+func _get_object_id() -> String:
+	return BigAssDoor.BIG_DOOR_MANAGER
+"
+
+[sub_resource type="Animation" id="Animation_wjj4r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("tl:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [200]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("tr:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [201]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("bl:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [220]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("br:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [221]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Animator:current_animation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&""]
+}
+
+[sub_resource type="Animation" id="Animation_0duyg"]
+resource_name = "animated"
+length = 0.6
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("tl:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [204, 206, 208, 210, 212, 214]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("tr:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.2, 0.3, 0.40000004, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [205, 207, 209, 211, 213, 215]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("bl:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [224, 226, 228, 230, 232, 234]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("br:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [225, 227, 229, 231, 233, 235]
+}
+
+[sub_resource type="Animation" id="Animation_6geur"]
+resource_name = "start_anim"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("tl:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [200, 202]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("tr:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [201, 203]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("bl:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [220, 222]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("br:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [221, 223]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Animator:current_animation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"animated"]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6geur"]
+_data = {
+&"RESET": SubResource("Animation_wjj4r"),
+&"animated": SubResource("Animation_0duyg"),
+&"start_anim": SubResource("Animation_6geur")
+}
 
 [node name="TheaterCQ" type="Node2D" unique_id=552063030]
 
 [node name="RoomInstance" parent="." unique_id=2067168298 instance=ExtResource("1_bttu3")]
 
 [node name="Background" parent="." unique_id=1411061257 instance=ExtResource("3_o7vim")]
+visible = false
 position = Vector2(576, 336)
-
-[node name="Background2" type="TileMapLayer" parent="." unique_id=990537753]
-modulate = Color(0.78431374, 0.78431374, 0.78431374, 1)
-scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAADAAYAAwABAAwAAAAEAAYAAwACAAwAAAAFAAYAAwACAAwAAAADAAkAAwABAAoAAAAEAAkAAwADAAoAAAAEAAoAAwADAAwAAAAFAAkAAwABAAoAAAAGAAkAAwADAAoAAAAFAAoAAwABAAwAAAAGAAoAAwADAAwAAAAHAAkAAwABAAoAAAAIAAkAAwADAAoAAAAHAAoAAwABAAwAAAAIAAoAAwADAAwAAAAJAAkAAwAAAAoAAAAJAAoAAwAAAAwAAAAKAAYAAwABAAoAAAALAAYAAwACAAoAAAAMAAYAAwADAAoAAAAKAAcAAwABAAsAAAALAAcAAwACAAsAAAAMAAcAAwADAAsAAAAKAAgAAwABAAsAAAALAAgAAwACAAsAAAAMAAgAAwADAAsAAAAKAAkAAwABAAsAAAALAAkAAwACAAsAAAAMAAkAAwADAAsAAAAKAAoAAwABAAwAAAALAAoAAwACAAwAAAAMAAoAAwADAAwAAAAJAAcAAwAAAA0AAAADAAUAAwABAAoAAAAEAAUAAwACAAoAAAAFAAUAAwACAAoAAAAGAAUAAwACAAoAAAAHAAUAAwACAAoAAAAIAAUAAwACAAoAAAAJAAUAAwADAAoAAAAGAAYAAwACAAwAAAAHAAYAAwACAAwAAAAIAAYAAwACAAwAAAAJAAYAAwADAAwAAAADAAMAAwABAAoAAAAEAAMAAwACAAoAAAAFAAMAAwACAAoAAAAGAAMAAwACAAoAAAAHAAMAAwACAAoAAAAIAAMAAwACAAoAAAAJAAMAAwADAAoAAAADAAQAAwABAAwAAAAEAAQAAwACAAwAAAAFAAQAAwACAAwAAAAGAAQAAwACAAwAAAAHAAQAAwACAAwAAAAIAAQAAwACAAwAAAAJAAQAAwADAAwAAAADAAIAAwABAA0AAAAEAAIAAwACAA0AAAAFAAIAAwACAA0AAAAGAAIAAwACAA0AAAAHAAIAAwACAA0AAAAIAAIAAwACAA0AAAAJAAIAAwADAA0AAAADAAoAAwABAAwAAAAGAAwAAwAAAAUAAFAFAAwAAwAAAAUAAFAEAAwAAwAAAAUAAFADAAwAAwAAAAUAAFAWAAQAAwAAAAUAAAAWAAMAAwAAAAUAAAAWAAIAAwAAAAUAAAAKAAIAAwABAAoAAAALAAIAAwACAAoAAAAMAAIAAwADAAoAAAAKAAMAAwABAAsAAAALAAMAAwACAAsAAAAMAAMAAwADAAsAAAAKAAQAAwABAAsAAAALAAQAAwACAAsAAAAMAAQAAwADAAsAAAAKAAUAAwABAAwAAAALAAUAAwACAAwAAAAMAAUAAwADAAwAAAANAAUAAwABAAkAAAANAAYAAwALAAoAAAANAAoAAwABAAkAAAAOAAUAAwACAAkAAAAOAAoAAwACAAkAAAAPAAUAAwADAAkAAAAPAAoAAwADAAkAAAAQAAUAAwABAAkAAAAQAAoAAwABAAkAAAARAAUAAwACAAkAAAARAAoAAwACAAkAAAASAAUAAwADAAkAAAASAAoAAwADAAkAAAAUAAIAAwAAAAoAAAAUAAMAAwAAAAsAAAAUAAQAAwAAAAsAAAAUAAUAAwAAAAsAAAAUAAYAAwAAAAsAAAAUAAcAAwAAAAsAAAATAAIAAwAAAAoAAAATAAMAAwAAAAsAAAATAAQAAwAAAAsAAAATAAUAAwAAAAsAAAATAAYAAwAAAAsAAAATAAcAAwAAAAsAAAATAAgAAwAAAAsAAAATAAkAAwAAAAsAAAATAAoAAwAAAAwAAAAUAAgAAwAAAAsAAAAUAAoAAwAAAAwAAAAUAAkAAwAAAAsAAAA=")
-tile_set = ExtResource("7_k2hd1")
-script = ExtResource("5_nsswl")
-start_brightness = 0.6
-end_brightness = 0.4
-occilations_per_second = 0.08333333333333333
 
 [node name="Doors" type="TileMapLayer" parent="." unique_id=2138322309]
 z_index = 10
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAADAAwAAQAEAAMAAAADAA0AAQAEAAQAAAAEAAwAAQAFAAMAAAAEAA0AAQAFAAQAAAAFAAwAAQAGAAMAAAAFAA0AAQAGAAQAAAAGAAwAAQAHAAMAAAAGAA0AAQAHAAQAAAAWAAIAAQAEAAAAAAAWAAMAAQAEAAEAAAAWAAQAAQAEAAIAAAAXAAIAAQAFAAAAAAAXAAMAAQAFAAEAAAAXAAQAAQAFAAIAAAA=")
+tile_map_data = PackedByteArray("AAAWAAgAAQAEAAAAAAAWAAkAAQAEAAEAAAAWAAoAAQAEAAIAAAAXAAgAAQAFAAAAAAAXAAkAAQAFAAEAAAAXAAoAAQAFAAIAAAABAAwAAQAEAAMAAAABAA0AAQAEAAQAAAACAAwAAQAFAAMAAAACAA0AAQAFAAQAAAADAAwAAQAGAAMAAAADAA0AAQAGAAQAAAAEAAwAAQAHAAMAAAAEAA0AAQAHAAQAAAA=")
 tile_set = ExtResource("8_jpsfx")
-
-[node name="AccessButtonLeft" parent="." unique_id=775097331 node_paths=PackedStringArray("doors_to_open") instance=ExtResource("6_jpsfx")]
-position = Vector2(408.00003, 192)
-button_name = "Theater"
-doors_to_open = [NodePath("../SmallAccessDoor")]
-
-[node name="SmallAccessDoor" parent="." unique_id=1984866545 instance=ExtResource("11_0duyg")]
-position = Vector2(87, 349)
-button_names = Array[String](["Theater"])
-door_name = "BRS Front Access"
-
-[node name="Door1" type="AnimatedSprite2D" parent="SmallAccessDoor" unique_id=2142486459]
-position = Vector2(608.6719, -37.23297)
-scale = Vector2(1.5, 1.5)
-sprite_frames = ExtResource("8_6geur")
-animation = &"Idle"
-
-[node name="Door2" type="AnimatedSprite2D" parent="SmallAccessDoor" unique_id=394325281]
-position = Vector2(608.6719, 106.76703)
-scale = Vector2(1.5, 1.5)
-sprite_frames = ExtResource("8_6geur")
-animation = &"Opening"
-flip_v = true
-
-[node name="Collider" type="StaticBody2D" parent="SmallAccessDoor" unique_id=2014159908]
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SmallAccessDoor/Collider" unique_id=289617440]
-position = Vector2(608.6719, 34.76703)
-shape = SubResource("RectangleShape2D_sywyk")
-
-[node name="LockedAccessDoor" parent="." unique_id=1490899284 instance=ExtResource("7_wjj4r")]
-position = Vector2(791.6719, 383.76703)
-scale = Vector2(1.5, 1.5)
-button_names = Array[String](["Kitchen", "Storage", "Recycling Center"])
-door_name = "BRS Access Door"
 
 [node name="Foreground2" type="TileMapLayer" parent="." unique_id=1270070412 groups=["Geometry", "PathFindingWalls"]]
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAACAAoAAwAIAAQAAAACAAkAAwACAAEAAAACAAUAAwAIAAQAAAACAAQAAwAIAAUAAAACAAMAAwAIAAQAAAACAAIAAwACAAEAAAACAAsAAwAIAAUAAAAAAAwAAwAIAAAAAAAAAA0AAwAGAAIAAAABAAwAAwAFAAIAAAACAAwAAwAIAAQAAAACAA0AAwAIAAUAAAAHAA0AAwAAAAEAAAAIAA0AAwAFAAAAAAAJAA0AAwAIAAAAAAAKAA0AAwAJAAIAAAALAA0AAwAFAAEAAAAMAA0AAwAMAAAAAAAPAA0AAwAMAAMAAAAQAA0AAwAIAAAAAAARAA0AAwAIAAIAAAASAA0AAwAIAAAAAAATAA0AAwAIAAEAAAAAAAAAAwAIAAAAAAAAAAEAAwAIAAAAAAAAAAIAAwAGAAIAAAAAAAMAAwAJAAIAAAAAAAQAAwANAAAAAAAAAAUAAwAFAAMAAAAAAAYAAwAKAAIAAAAAAAcAAwAFAAMAAAAAAAgAAwAJAAIAAAAAAAoAAwAGAAAAAAABAAAAAwAFAAMAAAABAAEAAwAIAAMAAAABAAMAAwAIAAMAAAABAAQAAwAHAAMAAAABAAgAAwAIAAMAAAABAAkAAwAFAAAAAAACAAEAAwADAAAAAAADAAAAAwAFAAEAAAAEAAAAAwAFAAIAAAAFAAAAAwAHAAMAAAAGAAAAAwAKAAIAAAAIAAAAAwAKAAMAAAAJAAAAAwAFAAAAAAAKAAAAAwAGAAIAAAAMAAAAAwAFAAMAAAAOAAAAAwAKAAIAAAAQAAAAAwAMAAMAAAAOAAsAAwAGAAQAAAANAAsAAwAHAAQAAAAMAAsAAwAGAAQAAAANAAwAAwAGAAAAAAAMAAwAAwAIAAIAAAADAAEAAwABAAIAAAAEAAEAAwABAAIAAAAFAAEAAwABAAIAAAAGAAEAAwAGAAUAAAAHAAEAAwAHAAUAAAAIAAEAAwABAAIAAAAJAAEAAwABAAIAAAAKAAEAAwABAAIAAAALAAEAAwAGAAUAAAAMAAEAAwAHAAUAAAANAAEAAwAEAAAAAAAHAAsAAwAAAAAAAAAHAAwAAwAAAAEAAAAIAAsAAwAGAAQAAAAJAAsAAwAHAAQAAAAKAAsAAwAGAAQAAAALAAsAAwAHAAQAAAACAAcAAwADAAEAAAACAAgAAwADAAAAAAADAAcAAwABAAAAAAADAAgAAwABAAIAAAAEAAcAAwABAAAAAAAEAAgAAwABAAIAAAAFAAcAAwABAAAAAAAFAAgAAwABAAIAAAAGAAcAAwAGAAQAAAAGAAgAAwAGAAUAAAAHAAcAAwAHAAQAAAAHAAgAAwAHAAUAAAAIAAcAAwACAAAAAAAIAAgAAwACAAIAAAACAAYAAwAIAAUAAAAPAAsAAwAHAAQAAAAQAAsAAwAGAAQAAAARAAsAAwAHAAQAAAASAAsAAwAGAAQAAAATAAsAAwAHAAQAAAASAAQAAwACAAIAAAAQAAQAAwAGAAUAAAARAAQAAwAHAAUAAAAOAAQAAwAGAAUAAAAPAAQAAwAHAAUAAAANAAQAAwAAAAIAAAANAAIAAwAFAAQAAAANAAMAAwAFAAUAAAAJAAgAAwABAAEAAAALAAwAAwAFAAAAAAAKAAwAAwAGAAMAAAAJAAwAAwAFAAMAAAAIAAwAAwAHAAMAAAAPAAwAAwAIAAMAAAAQAAwAAwAFAAAAAAARAAwAAwAFAAMAAAATAAwAAwAHAAMAAAASAAMAAwAIAAUAAAAQAAMAAwAGAAIAAAAPAAMAAwAHAAMAAAAOAAMAAwANAAMAAAAOAAEAAwAGAAAAAAAQAAEAAwAKAAAAAAASAAEAAwADAAAAAAASAAIAAwAIAAQAAAAUAAEAAwAHAAUAAAAVAAEAAwAGAAUAAAAWAAEAAwAHAAUAAAAXAAEAAwABAAIAAAAUAAsAAwAGAAQAAAAUAAwAAwAHAAMAAAAUAA0AAwAKAAIAAAAVAAUAAwAAAAAAAAAVAAYAAwAFAAQAAAAVAAcAAwAFAAUAAAAWAAUAAwAGAAQAAAAXAAUAAwAHAAQAAAAXAAYAAwAFAAEAAAAXAAcAAwAIAAIAAAATAAEAAwAGAAUAAAAVAAgAAwAFAAQAAAAVAAkAAwAFAAUAAAAVAAoAAwAAAAEAAAAVAAsAAwAEAAEAAAAWAAgAAwAIAAMAAAAWAAkAAwAFAAIAAAAWAAoAAwAHAAMAAAAWAAsAAwAIAAMAAAAXAAgAAwAIAAAAAAAXAAkAAwAIAAEAAAAWAAYAAwAIAAEAAAAWAAcAAwAFAAEAAAAWAAwAAwAKAAMAAAAWAA0AAwAHAAMAAAAVAAwAAwAFAAEAAAAXAAoAAwAKAAMAAAAXAAsAAwAIAAAAAAAXAAwAAwAIAAAAAAAXAA0AAwAMAAAAAAAWAAAAAwAGAAIAAAAVAAAAAwAFAAAAAAAUAAAAAwAFAAEAAAASAAAAAwAFAAMAAAARAAAAAwAIAAMAAAAUAAgAAwANAAYAAAAUAAkAAwANAAcAAAAUAAoAAwANAAgAAAA=")
-tile_set = ExtResource("7_k2hd1")
+tile_map_data = PackedByteArray("AAAIAAsAAAAMAAYAAAAXAAsAAAACAAAAAAAWAAsAAAACAAAAAAAJAAsAAAANAAYAAAAWAAcAAAACAAIAAAAXAAcAAAACAAIAAAAAAAEAAAADAAEAAAABAAAAAAAMAAcAAAACAAAAAAANAAcAAAADAAAAAAAMAAcAAAAEAAAAAAANAAcAAAAFAAMAAAABAAEAAAAFAAQAAAABAAIAAAAFAAAAAAAFAAAAAAAFAAEAAAABAAEAAAAHAAQAAAANAAcAAAAFAAIAAAABAAEAAAAGAAQAAAAMAAcAAAAFAAYAAAAoAAoAAAAFAAUAAAAoAAoAAAAFAAsAAAABAAAAAAAFAA0AAAABAAEAAAAFAAwAAAABAAEAAAAGAAsAAAAMAAYAAAAHAAsAAAANAAYAAAAIAAQAAAAMAAcAAAAJAAQAAAANAAcAAAAKAAIAAAAEAAAAAAAKAAMAAAADAAEAAAAKAAQAAAADAAIAAAAKAAsAAAADAAAAAAAKAAwAAAADAAEAAAAKAA0AAAAEAAEAAAALAAIAAAAMAAcAAAALAA0AAAAMAAYAAAAMAAIAAAANAAcAAAAMAA0AAAANAAYAAAANAAIAAAAMAAcAAAANAA0AAAAMAAYAAAAOAAIAAAANAAcAAAAOAA0AAAANAAYAAAAPAAIAAAAMAAcAAAAPAA0AAAAMAAYAAAAQAAIAAAANAAcAAAAQAA0AAAANAAYAAAARAAIAAAAMAAcAAAARAA0AAAAMAAYAAAASAAIAAAANAAcAAAASAA0AAAANAAYAAAATAAIAAAAMAAcAAAATAA0AAAAMAAYAAAAUAAIAAAANAAcAAAAUAA0AAAANAAYAAAAVAAIAAAAFAAAAAAAVAAMAAAABAAEAAAAVAAQAAAABAAEAAAAVAAUAAAABAAEAAAAVAAYAAAABAAEAAAAVAAcAAAABAAIAAAAVAAsAAAABAAAAAAAVAAwAAAABAAEAAAAVAA0AAAAFAAEAAAAGAAMAAAAOAAMAAAAGAAIAAAALAAQAAAAGAAEAAAAIAAAAAAAGAAAAAAAIAAAAAAAHAAMAAAAIAAIAAAAIAAMAAAAIAAEAAAAJAAMAAAALAAMAAAAJAAIAAAAIAAEAAAAJAAEAAAAIAAIAAAAKAAEAAAALAAMAAAALAAEAAAAIAAEAAAAMAAEAAAAOAAMAAAANAAEAAAAKAAMAAAAOAAEAAAAIAAAAAAAPAAEAAAAIAAEAAAAQAAEAAAAMAAIAAAARAAEAAAANAAIAAAASAAAAAAAMAAAAAAATAAAAAAANAAAAAAASAAEAAAAMAAEAAAATAAEAAAANAAEAAAAUAAEAAAAPAAMAAAAVAAEAAAAQAAMAAAAWAAEAAAAKAAQAAAAWAAIAAAAMAAMAAAAXAAIAAAANAAMAAAAWAAMAAAAMAAMAAAAXAAMAAAANAAMAAAAWAAQAAAAKAAQAAAAWAAUAAAAKAAMAAAAWAAYAAAALAAQAAAAWAAwAAAAMAAIAAAAXAAwAAAANAAIAAAAJAAwAAAAKAAMAAAAIAAwAAAALAAMAAAAHAAwAAAAIAAIAAAAGAAwAAAALAAQAAAAGAA0AAAAQAAUAAAAHAA0AAAAQAAUAAAAIAA0AAAAQAAQAAAAJAA0AAAAQAAQAAAAWAA0AAAAPAAYAAAAXAA0AAAAMAAQAAAAHAAAAAAAPAAIAAAAIAAAAAAAQAAIAAAAHAAEAAAAPAAIAAAAIAAEAAAAQAAIAAAAHAAIAAAAOAAIAAAAIAAIAAAAOAAIAAAAJAAAAAAAPAAEAAAAKAAAAAAAQAAEAAAALAAAAAAAOAAAAAAAMAAAAAAAOAAEAAAANAAAAAAAOAAIAAAAOAAAAAAAPAAIAAAAPAAAAAAAQAAIAAAAQAAAAAAAPAAEAAAARAAAAAAAQAAEAAAAUAAAAAAAOAAIAAAAVAAAAAAAOAAIAAAAWAAAAAAAOAAAAAAAXAAEAAAAOAAAAAAAXAAQAAAAOAAEAAAAXAAUAAAAPAAIAAAAXAAYAAAAPAAIAAAAXAAAAAAAOAAUAAAAAAAIAAAADAAEAAAAAAAMAAAADAAEAAAAAAAQAAAADAAEAAAAAAAcAAAAHAAIAAAAAAAgAAAADAAEAAAAAAAkAAAADAAEAAAAAAAoAAAADAAEAAAAAAAsAAAADAAEAAAAAAAwAAAADAAEAAAABAAcAAAACAAMAAAACAAcAAAACAAMAAAADAAcAAAACAAMAAAAEAAcAAAACAAMAAAAFAAcAAAADAAMAAAAAAAUAAAAHAAMAAAABAAUAAAACAAMAAAACAAUAAAACAAMAAAADAAUAAAADAAMAAAAAAA0AAAADAAEAAAAAAAAAAAAEAAAAAAA=")
+tile_set = ExtResource("10_sywyk")
 script = ExtResource("5_nsswl")
 start_brightness = 0.8
 end_brightness = 0.7
 occilations_per_second = 0.08333333333333333
 
-[node name="Props" type="TileMapLayer" parent="." unique_id=581363750]
-scale = Vector2(3, 3)
-tile_map_data = PackedByteArray("AAAIAAkABQABAAAAAAAIAAoABQABAAEAAAAJAAkABQABAAAAAAAJAAoABQABAAEAAAAKAAkABQABAAAAAAAKAAoABQABAAEAAAALAAkABQABAAAAAAALAAoABQABAAEAAAAMAAkABQABAAAAAAAMAAoABQABAAEAAAAHAAkABQADAAAAAAAHAAoABQADAAEAAAA=")
-tile_set = ExtResource("3_dvpyl")
-collision_enabled = false
-
 [node name="DownVerticalRoomTransistionTool" parent="." unique_id=847027462 instance=ExtResource("12_sywyk")]
-position = Vector2(240, 600)
+position = Vector2(144, 600)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=675202751 node_paths=PackedStringArray("doors_to_open")]
+position = Vector2(675, 1092)
 collision_mask = 2
 script = ExtResource("11_6geur")
-doors_to_open = [NodePath("../LockedAccessDoor")]
+doors_to_open = [NodePath("../BigAssDoorManager")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2055823290]
-position = Vector2(447, 472)
+position = Vector2(-514, -657.5)
 shape = SubResource("RectangleShape2D_u8wem")
 
-[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("13_sywyk")]
-offset_left = 448.0
-offset_top = 307.0
-offset_right = 663.0
-offset_bottom = 342.0
-placeholder_text = "This room is perfect as is"
+[node name="BigAssDoorManager" type="Node2D" parent="." unique_id=559972305 node_paths=PackedStringArray("big_ass_doors")]
+position = Vector2(528, 144)
+script = SubResource("GDScript_4vj60")
+big_ass_doors = [NodePath("BigAssDoor"), NodePath("BigAssDoor2"), NodePath("BigAssDoor3"), NodePath("BigAssDoor4")]
+br_tile = Vector2i(9, 9)
+
+[node name="Animator" type="AnimationPlayer" parent="BigAssDoorManager" unique_id=1270131687]
+libraries/ = SubResource("AnimationLibrary_6geur")
+
+[node name="BigAssDoor" parent="BigAssDoorManager" unique_id=780895185 instance=ExtResource("9_jpsfx")]
+position = Vector2(48, 0)
+button_names = Array[String](["Test button"])
+door_name = "BAD1"
+
+[node name="BigAssDoor2" parent="BigAssDoorManager" unique_id=396623841 instance=ExtResource("9_jpsfx")]
+position = Vector2(144, 0)
+button_names = Array[String](["TestButton2"])
+door_name = "BAD2"
+
+[node name="BigAssDoor3" parent="BigAssDoorManager" unique_id=1163318349 instance=ExtResource("9_jpsfx")]
+position = Vector2(240, 0)
+door_name = "BAD3"
+
+[node name="BigAssDoor4" parent="BigAssDoorManager" unique_id=1068602152 instance=ExtResource("9_jpsfx")]
+position = Vector2(336, 0)
+door_name = "BAD4"
+
+[node name="Tiles" type="TileMapLayer" parent="BigAssDoorManager" unique_id=890999033]
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAAAAAEAAAASAAAAAAAAAAgAAAASAAkAAAAJAAEAAAATAAAAAAAJAAgAAAATAAkAAAA=")
+tile_set = ExtResource("9_wjj4r")
+
+[node name="tl" type="Sprite2D" parent="BigAssDoorManager" unique_id=431308881]
+position = Vector2(24, 24)
+scale = Vector2(3, 3)
+texture = ExtResource("10_wjj4r")
+hframes = 20
+vframes = 12
+frame = 200
+
+[node name="tr" type="Sprite2D" parent="BigAssDoorManager" unique_id=71419420]
+position = Vector2(456, 24)
+scale = Vector2(3, 3)
+texture = ExtResource("10_wjj4r")
+hframes = 20
+vframes = 12
+frame = 201
+
+[node name="bl" type="Sprite2D" parent="BigAssDoorManager" unique_id=851206048]
+position = Vector2(24, 456)
+scale = Vector2(3, 3)
+texture = ExtResource("10_wjj4r")
+hframes = 20
+vframes = 12
+frame = 220
+
+[node name="br" type="Sprite2D" parent="BigAssDoorManager" unique_id=635602519]
+position = Vector2(456, 456)
+scale = Vector2(3, 3)
+texture = ExtResource("10_wjj4r")
+hframes = 20
+vframes = 12
+frame = 221
+
+[node name="AccessButtonLeft" parent="BigAssDoorManager" unique_id=775097331 node_paths=PackedStringArray("doors_to_open") instance=ExtResource("6_jpsfx")]
+position = Vector2(-364, -62)
+button_name = "Test Button"
+doors_to_open = [NodePath("..")]
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

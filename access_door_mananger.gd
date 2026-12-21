@@ -13,7 +13,8 @@ extends Door
 @onready var sound_players = [ $DoorSFX, $DoorSFX2, $DoorSFX3 ]
 
 func should_be_opened_check() -> bool:
-	SaveManager.register_item(self, func(): return)
+	# A door is not something to collect, so it leaves no icon on the map.
+	SaveManager.register_item(self, func(): return, SaveManager.MapIcon.None)
 	return SaveManager.is_item_collected(self)
 
 func animate_open() -> void:
@@ -34,7 +35,7 @@ func animate_open() -> void:
 		await get_tree().create_timer( door_opening_delta_seconds ).timeout
 
 	if (num_to_open == door_controls.size()):
-		SaveManager.save_item(self)
+		SaveManager.save_item(self, SaveManager.MapIcon.None)
 		# The wait after the last panel started has just covered its opening animation
 		# (so long as door_opening_delta_seconds is no shorter than it), so the way
 		# through is clear now.

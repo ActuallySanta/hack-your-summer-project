@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_mpmtu")
 start_room = "uid://cb82gfd5xt6ju"
-fuse = 1
+fuse = 2
 gun = 1
 wrench = 1
 has_drill = true

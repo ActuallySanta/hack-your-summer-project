@@ -311,7 +311,7 @@ $ln;Demo Level;NewMap
 [4,3,0]
 1,0,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/shower_access_cq.tscn
 [12,3,0]
-0,0,1,0|0017a2,,,,|0|Scenes/Rooms/Crew Quaters/showers_cq.tscn
+0,-1,1,0|0017a2,,,,|0|Scenes/Rooms/Crew Quaters/showers_cq.tscn
 [3,5,0]
 -1,0,1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_access.tscn
 [4,5,0]
@@ -968,3 +968,7 @@ $ln;Demo Level;NewMap
 -1,-1,0,0|00ae63,,,,||Scenes/Rooms/Research Sector/meta_physics_rnd_rs.tscn
 [15,-6,0]
 -1,0,1,-1|00ae63,,,,||Scenes/Rooms/Research Sector/meta_physics_rnd_rs.tscn
+[12,4,0]
+0,-1,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/showers_cq.tscn
+[12,5,0]
+0,0,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/showers_cq.tscn

@@ -47,6 +47,9 @@ tile_data = PackedInt32Array(0, 851968, 4, 65536, 851968, 5)
 [sub_resource type="TileMapPattern" id="TileMapPattern_bfthd"]
 tile_data = PackedInt32Array(0, 917504, 4, 1, 983040, 4)
 
+[sub_resource type="TileMapPattern" id="TileMapPattern_a8bq7"]
+tile_data = PackedInt32Array(0, 1703936, 2, 1, 1966080, 2)
+
 [sub_resource type="TileMapPattern" id="TileMapPattern_32n3f"]
 tile_data = PackedInt32Array(0, 851968, 4, 65536, 851968, 5)
 
@@ -853,6 +856,41 @@ texture = ExtResource("1_2tt26")
 16:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 16:8/0 = 0
 16:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:8/0 = 0
+9:8/0 = 0
+8:8/0 = 0
+8:7/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+10:7/0 = 0
+9:7/0 = 0
+10:9/0 = 0
+10:10/0 = 0
+11:10/0 = 0
+11:11/0 = 0
+12:11/0 = 0
+12:10/0 = 0
+13:10/0 = 0
+13:11/0 = 0
+14:11/0 = 0
+14:10/0 = 0
+15:10/0 = 0
+15:11/0 = 0
+16:10/0 = 0
+16:9/0 = 0
+15:9/0 = 0
+16:11/0 = 0
+28:7/0 = 0
+28:6/0 = 0
+29:6/0 = 0
+29:7/0 = 0
+30:7/0 = 0
+30:6/0 = 0
+31:6/0 = 0
+31:7/0 = 0
+32:4/0 = 0
+33:4/0 = 0
 
 [resource]
 physics_layer_0/collision_layer = 1
@@ -879,3 +917,4 @@ pattern_18 = SubResource("TileMapPattern_4ug53")
 pattern_19 = SubResource("TileMapPattern_e0cr0")
 pattern_20 = SubResource("TileMapPattern_j4oe4")
 pattern_21 = SubResource("TileMapPattern_bfthd")
+pattern_22 = SubResource("TileMapPattern_a8bq7")

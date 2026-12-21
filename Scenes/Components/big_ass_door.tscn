@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://blvbpm0iowpbv"]
+
+[ext_resource type="Texture2D" uid="uid://bvprd16o27y85" path="res://Textures/CommonRoomAssets/BiozoneDoor.png" id="1_8lukf"]
+[ext_resource type="Script" uid="uid://di0jni8u0s6t5" path="res://Scenes/Components/big_ass_door.gd" id="2_5tavs"]
+[ext_resource type="TileSet" uid="uid://ch70qj6gtn4d3" path="res://Tileset/biozone_door.tres" id="2_xjyvr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apnvg"]
+atlas = ExtResource("1_8lukf")
+region = Rect2(288, 16, 32, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbenw"]
+atlas = ExtResource("1_8lukf")
+region = Rect2(256, 0, 32, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8lukf"]
+atlas = ExtResource("1_8lukf")
+region = Rect2(0, 0, 32, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjyvr"]
+atlas = ExtResource("1_8lukf")
+region = Rect2(32, 0, 32, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5tavs"]
+atlas = ExtResource("1_8lukf")
+region = Rect2(64, 0, 32, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqw6r"]
+atlas = ExtResource("1_8lukf")
+region = Rect2(96, 0, 32, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ru8r"]
+atlas = ExtResource("1_8lukf")
+region = Rect2(128, 0, 32, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ix4yn"]
+atlas = ExtResource("1_8lukf")
+region = Rect2(160, 0, 32, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6wld"]
+atlas = ExtResource("1_8lukf")
+region = Rect2(192, 0, 32, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rt1dw"]
+atlas = ExtResource("1_8lukf")
+region = Rect2(224, 0, 32, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2hyk"]
+atlas = ExtResource("1_8lukf")
+region = Rect2(256, 0, 32, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqpxv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apnvg")
+}],
+"loop": 0,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fbenw")
+}],
+"loop": 0,
+"name": &"opened",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8lukf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjyvr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5tavs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqw6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ru8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ix4yn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t6wld")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rt1dw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m2hyk")
+}],
+"loop": 0,
+"name": &"opening",
+"speed": 10.0
+}]
+
+[node name="BigAssDoor" type="Node2D" unique_id=780895185]
+script = ExtResource("2_5tavs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1229344059]
+position = Vector2(48, 240.00002)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_hqpxv")
+animation = &"closed"
+autoplay = "closed"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="AnimatedSprite2D" unique_id=1978011214]
+z_index = -1
+tile_map_data = PackedByteArray(0, 0, 255, 255, 4, 0, 0, 0, 16, 0, 9, 0, 0, 0, 0, 0, 4, 0, 0, 0, 17, 0, 9, 0, 0, 0, 255, 255, 251, 255, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 251, 255, 0, 0, 17, 0, 0, 0, 0, 0)
+tile_set = ExtResource("2_xjyvr")
