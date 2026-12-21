@@ -265,7 +265,7 @@ $ln;Demo Level;NewMap
 [9,3,0]
 1,-1,0,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/elevator_cq.tscn
 [9,4,0]
-0,0,0,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/elevator_cq.tscn
+0,0,1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/elevator_cq.tscn
 [10,3,0]
 -1,0,1,0|0017a2,,,,||Scenes/Rooms/Crew Quaters/recycling_center.tscn
 [11,3,0]
@@ -283,7 +283,7 @@ $ln;Demo Level;NewMap
 [7,4,0]
 -1,-1,0,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
 [8,4,0]
-0,-1,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
+1,-1,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
 [7,5,0]
 -1,0,-1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/sewage_treatment_plant_cq.tscn
 [8,5,0]

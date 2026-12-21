@@ -38,6 +38,19 @@ func animate_open() -> void:
 	for door in door_controls: door.play( "Opening" )
 	sound_player.play()
 	SaveManager.save_item(self, SaveManager.MapIcon.None)
+	# Announced once the panels have stopped rather than as they start, so anything
+	# waiting on it (the map drawing the way through as open) waits on the player
+	# actually being able to walk through.
+	await _finish_opening()
+	GlobalSignals.door_opened.emit(door_name)
+
+## Waits for every panel still playing its opening animation to reach the end of it.
+func _finish_opening() -> void:
+	for door in door_controls:
+		var sprite := door as AnimatedSprite2D
+		if sprite and sprite.is_playing() and sprite.sprite_frames \
+		and not sprite.sprite_frames.get_animation_loop(sprite.animation):
+			await sprite.animation_finished
 
 func immediate_open() -> void:
 	for door in door_controls: door.play( "IdleOpen" )

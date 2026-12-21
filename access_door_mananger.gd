@@ -35,6 +35,10 @@ func animate_open() -> void:
 
 	if (num_to_open == door_controls.size()):
 		SaveManager.save_item(self)
+		# The wait after the last panel started has just covered its opening animation
+		# (so long as door_opening_delta_seconds is no shorter than it), so the way
+		# through is clear now.
+		GlobalSignals.door_opened.emit(door_name)
 
 func play_animation(anim_name: String, door_index: int = 0) -> void: 
 	if door_index >= door_controls.size():
