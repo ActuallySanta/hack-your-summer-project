@@ -231,13 +231,13 @@ $ln;Demo Level;NewMap
 [3,1,0]
 1,0,0,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/Remastered/lobby_cq.tscn
 [4,1,0]
--1,-1,1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria.tscn
+-1,-1,1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria_cq.tscn
 [5,1,0]
-0,-1,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria.tscn
+0,-1,-1,0|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria_cq.tscn
 [4,2,0]
--1,0,1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria.tscn
+-1,0,1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria_cq.tscn
 [5,2,0]
-1,0,-1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria.tscn
+1,0,-1,-1|0023ff,,,,||Scenes/Rooms/Crew Quaters/cafeteria_cq.tscn
 [3,2,0]
 1,0,0,0|0023ff,,,,|2|Scenes/Rooms/Crew Quaters/kitchen_cq.tscn
 [6,0,0]

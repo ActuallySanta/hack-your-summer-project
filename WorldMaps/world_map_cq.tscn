@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cx11mafvqsiv0"]
 
 [ext_resource type="Script" uid="uid://cphcuqed0ttgm" path="res://WorldMaps/world_map_viewer.gd" id="1_dj6y7"]
+[ext_resource type="PackedScene" uid="uid://mctfp5srksup" path="res://Scenes/Rooms/Crew Quaters/theater_cq.tscn" id="1_jeskr"]
 [ext_resource type="PackedScene" uid="uid://cb82gfd5xt6ju" path="res://Scenes/Rooms/Crew Quaters/Remastered/lobby_cq.tscn" id="2_dgdv1"]
 [ext_resource type="PackedScene" uid="uid://c5a33wgiq6edh" path="res://Scenes/Rooms/Crew Quaters/Remastered/fun_room_cq.tscn" id="2_osp31"]
 [ext_resource type="PackedScene" uid="uid://u7ajbu6u0hv1" path="res://Scenes/Rooms/Crew Quaters/cafeteria_cq.tscn" id="3_hj1mj"]
+[ext_resource type="PackedScene" uid="uid://7m55x442q7pu" path="res://Scenes/Rooms/Crew Quaters/kitchen_cq.tscn" id="11_w8hl5"]
 [ext_resource type="PackedScene" uid="uid://cj5egdgddtqx4" path="res://Scenes/Rooms/Crew Quaters/crew_quarters_east_save_cq.tscn" id="20_gokox"]
 
 [node name="WorldMapCQ" type="Node2D" unique_id=1768770900]
@@ -19,5 +21,11 @@ position = Vector2(3456, 0)
 [node name="CafeteriaCQ" parent="Upper Crew Quarters" unique_id=1977178993 instance=ExtResource("3_hj1mj")]
 position = Vector2(1152, 672)
 
+[node name="KitchenCQ" parent="Upper Crew Quarters" unique_id=147937442 instance=ExtResource("11_w8hl5")]
+position = Vector2(0, 1344)
+
 [node name="CrewQuartersEastSaveCQ" parent="." unique_id=1827097843 instance=ExtResource("20_gokox")]
 position = Vector2(4608, 0)
+
+[node name="TheaterCQ" parent="." unique_id=552063030 instance=ExtResource("1_jeskr")]
+position = Vector2(5760, 0)
