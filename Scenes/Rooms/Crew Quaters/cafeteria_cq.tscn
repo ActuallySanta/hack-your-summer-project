@@ -11,6 +11,9 @@
 [ext_resource type="TileSet" uid="uid://b0n86hn6rv2od" path="res://Tileset/CrewQuarters.tres" id="6_6j28h"]
 [ext_resource type="TileSet" uid="uid://d22wsvh4n8u00" path="res://Tileset/Remaster/CQ_2.tres" id="7_r6egi"]
 [ext_resource type="PackedScene" uid="uid://c23c0urqh5mm5" path="res://Scenes/Components/ScaledTileMap.tscn" id="8_y24jh"]
+[ext_resource type="Script" uid="uid://bhji22p8wcn21" path="res://Scenes/Components/difficulty_hider_node.gd" id="12_ken7h"]
+[ext_resource type="Script" uid="uid://6f15nb6r34b0" path="res://Scripts/EnvironmentalHazards/path.gd" id="13_1vb82"]
+[ext_resource type="PackedScene" uid="uid://bywk7doxfo4dy" path="res://Scenes/Enemies/miner.tscn" id="14_u3rj1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ojjr7"]
 
@@ -71,3 +74,27 @@ position = Vector2(644, 1056)
 
 [node name="Melee Enemy" parent="." unique_id=178905388 instance=ExtResource("5_b7x0i")]
 position = Vector2(1623, 1054)
+
+[node name="DifficultySelector" type="Node2D" parent="." unique_id=1115447381]
+script = ExtResource("12_ken7h")
+difficulty = Array[int]([2, 3])
+metadata/_custom_type_script = "uid://bhji22p8wcn21"
+
+[node name="Path" type="Node2D" parent="DifficultySelector" unique_id=1189611285]
+script = ExtResource("13_1vb82")
+loop_mode = "Ping Pong"
+points = Array[Vector2]([Vector2(194, 879), Vector2(721, 879)])
+metadata/_custom_type_script = "uid://6f15nb6r34b0"
+
+[node name="Miner" parent="DifficultySelector/Path" unique_id=1446641281 instance=ExtResource("14_u3rj1")]
+position = Vector2(491, 884)
+
+[node name="Path2" type="Node2D" parent="DifficultySelector" unique_id=1249703746]
+position = Vector2(1345, 0)
+script = ExtResource("13_1vb82")
+loop_mode = "Ping Pong"
+points = Array[Vector2]([Vector2(194, 879), Vector2(721, 879)])
+metadata/_custom_type_script = "uid://6f15nb6r34b0"
+
+[node name="Miner" parent="DifficultySelector/Path2" unique_id=1961395649 instance=ExtResource("14_u3rj1")]
+position = Vector2(491, 884)

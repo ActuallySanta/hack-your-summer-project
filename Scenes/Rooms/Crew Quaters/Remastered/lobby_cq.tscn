@@ -110,8 +110,7 @@ position = Vector2(0, 16)
 script = ExtResource("12_uq83d")
 loop_mode = "Ping Pong"
 wait_time_seconds = 0.0
-node_speed = 100.0
-points = Array[Vector2]([Vector2(2539, 223), Vector2(1138, 223)])
+points = Array[Vector2]([Vector2(2539, 230), Vector2(1138, 230)])
 metadata/_custom_type_script = "uid://6f15nb6r34b0"
 
 [node name="Miner" parent="DifficultySelector/Path" unique_id=1446641281 instance=ExtResource("13_5cegb")]
@@ -120,7 +119,6 @@ position = Vector2(2352, 186)
 [node name="Path2" type="Node2D" parent="." unique_id=209701317]
 script = ExtResource("12_uq83d")
 loop_mode = "Ping Pong"
-node_speed = 100.0
 points = Array[Vector2]([Vector2(166, 1082), Vector2(641, 873), Vector2(651, 95)])
 metadata/_custom_type_script = "uid://6f15nb6r34b0"
 

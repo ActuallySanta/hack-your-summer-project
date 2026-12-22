@@ -5,7 +5,7 @@ class_name Path extends Node2D
 @export_enum("Linear", "Ease-in", "Ease-out", "Ease-in-out") var easing : String = "Linear"
 @export var wait_at_point : bool = true
 @export var wait_time_seconds : float = 1.0
-@export var node_speed : float = 10.0
+@export var node_speed : float = 100.0
 @export var use_children : bool = true
 @export var start_node_offset : float = 20
 @export var nodes_to_move : Array[ Node2D ]
