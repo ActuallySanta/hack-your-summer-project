@@ -1,3 +1,4 @@
+@tool
 class_name BigAssDoorButtonGuideTool extends Node2D
 
 @export var default : TileMapLayer
@@ -8,10 +9,10 @@ func _ready() -> void:
 	death.visible = false
 
 func enable() -> void:
+	print("enabling...")
 	default.visible = true
 	death.visible = false
 
-func toggle() -> void:
-	default.visible = !default.visible
-	death.visible = !death.visible
+func die() -> void:
+	death.visible = true
 	

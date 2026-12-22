@@ -32,13 +32,13 @@ tile_map_data = PackedByteArray(0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0)
 tile_set = ExtResource("2_o2x2k")
 
 [node name="BigAssDoorButtonGuideTool" type="Node2D" parent="." unique_id=1199940519 node_paths=PackedStringArray("default", "death")]
-visible = false
 script = ExtResource("2_grk41")
 default = NodePath("Four")
 death = NodePath("DeathFour")
 metadata/_custom_type_script = "uid://dvjrh3j3w2bog"
 
 [node name="Four" type="TileMapLayer" parent="BigAssDoorButtonGuideTool" unique_id=31922252]
+visible = false
 scale = Vector2(3, 3)
 tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 6, 0, 0, 0)
 tile_set = ExtResource("2_o2x2k")
@@ -50,13 +50,13 @@ tile_map_data = PackedByteArray(0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 0, 
 tile_set = ExtResource("2_o2x2k")
 
 [node name="BigAssDoorButtonGuideTool2" type="Node2D" parent="." unique_id=1534825391 node_paths=PackedStringArray("default", "death")]
-visible = false
 script = ExtResource("2_grk41")
 default = NodePath("Three")
 death = NodePath("DeathThree")
 metadata/_custom_type_script = "uid://dvjrh3j3w2bog"
 
 [node name="Three" type="TileMapLayer" parent="BigAssDoorButtonGuideTool2" unique_id=1891504411]
+visible = false
 scale = Vector2(3, 3)
 tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 4, 0, 0, 0)
 tile_set = ExtResource("2_o2x2k")
