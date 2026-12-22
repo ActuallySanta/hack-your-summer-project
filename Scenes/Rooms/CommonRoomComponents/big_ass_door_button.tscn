@@ -20,6 +20,7 @@ default = NodePath("Five")
 death = NodePath("DeathFive")
 
 [node name="Five" type="TileMapLayer" parent="Guide" unique_id=151887073]
+visible = false
 scale = Vector2(3, 3)
 tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0)
 tile_set = ExtResource("2_o2x2k")
@@ -63,7 +64,7 @@ tile_set = ExtResource("2_o2x2k")
 [node name="DeathThree" type="TileMapLayer" parent="BigAssDoorButtonGuideTool2" unique_id=853231291]
 visible = false
 scale = Vector2(3, 3)
-tile_map_data = PackedByteArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0)
+tile_map_data = PackedByteArray(0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0)
 tile_set = ExtResource("2_o2x2k")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=236686601]
