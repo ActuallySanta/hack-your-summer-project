@@ -50,5 +50,7 @@ func _input(event: InputEvent) -> void:
 	if not event.is_pressed(): return
 	var selection : int = event.keycode - 49
 	if selection < 0 or selection >= DifficultyID.size(): return
-	current_difficulty = selection as DifficultyID
+	var new_diff := selection as DifficultyID
+	print("Difficulty changed to \"", DifficultyID.find_key( new_diff ), "\" from \"", DifficultyID.find_key( current_difficulty ), "\"")
+	current_difficulty = new_diff
 	on_difficulty_changed.emit()

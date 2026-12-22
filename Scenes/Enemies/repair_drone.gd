@@ -31,6 +31,7 @@ const _STOPPED_SPEED := 4.0
 
 #region Tuning
 
+@export var random_start_dir : bool = false
 @export_enum("UR", "UL", "DR", "DL") var start_direction : String = "UR"
 
 ## Drift speed with nothing left to repair. Idling is the slower, more visible state;
@@ -196,6 +197,7 @@ func _snap_to_diagonal(velocity: Vector2) -> Vector2:
 	return Vector2(x, y).normalized()
 
 func _start_heading() -> Vector2:
+	if random_start_dir: return IDLE_DIRECTIONS.get(IDLE_DIRECTIONS.keys().pick_random(), Vector2(1, -1))
 	return IDLE_DIRECTIONS.get(start_direction, Vector2(1, -1))
 
 func _face(velocity: Vector2) -> void:

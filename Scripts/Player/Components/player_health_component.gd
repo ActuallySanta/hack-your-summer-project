@@ -57,11 +57,8 @@ func _ready() -> void:
 	Difficulty.on_difficulty_changed.connect( _on_difficulty_changed )
 
 func _on_difficulty_changed() -> void:
-	print("Base: ", base_max_health, " Saved: ", SaveManager.get_health_upgrade_count(), " Current_max: ", max_health, " Current_va: ", _curr_health)
 	max_health = base_max_health + upgrade_health
-	
 	if _curr_health > max_health: max_out()
-	print("Updated: ", max_health, " :Max || Curr: ", _curr_health)
 	_announce()
 
 func _input(event: InputEvent) -> void:

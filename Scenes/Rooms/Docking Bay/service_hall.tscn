@@ -12,6 +12,10 @@
 [ext_resource type="PackedScene" uid="uid://ba6450qhwuqee" path="res://Scenes/Components/break_ables.tscn" id="10_wt4nj"]
 [ext_resource type="PackedScene" uid="uid://dfqqikkhf2oeu" path="res://Scenes/Environmental Hazards/teeth_grab_animator.tscn" id="11_rdmj2"]
 [ext_resource type="PackedScene" uid="uid://dklylswmcw1pk" path="res://Scenes/Environmental Hazards/teeth_persistant.tscn" id="12_vvqfl"]
+[ext_resource type="PackedScene" uid="uid://usl0ryav6sdi" path="res://Scenes/Components/door_blocker.tscn" id="13_3yc0w"]
+[ext_resource type="Script" uid="uid://bhji22p8wcn21" path="res://Scenes/Components/difficulty_hider_node.gd" id="13_arkt3"]
+[ext_resource type="Script" uid="uid://cde4wqm5676wa" path="res://Scripts/BehaviorAdjustments/station_event_selector.gd" id="14_kd6r2"]
+[ext_resource type="PackedScene" uid="uid://b0fyg7kdjcyou" path="res://Scenes/Enemies/repair_drone.tscn" id="15_3yc0w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bpmhk"]
 size = Vector2(1179, 257)
@@ -125,5 +129,77 @@ script = SubResource("GDScript_vvqfl")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Point of no return" unique_id=1893882989]
 position = Vector2(120.25, 482)
 shape = SubResource("RectangleShape2D_85ri6")
+
+[node name="DoorBlocker" parent="." unique_id=1139906443 instance=ExtResource("13_3yc0w")]
+position = Vector2(1143, 309)
+
+[node name="DifficultySelector" type="Node2D" parent="." unique_id=974835843]
+modulate = Color(1, 1, 1, 0.5019608)
+script = ExtResource("13_arkt3")
+is_not = true
+difficulty = Array[int]([0])
+metadata/_custom_type_script = "uid://bhji22p8wcn21"
+
+[node name="TeethGrab2" parent="DifficultySelector" unique_id=364292449 instance=ExtResource("11_rdmj2")]
+position = Vector2(504, 600)
+loopTimeSeconds = 1.0
+startWaiting = true
+offsetTime = 0.25
+
+[node name="TeethGrab3" parent="DifficultySelector" unique_id=376859419 instance=ExtResource("11_rdmj2")]
+position = Vector2(600, 600)
+loopTimeSeconds = 1.0
+startWaiting = true
+offsetTime = 0.25
+
+[node name="DifficultySelector2" type="Node2D" parent="." unique_id=1621674156]
+modulate = Color(1, 1, 1, 0.5019608)
+script = ExtResource("13_arkt3")
+difficulty = Array[int]([3])
+metadata/_custom_type_script = "uid://bhji22p8wcn21"
+
+[node name="TeethGrab2" parent="DifficultySelector2" unique_id=850498262 instance=ExtResource("11_rdmj2")]
+position = Vector2(456, 600)
+loopTimeSeconds = 1.0
+startWaiting = true
+offsetTime = 0.25
+
+[node name="TeethGrab3" parent="DifficultySelector2" unique_id=1579403915 instance=ExtResource("11_rdmj2")]
+position = Vector2(648, 600)
+loopTimeSeconds = 1.0
+startWaiting = true
+offsetTime = 0.25
+
+[node name="TeethGrab4" parent="DifficultySelector2" unique_id=785420699 instance=ExtResource("11_rdmj2")]
+position = Vector2(408, 600)
+loopTimeSeconds = 1.0
+startWaiting = true
+offsetTime = 0.25
+
+[node name="TeethGrab5" parent="DifficultySelector2" unique_id=733112451 instance=ExtResource("11_rdmj2")]
+position = Vector2(696, 600)
+loopTimeSeconds = 1.0
+startWaiting = true
+offsetTime = 0.25
+
+[node name="EventSelector" type="Node2D" parent="DifficultySelector2" unique_id=1444209332]
+script = ExtResource("14_kd6r2")
+metadata/_custom_type_script = "uid://cde4wqm5676wa"
+
+[node name="RepairDrone" parent="DifficultySelector2/EventSelector" unique_id=1318393645 instance=ExtResource("15_3yc0w")]
+position = Vector2(340, 219)
+random_start_dir = true
+
+[node name="RepairDrone2" parent="DifficultySelector2/EventSelector" unique_id=1420441802 instance=ExtResource("15_3yc0w")]
+position = Vector2(347, 305)
+random_start_dir = true
+
+[node name="RepairDrone3" parent="DifficultySelector2/EventSelector" unique_id=885130978 instance=ExtResource("15_3yc0w")]
+position = Vector2(463, 224)
+random_start_dir = true
+
+[node name="RepairDrone4" parent="DifficultySelector2/EventSelector" unique_id=596625355 instance=ExtResource("15_3yc0w")]
+position = Vector2(410, 152)
+random_start_dir = true
 
 [connection signal="body_entered" from="Point of no return" to="Point of no return" method="_on_body_entered"]
