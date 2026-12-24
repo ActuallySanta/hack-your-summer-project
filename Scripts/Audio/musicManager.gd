@@ -22,7 +22,7 @@ class Song:
 
 const DEBUG = preload("res://Sounds/DebugAndTemp/ChargeFire.wav")
 
-const DOCKING_BAY_UNPOWERED = preload("res://Sounds/Music/Docking Bay Ruined.ogg")
+const DOCKING_BAY_UNPOWERED = preload("res://Sounds/Music/OST/2 Sleeping Giant.ogg")
 const DOCKING_BAY = preload("res://Sounds/Music/Docking Bay Powered.ogg")
 const CREW_QUARTERS = preload("res://Sounds/Music/A surprise infusion.ogg")
 const INTERNALS = DEBUG
@@ -33,7 +33,7 @@ const LIMBO = preload("res://Sounds/Music/Limbo.ogg")
 
 const MAIN_MENU = DEBUG
 
-const BOSS_AMBIANCE = preload("res://Sounds/Music/Tension before a… big scary robot.ogg")
+const BOSS_AMBIANCE = preload("res://Sounds/Music/OST/3 Harbinger.ogg")
 const ANDROID = DEBUG
 const MATRIX = preload("uid://dlo7hhcd6w44g")
 const CONTAINMENT_DRONE = preload("res://Sounds/Music/Containment Drone.ogg")
@@ -77,7 +77,7 @@ const osts := {
 	"SPECIAL": special_ost,
 }
 
-const FADE_SPEED_SECONDS := 0.5
+const FADE_SPEED_SECONDS := 80
 
 # The "goal" volume for the music; assuming no effects / muting are involved
 static var music_volume : float
@@ -98,6 +98,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if volume_db == music_volume: return
+	print("Main: ", volume_db, " db")
 	var sum = volume_db + delta * FADE_SPEED_SECONDS
 	if sum > music_volume:
 		volume_db = music_volume
@@ -120,15 +121,27 @@ func _swap_with_fadeout() -> void:
 
 #region Playing Audio
 ## Switches the background track
-func play_background_track(track: AudioStream) -> void:
-	if track == null:
-		playing = false
-		return
-	
+func play_background_track(track: AudioStream, force_swap: bool = false) -> void:
+	# If track and fadeout track are the same, swap the two
+	# If they aren't move the current track to the fadeout
+	# - Yes, this does mean rapidly switching between 3 tracks
+	#   overrides the 1st, I don't have a solution for that; but it
+	#   can also be worked around, so why bother?
+	if track == null: return
 	if stream == track and playing: return
 	
-	stream = track
-	play()
+	if force_swap or not playing:
+		stream = track
+		play()
+		return
+	
+	if playing and track == fadeout.stream:
+		_swap_with_fadeout()
+	else:
+		_move_curr_to_fadeout()
+		stream = track
+		volume_db = -80.0
+		play()
 
 func get_current_room_instance_groups() -> PackedInt32Array:
 	if MetSys.current_room == null: return []

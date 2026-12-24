@@ -73,5 +73,5 @@ func do_no_clip(delta: float) -> void:
 	_parent.global_position += Vector2(move_input_x, move_input_y) * move_speed * delta * double
 
 func _toggle_debug_graphics() -> void:
-	print("Displaying debug graphics")
+	print("Displaying debug graphics" if not display_debug_graphics else "Hiding debug graphics")
 	display_debug_graphics = !display_debug_graphics

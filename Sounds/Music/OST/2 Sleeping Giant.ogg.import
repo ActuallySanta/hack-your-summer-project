@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b5wi7cx73s85h"
+path="res://.godot/imported/2 Sleeping Giant.ogg-f379a634d0bb0ed3a94b088207477c3d.oggvorbisstr"
+
+[deps]
+
+source_file="res://Sounds/Music/OST/2 Sleeping Giant.ogg"
+dest_files=["res://.godot/imported/2 Sleeping Giant.ogg-f379a634d0bb0ed3a94b088207477c3d.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
