@@ -215,7 +215,7 @@ $ln;Demo Level;NewMap
 [6,-1,0]
 -1,0,2,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
 [7,-1,0]
-0,0,-1,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
+1,0,-1,-1|ffb400,,,,||Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
 [7,-2,0]
 0,-1,-1,-1|ffb400,,,,|0|Scenes/Rooms/Docking Bay/bay_gamma_db.tscn
 [8,-3,0]
@@ -972,3 +972,7 @@ $ln;Demo Level;NewMap
 0,-1,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/showers_cq.tscn
 [12,5,0]
 0,0,0,-1|0017a2,,,,||Scenes/Rooms/Crew Quaters/showers_cq.tscn
+[8,-1,0]
+0,0,1,-1|b78100,,,,||Scenes/Rooms/Docking Bay/repair_room_db.tscn
+[8,-2,0]
+0,-1,0,0|b78100,,,,||Scenes/Rooms/Docking Bay/repair_room_db.tscn
