@@ -10,4 +10,4 @@ func _process(delta: float) -> void:
 	pass
 
 func _attempt_deploy_sidepiece_log() -> void:
-	LogBookManager.collect_event_log("Missing Hat", "Missing Hat")
+	LogBookManager.collect_event_log("chef hat", "Missing Hat")

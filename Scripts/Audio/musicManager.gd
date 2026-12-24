@@ -20,7 +20,7 @@ const CONTAINMENT_DRONE = preload("res://Sounds/Music/Containment Drone.ogg")
 
 const MAP = preload("res://Sounds/Music/Uncertainty.ogg")
 const SAVE = preload("res://Sounds/Music/Uncertainty.ogg")
-const PICKUP = preload("res://Sounds/Music/Uncertainty.ogg")
+const PICKUP = preload("res://Sounds/Music/OST/0 Item collected.ogg")
 
 const NONE = preload("res://Sounds/Music/issue.wav")
 
@@ -77,23 +77,19 @@ func play_background_track(track: AudioStream) -> void:
 		playing = false
 		return
 	
-	if stream == track and playing:
-		return
+	if stream == track and playing: return
 	
 	stream = track
 	play()
 
 func get_current_room_instance_groups() -> PackedInt32Array:
-	if MetSys.current_room == null:
-		return []
+	if MetSys.current_room == null: return []
+	
 	var current_cells := MetSys.current_room.cells
-	if current_cells.is_empty():
-		return []
+	if current_cells.is_empty(): return []
+	
 	var groups := MetSys.get_cell_groups(current_cells[0])
-	if groups.is_empty():
-		return []
-	else:
-		return groups 
+	return PackedInt32Array([]) if groups.is_empty() else groups 
 
 ## DO NOT USE OUTSIDE OF DEBUG; takes a string and attempts to play it, overwriting the
 ## current song in use. Super slow and ineffiecient
@@ -113,30 +109,25 @@ func set_background_track_from_name(type: String, ost_name: String) -> void:
 		return
 	
 	var dictionary = osts[ type ]
-	if dictionary == null:
-		return
+	if dictionary == null: return
 	
 	var track = dictionary[ ost_name ]
-	if track == null:
-		return
+	if track == null: return
 	
 	play_background_track( track )
 
 ## Takes a MetSys cell groups and determines what song should play
 func set_background_track(location: PackedInt32Array) -> void:
-	if ignore_cell_groups_flag:
-		return
+	if ignore_cell_groups_flag: return
 	play_background_track( _get_current_cell_group_music( location ) )
 
 ## Determines the music to play VIA the current active MetSys RoomInstance.
 ## Only works on rooms that have uniform groupings between cells.
 func set_background_track_from_room_instance() -> void:
-	if ignore_cell_groups_flag:
-		return
+	if ignore_cell_groups_flag: return
 	
 	var groups := MSGroups.get_current_room_groups()
-	if groups.is_empty():
-		return
+	if groups.is_empty(): return
 	
 	var track = _get_current_cell_group_music( groups )
 	play_background_track( track )
@@ -194,11 +185,9 @@ func try_mute_volume(requester: String) -> bool:
 	return true
 
 func try_unmute_volume(requester: String) -> bool:
-	if not list_of_pausers.has(requester):
-		return false
+	if not list_of_pausers.has(requester): return false
 	list_of_pausers.erase(requester)
 	
-	if list_of_pausers.size() <= 0:
-		volume_db = music_volume
+	if list_of_pausers.size() <= 0: volume_db = music_volume
 	return true
 #endregion

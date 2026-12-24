@@ -128,5 +128,5 @@ scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_4vj60")
 animation = &"SidepieceSad"
 autoplay = "SidepieceSad"
-frame_progress = 0.63565046
+frame_progress = 0.5150985
 script = ExtResource("10_5hmgb")

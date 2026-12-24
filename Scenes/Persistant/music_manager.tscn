@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d0sejejpytdhi"]
 
 [ext_resource type="Script" uid="uid://cpojq3rbx4ttd" path="res://Scripts/Audio/musicManager.gd" id="1_4ggqb"]
+[ext_resource type="Script" uid="uid://bd550lgep3sot" path="res://Scenes/Persistant/fadeout-music-manager.gd" id="2_b6gc3"]
 
 [node name="MusicManager" type="AudioStreamPlayer2D" unique_id=1474149195]
 volume_db = -9.227
@@ -8,3 +9,10 @@ max_distance = 10000.0
 attenuation = 1e-05
 panning_strength = 0.0
 script = ExtResource("1_4ggqb")
+
+[node name="Fadeout" type="AudioStreamPlayer2D" parent="." unique_id=1798839704]
+volume_db = -9.227
+max_distance = 10000.0
+attenuation = 1e-05
+panning_strength = 0.0
+script = ExtResource("2_b6gc3")
