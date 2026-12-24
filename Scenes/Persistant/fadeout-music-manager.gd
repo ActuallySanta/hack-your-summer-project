@@ -1,11 +1,10 @@
 extends AudioStreamPlayer2D
 
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# I exist to fade volume out
 func _process(delta: float) -> void:
-	pass
+	if volume_db == 0: return
+	var sum = volume_db + delta * MusicManager.FADE_SPEED_SECONDS
+	if sum < 0:
+		volume_db = 0
+		return
+	volume_db = sum

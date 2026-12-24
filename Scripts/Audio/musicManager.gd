@@ -1,5 +1,25 @@
 extends AudioStreamPlayer2D
 
+class Song:
+	var volume : float
+	var position : float
+	var stream : AudioStream
+	
+	func _init(player: AudioStreamPlayer2D) -> void:
+		volume = player.volume_db
+		position = player.get_playback_position()
+		stream = player.stream
+	
+	func play_at(player: AudioStreamPlayer2D) -> void:
+		player.volume_db = volume
+		player.stream = stream
+		player.play( position )
+	
+	static func copy_from_to(start: AudioStreamPlayer2D, reciver: AudioStreamPlayer2D) -> void:
+		reciver.volume_db = start.volume_db
+		reciver.stream = start.stream
+		reciver.play( start.get_playback_position() )
+
 const DEBUG = preload("res://Sounds/DebugAndTemp/ChargeFire.wav")
 
 const DOCKING_BAY_UNPOWERED = preload("res://Sounds/Music/Docking Bay Ruined.ogg")
@@ -24,11 +44,11 @@ const PICKUP = preload("res://Sounds/Music/OST/0 Item collected.ogg")
 
 const NONE = preload("res://Sounds/Music/issue.wav")
 
-@onready var ui_ost := {
+const ui_ost := {
 	"Main Menu": DEBUG,
 }
 
-@onready var location_ost := {
+const location_ost := {
 	"Docking Bay": DOCKING_BAY,
 	"Crew Quarters": CREW_QUARTERS,
 	"Internals": INTERNALS,
@@ -37,28 +57,34 @@ const NONE = preload("res://Sounds/Music/issue.wav")
 	"Limbo": LIMBO,
 }
 
-@onready var boss_ost := {
+const boss_ost := {
 	"Ambiance": BOSS_AMBIANCE,
 	"Awoken Android": ANDROID,
 	"Matrix": MATRIX,
 	"Containment Drone": CONTAINMENT_DRONE,
 }
 
-@onready var special_ost := {
+const special_ost := {
 	"Map": MAP,
 	"Save": SAVE,
 	"Pickup": PICKUP,
 }
 
-@onready var osts := {
+const osts := {
 	"UI": ui_ost,
 	"LOCATION": location_ost,
 	"BOSS": boss_ost,
 	"SPECIAL": special_ost,
 }
 
+const FADE_SPEED_SECONDS := 0.5
+
+# The "goal" volume for the music; assuming no effects / muting are involved
+static var music_volume : float
+
+@onready var fadeout := $Fadeout
+
 var default := DEBUG
-var music_volume : float
 var list_of_pausers : Array[ String ]
 
 var ignore_cell_groups_flag : bool
@@ -69,6 +95,28 @@ func _ready() -> void:
 	music_volume = volume_db
 	await get_tree().process_frame
 	set_background_track_from_room_instance()
+
+func _process(delta: float) -> void:
+	if volume_db == music_volume: return
+	var sum = volume_db + delta * FADE_SPEED_SECONDS
+	if sum > music_volume:
+		volume_db = music_volume
+		return
+	volume_db = sum
+
+#region FadeoutHelpers
+
+# Plays the current song at the fadeout
+func _move_curr_to_fadeout() -> void:
+	Song.copy_from_to( self, fadeout )
+
+# Swaps all the needed values to make it so the music 
+func _swap_with_fadeout() -> void:
+	var fadeout_track = Song.new( fadeout )
+	Song.copy_from_to( self, fadeout )
+	fadeout_track.play_at( self )
+
+#endregion
 
 #region Playing Audio
 ## Switches the background track
@@ -152,14 +200,15 @@ func _get_current_cell_group_music(groups: PackedInt32Array) -> AudioStream:
 	return best_guess
 
 func _parse_music_effect(condition: String) -> AudioStream:
-	if condition == "DockPower":
-		return DOCKING_BAY if SaveManager.is_station_powered() else DOCKING_BAY_UNPOWERED
-	return NONE
+	match condition:
+		"DockPower": return DOCKING_BAY if SaveManager.is_station_powered() else DOCKING_BAY_UNPOWERED
+		_: return NONE
 
 func _parse_special_room(type: String, special_name: String) -> AudioStream:
-	if type == "NONE": return NONE
-	if type == "MUSEFFECT": return _parse_music_effect(special_name)
-	return osts[type].get(special_name)
+	match type:
+		"NONE": return NONE
+		"MUSEFFECT": return _parse_music_effect( special_name)
+		_: return osts[ type ].get( special_name )
 
 func override_automatic_assignment(restore_when_leaving_room) -> void:
 	ignore_cell_groups_flag = true
@@ -169,25 +218,38 @@ func restore_automatic_assignment() -> void:
 	ignore_cell_groups_flag = false
 
 func update_ignore(_new_room: String) -> void:
-	if not ignore_cell_groups_flag or not allow_auto_swap:
-		return
-	
+	if not ignore_cell_groups_flag or not allow_auto_swap: return
 	ignore_cell_groups_flag = false
 #endregion
 
-#region Pause Audio
+#region Mute Audio
 func try_mute_volume(requester: String) -> bool:
-	if list_of_pausers.has(requester):
-		return false
+	if list_of_pausers.has( requester ): return false
 	
-	list_of_pausers.append(requester)
-	volume_db = -80
+	list_of_pausers.append( requester )
+	set_volume( -80 )
 	return true
 
 func try_unmute_volume(requester: String) -> bool:
-	if not list_of_pausers.has(requester): return false
-	list_of_pausers.erase(requester)
+	if not list_of_pausers.has( requester ): return false
+	list_of_pausers.erase( requester )
 	
-	if list_of_pausers.size() <= 0: volume_db = music_volume
+	if list_of_pausers.size() <= 0: _propagate_volume_change()
 	return true
+
+func muted() -> bool:
+	return list_of_pausers.size() > 0
+#endregion
+
+#region Volume
+
+func set_volume(db: float) -> void:
+	music_volume = db
+	if muted(): return
+	_propagate_volume_change()
+
+# Resets the music tracks volumes to their default
+func _propagate_volume_change() -> void:
+	volume_db = music_volume
+
 #endregion
