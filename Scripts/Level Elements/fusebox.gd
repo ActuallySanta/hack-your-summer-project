@@ -26,7 +26,7 @@ func try_insert_fuse() -> void:
 	if SaveManager.is_item_id_collected(SaveManager.ITEM_FUSE) \
 	and !SaveManager.is_station_powered():
 		GlobalSignals.RestoreStationPower.emit()
-		MusicManager.switch_to( MusicManager.get_room_track() )
+		MusicManager.set_background_track_from_room_instance()
 		switch_to_powered_sprite()
 	else:
 		LogBookManager.collect_event_log("power", "Electrical Failure")
