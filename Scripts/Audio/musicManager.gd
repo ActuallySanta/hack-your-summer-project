@@ -1,24 +1,17 @@
-extends AudioStreamPlayer2D
+extends AudioStreamPlayer
 
-class Song:
-	var volume : float
-	var position : float
-	var stream : AudioStream
-	
-	func _init(player: AudioStreamPlayer2D) -> void:
-		volume = player.volume_db
-		position = player.get_playback_position()
-		stream = player.stream
-	
-	func play_at(player: AudioStreamPlayer2D) -> void:
-		player.volume_db = volume
-		player.stream = stream
-		player.play( position )
-	
-	static func copy_from_to(start: AudioStreamPlayer2D, reciver: AudioStreamPlayer2D) -> void:
-		reciver.volume_db = start.volume_db
-		reciver.stream = start.stream
-		reciver.play( start.get_playback_position() )
+## Plays the background music on two players: this node and its [code]Fadeout[/code]
+## child. Whichever one holds the current song fades it in, the other fades out the
+## song before it, and switching songs swaps which player is which.
+##
+## A song never moves from one player to the other while it plays. Restarting it on
+## the other player can't pick up exactly where it left off, and the few milliseconds
+## of gap are heard as a click.
+##
+## Muting is a switch on the [code]Background Music[/code] bus both players play
+## through, and nothing else: the songs keep playing and fading underneath, so
+## unmuting brings back exactly what would be playing by then. The [code]Stinger[/code]
+## player is on the [code]Music[/code] bus, so muting doesn't silence it.
 
 const DEBUG = preload("res://Sounds/DebugAndTemp/ChargeFire.wav")
 
@@ -78,11 +71,18 @@ const osts := {
 }
 
 const FADE_SPEED_SECONDS := 80
+const SILENT_DB := -80.0
+const BACKGROUND_BUS := &"Background Music"
 
-# The "goal" volume for the music; assuming no effects / muting are involved
 static var music_volume : float
+static var do_debug : bool = true
 
-@onready var fadeout := $Fadeout
+@onready var fadeout : AudioStreamPlayer = $Fadeout
+@onready var _current : AudioStreamPlayer = self
+@onready var _stinger : AudioStingerPlayer = $Stinger
+
+## The Amplify effect on [constant BACKGROUND_BUS] that muting turns down.
+var _mute_effect : AudioEffectAmplify
 
 var default := DEBUG
 var list_of_pausers : Array[ String ]
@@ -93,55 +93,55 @@ var allow_auto_swap : bool
 func _ready() -> void:
 	MetSys.room_changed.connect(update_ignore)
 	music_volume = volume_db
+	fadeout.volume_db = SILENT_DB
+	_mute_effect = _find_mute_effect()
 	await get_tree().process_frame
 	set_background_track_from_room_instance()
+	_stinger.volume_db = music_volume
 
 func _process(delta: float) -> void:
-	if volume_db == music_volume: return
-	print("Main: ", volume_db, " db")
-	var sum = volume_db + delta * FADE_SPEED_SECONDS
-	if sum > music_volume:
-		volume_db = music_volume
-		return
-	volume_db = sum
+	var step := delta * FADE_SPEED_SECONDS
+	_fade( _current, music_volume, step )
+	_fade( _other(), SILENT_DB, step )
+	
+	if (Input.is_action_just_pressed("Alt Toggle")):
+		_stinger.play_stinger( PICKUP )
 
-#region FadeoutHelpers
+#region Fading
 
-# Plays the current song at the fadeout
-func _move_curr_to_fadeout() -> void:
-	Song.copy_from_to( self, fadeout )
+func _fade(player: AudioStreamPlayer, to_db: float, step: float) -> void:
+	if player.volume_db == to_db: return
+	player.volume_db = move_toward( player.volume_db, to_db, step )
 
-# Swaps all the needed values to make it so the music 
-func _swap_with_fadeout() -> void:
-	var fadeout_track = Song.new( fadeout )
-	Song.copy_from_to( self, fadeout )
-	fadeout_track.play_at( self )
+## The player that isn't [member _current]: the one fading out the previous song.
+func _other() -> AudioStreamPlayer:
+	return fadeout if _current == self else self
 
 #endregion
 
 #region Playing Audio
-## Switches the background track
-func play_background_track(track: AudioStream, force_swap: bool = false) -> void:
-	# If track and fadeout track are the same, swap the two
-	# If they aren't move the current track to the fadeout
-	# - Yes, this does mean rapidly switching between 3 tracks
-	#   overrides the 1st, I don't have a solution for that; but it
-	#   can also be worked around, so why bother?
+## Switches the background track. The old song fades out while the new one fades in,
+## or starts at full volume if [param sudden] is set.
+func play_background_track(track: AudioStream, sudden: bool = false) -> void:
+	
 	if track == null: return
-	if stream == track and playing: return
-	
-	if force_swap or not playing:
-		stream = track
-		play()
+	if _current.stream == track and _current.playing: return
+
+	var other := _other()
+	if other.stream == track and other.playing:
+		_current = other
+		if sudden: _current.volume_db = music_volume
 		return
-	
-	if playing and track == fadeout.stream:
-		_swap_with_fadeout()
-	else:
-		_move_curr_to_fadeout()
-		stream = track
-		volume_db = -80.0
-		play()
+
+	if _current.playing: _current = other
+
+	_current.volume_db = music_volume if sudden else SILENT_DB
+	_current.stream = track
+	_current.play()
+
+func stop_background_track() -> void:
+	stop()
+	fadeout.stop()
 
 func get_current_room_instance_groups() -> PackedInt32Array:
 	if MetSys.current_room == null: return []
@@ -149,33 +149,35 @@ func get_current_room_instance_groups() -> PackedInt32Array:
 	var current_cells := MetSys.current_room.cells
 	if current_cells.is_empty(): return []
 	
-	var groups := MetSys.get_cell_groups(current_cells[0])
-	return PackedInt32Array([]) if groups.is_empty() else groups 
+	var groups := MetSys.get_cell_groups( current_cells[ 0 ] )
+	return PackedInt32Array( [] ) if groups.is_empty() else groups 
 
 ## DO NOT USE OUTSIDE OF DEBUG; takes a string and attempts to play it, overwriting the
 ## current song in use. Super slow and ineffiecient
 func _DEBUG_set_background_track_ost_name(ost_name: String) -> void:
 	var track : AudioStream
+	
 	for dict in osts:
 		track = dict.get( ost_name )
 		if not track == null:
 			play_background_track( track )
 			return
+	
 	printerr("No track in game with name: ", ost_name)
 	play_background_track( DEBUG )
 
-func set_background_track_from_name(type: String, ost_name: String) -> void:
+func set_background_track_from_name(type: String, ost_name: String, sudden: bool = false) -> void:
 	if type == "NONE":
-		play_background_track( NONE )
+		play_background_track( NONE, sudden )
 		return
-	
+
 	var dictionary = osts[ type ]
 	if dictionary == null: return
-	
+
 	var track = dictionary[ ost_name ]
 	if track == null: return
-	
-	play_background_track( track )
+
+	play_background_track( track, sudden )
 
 ## Takes a MetSys cell groups and determines what song should play
 func set_background_track(location: PackedInt32Array) -> void:
@@ -184,31 +186,28 @@ func set_background_track(location: PackedInt32Array) -> void:
 
 ## Determines the music to play VIA the current active MetSys RoomInstance.
 ## Only works on rooms that have uniform groupings between cells.
-func set_background_track_from_room_instance() -> void:
+func set_background_track_from_room_instance(sudden: bool = false) -> void:
 	if ignore_cell_groups_flag: return
-	
+
 	var groups := MSGroups.get_current_room_groups()
 	if groups.is_empty(): return
-	
+
 	var track = _get_current_cell_group_music( groups )
-	play_background_track( track )
+	play_background_track( track, sudden )
 
 func _get_current_cell_group_music(groups: PackedInt32Array) -> AudioStream:
-	if ignore_cell_groups_flag:
-		return NONE
-		
+	if ignore_cell_groups_flag: return NONE
+	
 	var best_guess: AudioStream
 	for group in groups:
-		var group_name = MetSys.get_group_name(group)
+		var group_name = MetSys.get_group_name( group )
 		var type = MSGroups.parse_special( group_name )
 		if type.is_empty(): continue
-		# "_NONE" has no second half, so this has to come before type[1] is read.
 		if type.size() < 2 or type[ 0 ] == "NONE": return NONE
 		return _parse_special_room(type[ 0 ], type[ 1 ])
 	
 	best_guess = location_ost.get(MSGroups.get_region_from_groups( groups ))
-	if best_guess == null:
-		printerr("Music Manager (_get_current_cell_group_music) cannot find an ost for this zone, there is probably no entry in the regions dictionary.")
+	if best_guess == null: printerr("Music Manager (_get_current_cell_group_music) cannot find an ost for this zone, there is probably no entry in the regions dictionary.")
 	
 	return best_guess
 
@@ -223,7 +222,7 @@ func _parse_special_room(type: String, special_name: String) -> AudioStream:
 		"MUSEFFECT": return _parse_music_effect( special_name)
 		_: return osts[ type ].get( special_name )
 
-func override_automatic_assignment(restore_when_leaving_room) -> void:
+func override_automatic_assignment(restore_when_leaving_room: bool) -> void:
 	ignore_cell_groups_flag = true
 	allow_auto_swap = restore_when_leaving_room
 	
@@ -238,31 +237,47 @@ func update_ignore(_new_room: String) -> void:
 #region Mute Audio
 func try_mute_volume(requester: String) -> bool:
 	if list_of_pausers.has( requester ): return false
-	
+
 	list_of_pausers.append( requester )
-	set_volume( -80 )
+	_apply_mute()
 	return true
 
 func try_unmute_volume(requester: String) -> bool:
 	if not list_of_pausers.has( requester ): return false
 	list_of_pausers.erase( requester )
-	
-	if list_of_pausers.size() <= 0: _propagate_volume_change()
+	_apply_mute()
 	return true
 
 func muted() -> bool:
 	return list_of_pausers.size() > 0
+
+func _apply_mute() -> void:
+	if _mute_effect == null: return
+	_mute_effect.volume_db = SILENT_DB if muted() else 0.0
+
+func _find_mute_effect() -> AudioEffectAmplify:
+	var bg_bus := AudioServer.get_bus_index( BACKGROUND_BUS )
+	for i in AudioServer.get_bus_effect_count( bg_bus ):
+		var effect := AudioServer.get_bus_effect( bg_bus, i )
+		if effect is AudioEffectAmplify: return effect
+	return null
 #endregion
 
 #region Volume
 
 func set_volume(db: float) -> void:
 	music_volume = db
-	if muted(): return
+	_stinger.volume_db = db
 	_propagate_volume_change()
 
-# Resets the music tracks volumes to their default
+# Puts the current song at the music volume, and keeps one fading out from being louder
 func _propagate_volume_change() -> void:
-	volume_db = music_volume
+	_current.volume_db = music_volume
+	var other := _other()
+	other.volume_db = minf( other.volume_db, music_volume )
 
 #endregion
+
+func _debug_print(...args: Array) -> void:
+	if not do_debug: return
+	print(args)
