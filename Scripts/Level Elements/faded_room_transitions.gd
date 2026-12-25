@@ -58,6 +58,7 @@ func _on_room_changed(target_room: String) -> void:
 	_suspend_player(false)
 	_transitioning = false
 	GlobalSignals.room_transition_complete.emit()
+	MusicManager.try_resume_music("new sector")
 
 ## Gives up on a transition that has not swapped its room in yet, because a game is being
 ## loaded over the top of it. A dead player's body can still be carried across a boundary

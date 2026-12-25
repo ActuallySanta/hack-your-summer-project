@@ -34,6 +34,6 @@ func attach_collider(trigger: Area2D) -> void:
 	_one_use_trigger = trigger
 
 func area_collision(_body: Node2D) -> void:
-	MusicManager.set_background_track_from_name("NONE", "")
+	MusicManager.fade_out()
 	_one_use_trigger.queue_free()
 	_clear_item( "mute_trigger" )

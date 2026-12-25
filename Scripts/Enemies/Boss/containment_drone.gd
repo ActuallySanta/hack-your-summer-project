@@ -230,7 +230,7 @@ func _ready() -> void:
 		big_gun.stop_point = big_gun_end_pos
 	
 	MusicManager.override_automatic_assignment( true )
-	MusicManager.set_background_track_from_name("BOSS", "Ambiance")
+	MusicManager.fade_to( MusicManager.BOSS_AMBIANCE )
 	
 	health_component.on_destroy_event.connect(flash_and_spawn_gun)
 	health_component.on_death_event.connect(on_death)
@@ -253,10 +253,9 @@ func on_death() -> void:
 	navigator.sudden_stop()
 	is_dead = true
 	exploder.start_explosions()
-	# The fight is over, so end the boss theme rather than mute it: unmuting would
-	# bring it back. The override from _ready keeps the room's song from starting
-	# until the player leaves.
-	MusicManager.stop_background_track()
+	# The fight is over, so the boss theme cuts out. The override from _ready keeps the
+	# room's song from starting until the player leaves.
+	MusicManager.stop()
 	motor.stop()
 	motor.volume_db = -80
 	vocalizer.stop()
@@ -303,7 +302,7 @@ func leave_intro_cutscene() -> void:
 	CameraEffects.shake(17, 1.4, CameraEffects.Axis.BOTH, CameraEffects.Ease.EASE_IN_OUT)
 	MessageDisplay.add_log_pop_up("Containment Drone")
 	await prefightNodes.audioStream.finished
-	MusicManager.set_background_track_from_name("BOSS", "Containment Drone", true)
+	MusicManager.switch_to( MusicManager.CONTAINMENT_DRONE )
 #endregion
 
 func remove_visuals() -> void:

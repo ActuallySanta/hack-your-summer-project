@@ -1,17 +1,22 @@
-extends AudioStreamPlayer
+extends Node
 
-## Plays the background music on two players: this node and its [code]Fadeout[/code]
-## child. Whichever one holds the current song fades it in, the other fades out the
-## song before it, and switching songs swaps which player is which.
+## Decides which song the background music should be on, and has the [MusicFader]
+## child ([code]Fader[/code]) take it there, either straight away with
+## [method switch_to] or with a fade, [method fade_to]. How a fade sounds is a
+## [MusicFade] resource, and carrying one out is all [MusicFader]'s, so nothing here
+## touches a player's volume.
 ##
-## A song never moves from one player to the other while it plays. Restarting it on
-## the other player can't pick up exactly where it left off, and the few milliseconds
-## of gap are heard as a click.
-##
-## Muting is a switch on the [code]Background Music[/code] bus both players play
-## through, and nothing else: the songs keep playing and fading underneath, so
-## unmuting brings back exactly what would be playing by then. The [code]Stinger[/code]
-## player is on the [code]Music[/code] bus, so muting doesn't silence it.
+## Where the music changes:[br]
+## - The player asks every physics frame for the song of the map cell they stand in
+##   ([method set_background_track]). Walking into another room or music area fades
+##   to its song with [member default_fade].[br]
+## - A load or respawn cuts straight to the song where the player appears, since the
+##   screen is black anyway.[br]
+## - Anything else (a boss, the fusebox) calls [method switch_to], [method fade_to],
+##   [method fade_out] or [method stop] with one of the song constants below. A boss
+##   holds the rooms' songs off with [method override_automatic_assignment].[br]
+## - A stinger pauses the music with [method try_pause_music] and carries it on with
+##   [method try_resume_music].
 
 const DEBUG = preload("res://Sounds/DebugAndTemp/ChargeFire.wav")
 
@@ -35,6 +40,8 @@ const MAP = preload("res://Sounds/Music/Uncertainty.ogg")
 const SAVE = preload("res://Sounds/Music/Uncertainty.ogg")
 const PICKUP = preload("res://Sounds/Music/OST/0 Item collected.ogg")
 
+## Stands for silence. Switching or fading to it stops the music or fades it out, and a
+## cell group or [method get_track] that names NONE gives it.
 const NONE = preload("res://Sounds/Music/issue.wav")
 
 const ui_ost := {
@@ -70,19 +77,18 @@ const osts := {
 	"SPECIAL": special_ost,
 }
 
-const FADE_SPEED_SECONDS := 80
-const SILENT_DB := -80.0
-const BACKGROUND_BUS := &"Background Music"
+## How the music fades when nothing says otherwise: walking into another room or music
+## area, and any [method fade_to] or [method fade_out] called without a fade. Left empty,
+## those cut instead.
+@export var default_fade : MusicFade
 
+## How loud the music plays, background songs and stingers alike. Starts at the Fader's
+## Volume Db; [method set_volume] changes it.
 static var music_volume : float
 static var do_debug : bool = true
 
-@onready var fadeout : AudioStreamPlayer = $Fadeout
-@onready var _current : AudioStreamPlayer = self
+@onready var fader : MusicFader = $Fader
 @onready var _stinger : AudioStingerPlayer = $Stinger
-
-## The Amplify effect on [constant BACKGROUND_BUS] that muting turns down.
-var _mute_effect : AudioEffectAmplify
 
 var default := DEBUG
 var list_of_pausers : Array[ String ]
@@ -92,112 +98,73 @@ var allow_auto_swap : bool
 
 func _ready() -> void:
 	MetSys.room_changed.connect(update_ignore)
-	music_volume = volume_db
-	fadeout.volume_db = SILENT_DB
-	_mute_effect = _find_mute_effect()
-	await get_tree().process_frame
-	set_background_track_from_room_instance()
+	GlobalSignals.player_spawned.connect(_on_player_spawned)
+	music_volume = fader.volume_db
 	_stinger.volume_db = music_volume
 
-func _process(delta: float) -> void:
-	var step := delta * FADE_SPEED_SECONDS
-	_fade( _current, music_volume, step )
-	_fade( _other(), SILENT_DB, step )
-	
+func _process(_delta: float) -> void:
 	if (Input.is_action_just_pressed("Alt Toggle")):
 		_stinger.play_stinger( PICKUP )
 
-#region Fading
+#region Changing the music
+## Cuts straight to [param track] at full volume and stops everything else now. A song
+## that can still be heard keeps its place; any other starts from the top. [constant NONE]
+## stops the music; null (a song that wasn't found) changes nothing.
+func switch_to(track: AudioStream) -> void:
+	if track == null: return
+	fader.switch_to( _silence_as_null( track ) )
 
-func _fade(player: AudioStreamPlayer, to_db: float, step: float) -> void:
-	if player.volume_db == to_db: return
-	player.volume_db = move_toward( player.volume_db, to_db, step )
+## Fades to [param track] the way [param fade] says, or the way [member default_fade]
+## does if no fade is given. [constant NONE] fades the music out; null (a song that
+## wasn't found) changes nothing.
+func fade_to(track: AudioStream, fade: MusicFade = null) -> void:
+	if track == null: return
+	fader.fade_to( _silence_as_null( track ), fade if fade else default_fade )
 
-## The player that isn't [member _current]: the one fading out the previous song.
-func _other() -> AudioStreamPlayer:
-	return fadeout if _current == self else self
+## Fades the music out to silence, the way [param fade] or [member default_fade] says.
+func fade_out(fade: MusicFade = null) -> void:
+	fader.fade_to( null, fade if fade else default_fade )
 
+## Stops the music now, without a fade. Godot still smooths the cut over about 10 ms, so
+## it doesn't click. The player's per-frame check starts the room's song again on the
+## next frame, unless [method override_automatic_assignment] is holding it off, as in
+## boss fights.
+func stop() -> void:
+	fader.switch_to( null )
+
+func _silence_as_null(track: AudioStream) -> AudioStream:
+	return null if track == NONE else track
+
+## A load or respawn opens on a black screen, so the music cuts straight to the song
+## where the player appears instead of fading to it. A boss that took the music over
+## while its room loaded gets its song at full volume the same way.
+func _on_player_spawned() -> void:
+	if ignore_cell_groups_flag:
+		fader.switch_to( fader.track )
+		return
+	var groups := _groups_where_player_is()
+	if groups.is_empty(): return
+	switch_to( get_track_for_groups( groups ) )
 #endregion
 
-#region Playing Audio
-## Switches the background track. The old song fades out while the new one fades in,
-## or starts at full volume if [param sudden] is set.
-func play_background_track(track: AudioStream, sudden: bool = false) -> void:
-	
-	if track == null: return
-	if _current.stream == track and _current.playing: return
+#region Which song
+## The song filed under [param ost_name] in the [param type] table of [constant osts]
+## ("LOCATION", "BOSS" and so on). A [param type] of "NONE" gives [constant NONE].
+func get_track(type: String, ost_name: String) -> AudioStream:
+	if type == "NONE": return NONE
+	var track : AudioStream = osts.get( type, {} ).get( ost_name )
+	if track == null: printerr("Music Manager (get_track) has no song called \"%s\" in \"%s\"." % [ ost_name, type ])
+	return track
 
-	var other := _other()
-	if other.stream == track and other.playing:
-		_current = other
-		if sudden: _current.volume_db = music_volume
-		return
-
-	if _current.playing: _current = other
-
-	_current.volume_db = music_volume if sudden else SILENT_DB
-	_current.stream = track
-	_current.play()
-
-func stop_background_track() -> void:
-	stop()
-	fadeout.stop()
-
-func get_current_room_instance_groups() -> PackedInt32Array:
-	if MetSys.current_room == null: return []
-	
-	var current_cells := MetSys.current_room.cells
-	if current_cells.is_empty(): return []
-	
-	var groups := MetSys.get_cell_groups( current_cells[ 0 ] )
-	return PackedInt32Array( [] ) if groups.is_empty() else groups 
-
-## DO NOT USE OUTSIDE OF DEBUG; takes a string and attempts to play it, overwriting the
-## current song in use. Super slow and ineffiecient
-func _DEBUG_set_background_track_ost_name(ost_name: String) -> void:
-	var track : AudioStream
-	
-	for dict in osts:
-		track = dict.get( ost_name )
-		if not track == null:
-			play_background_track( track )
-			return
-	
-	printerr("No track in game with name: ", ost_name)
-	play_background_track( DEBUG )
-
-func set_background_track_from_name(type: String, ost_name: String, sudden: bool = false) -> void:
-	if type == "NONE":
-		play_background_track( NONE, sudden )
-		return
-
-	var dictionary = osts[ type ]
-	if dictionary == null: return
-
-	var track = dictionary[ ost_name ]
-	if track == null: return
-
-	play_background_track( track, sudden )
-
-## Takes a MetSys cell groups and determines what song should play
-func set_background_track(location: PackedInt32Array) -> void:
-	if ignore_cell_groups_flag: return
-	play_background_track( _get_current_cell_group_music( location ) )
-
-## Determines the music to play VIA the current active MetSys RoomInstance.
-## Only works on rooms that have uniform groupings between cells.
-func set_background_track_from_room_instance(sudden: bool = false) -> void:
-	if ignore_cell_groups_flag: return
-
+## The song for the current room, read off its first map cell. Only right for rooms whose
+## cells all have the same music.
+func get_room_track() -> AudioStream:
 	var groups := MSGroups.get_current_room_groups()
-	if groups.is_empty(): return
+	if groups.is_empty(): return null
+	return get_track_for_groups( groups )
 
-	var track = _get_current_cell_group_music( groups )
-	play_background_track( track, sudden )
-
-func _get_current_cell_group_music(groups: PackedInt32Array) -> AudioStream:
-	if ignore_cell_groups_flag: return NONE
-	
+## The song for a map cell in the MetSys cell groups [param groups].
+func get_track_for_groups(groups: PackedInt32Array) -> AudioStream:
 	var best_guess: AudioStream
 	for group in groups:
 		var group_name = MetSys.get_group_name( group )
@@ -205,11 +172,30 @@ func _get_current_cell_group_music(groups: PackedInt32Array) -> AudioStream:
 		if type.is_empty(): continue
 		if type.size() < 2 or type[ 0 ] == "NONE": return NONE
 		return _parse_special_room(type[ 0 ], type[ 1 ])
-	
+
 	best_guess = location_ost.get(MSGroups.get_region_from_groups( groups ))
-	if best_guess == null: printerr("Music Manager (_get_current_cell_group_music) cannot find an ost for this zone, there is probably no entry in the regions dictionary.")
-	
+	if best_guess == null: printerr("Music Manager (get_track_for_groups) cannot find an ost for this zone, there is probably no entry in the regions dictionary.")
+
 	return best_guess
+
+func get_current_room_instance_groups() -> PackedInt32Array:
+	if MetSys.current_room == null: return []
+
+	var current_cells := MetSys.current_room.cells
+	if current_cells.is_empty(): return []
+
+	var groups := MetSys.get_cell_groups( current_cells[ 0 ] )
+	return PackedInt32Array( [] ) if groups.is_empty() else groups
+
+## The cell groups where the player is standing, worked out from their position the way
+## MetSys does. MetSys's own idea of the player's cell only catches up at the end of the
+## next physics frame, so straight after a respawn it's still the cell they died in.
+func _groups_where_player_is() -> PackedInt32Array:
+	var room := MetSys.get_current_room_instance()
+	var player : Node2D = PlayerManager.player
+	if room == null or player == null: return PackedInt32Array()
+	var cell := Vector2i( ( player.position / MetSys.settings.in_game_cell_size ).floor() ) + room.min_cell
+	return MetSys.get_cell_groups( Vector3i( cell.x, cell.y, MetSys.current_layer ) )
 
 func _parse_music_effect(condition: String) -> AudioStream:
 	match condition:
@@ -222,10 +208,31 @@ func _parse_special_room(type: String, special_name: String) -> AudioStream:
 		"MUSEFFECT": return _parse_music_effect( special_name)
 		_: return osts[ type ].get( special_name )
 
+## DO NOT USE OUTSIDE OF DEBUG; takes a string and attempts to play it, overwriting the
+## current song in use. Super slow and ineffiecient
+func _DEBUG_set_background_track_ost_name(ost_name: String) -> void:
+	for table in osts.values():
+		var track : AudioStream = table.get( ost_name )
+		if not track == null:
+			switch_to( track )
+			return
+
+	printerr("No track in game with name: ", ost_name)
+	switch_to( DEBUG )
+#endregion
+
+#region Automatic assignment
+## Fades to the song for the map cell in the cell groups [param groups], with
+## [member default_fade]. The player calls this every physics frame, so the music
+## follows them around the map; asking for the song already on does nothing.
+func set_background_track(groups: PackedInt32Array) -> void:
+	if ignore_cell_groups_flag: return
+	fade_to( get_track_for_groups( groups ) )
+
 func override_automatic_assignment(restore_when_leaving_room: bool) -> void:
 	ignore_cell_groups_flag = true
 	allow_auto_swap = restore_when_leaving_room
-	
+
 func restore_automatic_assignment() -> void:
 	ignore_cell_groups_flag = false
 
@@ -234,33 +241,25 @@ func update_ignore(_new_room: String) -> void:
 	ignore_cell_groups_flag = false
 #endregion
 
-#region Mute Audio
-func try_mute_volume(requester: String) -> bool:
+#region Pausing
+## Pauses the background music, songs and fades alike, until every requester has
+## resumed it. Each requester counts once, and resumes with the same name.
+func try_pause_music(requester: String) -> bool:
 	if list_of_pausers.has( requester ): return false
 
 	list_of_pausers.append( requester )
-	_apply_mute()
+	fader.pause()
 	return true
 
-func try_unmute_volume(requester: String) -> bool:
+func try_resume_music(requester: String) -> bool:
 	if not list_of_pausers.has( requester ): return false
 	list_of_pausers.erase( requester )
-	_apply_mute()
+
+	if list_of_pausers.is_empty(): fader.resume()
 	return true
 
-func muted() -> bool:
-	return list_of_pausers.size() > 0
-
-func _apply_mute() -> void:
-	if _mute_effect == null: return
-	_mute_effect.volume_db = SILENT_DB if muted() else 0.0
-
-func _find_mute_effect() -> AudioEffectAmplify:
-	var bg_bus := AudioServer.get_bus_index( BACKGROUND_BUS )
-	for i in AudioServer.get_bus_effect_count( bg_bus ):
-		var effect := AudioServer.get_bus_effect( bg_bus, i )
-		if effect is AudioEffectAmplify: return effect
-	return null
+func is_music_paused() -> bool:
+	return not list_of_pausers.is_empty()
 #endregion
 
 #region Volume
@@ -268,13 +267,7 @@ func _find_mute_effect() -> AudioEffectAmplify:
 func set_volume(db: float) -> void:
 	music_volume = db
 	_stinger.volume_db = db
-	_propagate_volume_change()
-
-# Puts the current song at the music volume, and keeps one fading out from being louder
-func _propagate_volume_change() -> void:
-	_current.volume_db = music_volume
-	var other := _other()
-	other.volume_db = minf( other.volume_db, music_volume )
+	fader.volume_db = db
 
 #endregion
 

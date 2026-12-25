@@ -2,15 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cpojq3rbx4ttd" path="res://Scripts/Audio/musicManager.gd" id="1_4ggqb"]
 [ext_resource type="Script" uid="uid://dy1fudun2tph" path="res://Scenes/Persistant/music_manager_stinger.gd" id="2_b6gc3"]
+[ext_resource type="Script" uid="uid://cn3ep6n2dxqi2" path="res://Scripts/Audio/music_fader.gd" id="3_fader"]
+[ext_resource type="Resource" path="res://Sounds/Music/Fades/crossfade.tres" id="4_fade"]
 
-[node name="MusicManager" type="AudioStreamPlayer" unique_id=1474149195]
-volume_db = -15.248
-bus = &"Background Music"
+[node name="MusicManager" type="Node" unique_id=1474149195]
 script = ExtResource("1_4ggqb")
+default_fade = ExtResource("4_fade")
 
-[node name="Fadeout" type="AudioStreamPlayer" parent="." unique_id=1798839704]
-volume_db = -80.0
-bus = &"Background Music"
+[node name="Fader" type="Node" parent="." unique_id=1286730151]
+script = ExtResource("3_fader")
+volume_db = -15.248
 
 [node name="Stinger" type="AudioStreamPlayer" parent="." unique_id=1911800124]
 bus = &"Music"

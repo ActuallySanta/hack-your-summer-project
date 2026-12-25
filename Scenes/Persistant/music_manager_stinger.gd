@@ -9,14 +9,14 @@ func play_stinger(track: AudioStream) -> void:
 		printerr("WARNING: more than one stinger is trying to be played at once")
 		return
 	
-	MusicManager.try_mute_volume("stinger")
+	MusicManager.try_pause_music("stinger")
 	
 	stream = track
 	play()
 	
 	await finished
 	
-	MusicManager.try_unmute_volume("stinger")
+	MusicManager.try_resume_music("stinger")
 	audio_finished_playing.emit()
 
 ## @deprecated
