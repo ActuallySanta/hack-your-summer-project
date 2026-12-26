@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cabbkbenapefo"]
+
+[ext_resource type="Script" uid="uid://dee2vbfj1vn7v" path="res://Scenes/Enemies/boom_flash.gd" id="1_2tkxb"]
+
+[sub_resource type="Gradient" id="Gradient_thrjk"]
+offsets = PackedFloat32Array(0, 0.28583196, 0.5032949, 0.7240527)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.494824, 1, 1, 1, 0.08930257, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1cmxp"]
+gradient = SubResource("Gradient_thrjk")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="MinorFlash" type="TextureRect" unique_id=836496448]
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+scale = Vector2(2, 2)
+pivot_offset = Vector2(64, 64)
+texture = SubResource("GradientTexture2D_1cmxp")
+script = ExtResource("1_2tkxb")

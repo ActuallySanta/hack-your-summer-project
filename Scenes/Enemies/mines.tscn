@@ -6,10 +6,10 @@
 [ext_resource type="AudioStream" uid="uid://bvpxcl1tb44gm" path="res://Sounds/Entities/Enemies/Machines/Miner/Mine_Flash.wav" id="4_n14v1"]
 
 [sub_resource type="Gradient" id="Gradient_thrjk"]
-offsets = PackedFloat32Array(0, 0.30020705, 0.72670805, 1)
+offsets = PackedFloat32Array(0, 0.30020702, 0.72670805, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.494824, 1, 1, 1, 0.08930257, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_bpmhk"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n14v1"]
 gradient = SubResource("Gradient_thrjk")
 fill = 1
 
@@ -109,30 +109,30 @@ angular_damp = 5.715
 
 [node name="Visuals" type="Node2D" parent="RigidBody2D" unique_id=1873405529]
 
-[node name="Flash" type="Node2D" parent="RigidBody2D/Visuals" unique_id=32652606]
+[node name="Flash" type="Node2D" parent="RigidBody2D/Visuals" unique_id=1282675783]
 position = Vector2(1.5, 0)
 
-[node name="TextureRect" type="TextureRect" parent="RigidBody2D/Visuals/Flash" unique_id=1305258062]
+[node name="TextureRect" type="TextureRect" parent="RigidBody2D/Visuals/Flash" unique_id=836496448]
 offset_right = 64.0
 offset_bottom = 64.0
-texture = SubResource("GradientTexture2D_bpmhk")
+texture = SubResource("GradientTexture2D_n14v1")
 
-[node name="TextureRect2" type="TextureRect" parent="RigidBody2D/Visuals/Flash" unique_id=1559323882]
+[node name="TextureRect2" type="TextureRect" parent="RigidBody2D/Visuals/Flash" unique_id=1769963494]
 offset_left = -64.0
 offset_bottom = 64.0
-texture = SubResource("GradientTexture2D_bpmhk")
+texture = SubResource("GradientTexture2D_n14v1")
 flip_h = true
 
-[node name="TextureRect3" type="TextureRect" parent="RigidBody2D/Visuals/Flash" unique_id=117638250]
+[node name="TextureRect3" type="TextureRect" parent="RigidBody2D/Visuals/Flash" unique_id=2103912891]
 offset_top = -64.0
 offset_right = 64.0
-texture = SubResource("GradientTexture2D_bpmhk")
+texture = SubResource("GradientTexture2D_n14v1")
 flip_v = true
 
-[node name="TextureRect4" type="TextureRect" parent="RigidBody2D/Visuals/Flash" unique_id=2037299463]
+[node name="TextureRect4" type="TextureRect" parent="RigidBody2D/Visuals/Flash" unique_id=1299527340]
 offset_left = -64.0
 offset_top = -64.0
-texture = SubResource("GradientTexture2D_bpmhk")
+texture = SubResource("GradientTexture2D_n14v1")
 flip_h = true
 flip_v = true
 

@@ -20,8 +20,7 @@ func _ready() -> void:
 	manin_flash.modulate.a = 0
 
 func _process(delta: float) -> void:
-	if boomed:
-		return
+	if boomed: return
 	visuals.global_rotation = 0
 	if _timer < 0: return
 	if _timer >= explosion_time:
