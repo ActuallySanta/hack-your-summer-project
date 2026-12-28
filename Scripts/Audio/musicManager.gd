@@ -83,6 +83,10 @@ func _process(_delta: float) -> void:
 		_stinger.play_stinger( PICKUP )
 
 #region Playing Audio
+## Pauses the background track and plays a stinger instead
+func play_stinger(sfx: AudioStream) -> void:
+	_stinger.play_stinger( sfx )
+
 ## Switches the background track. While the music is paused the new song waits, and
 ## starts from the top once the music resumes.
 func play_background_track(track: AudioStream) -> void:

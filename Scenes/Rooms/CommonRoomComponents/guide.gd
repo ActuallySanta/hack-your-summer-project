@@ -9,7 +9,6 @@ func _ready() -> void:
 	death.visible = false
 
 func enable() -> void:
-	print("enabling...")
 	default.visible = true
 	death.visible = false
 

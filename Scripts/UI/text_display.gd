@@ -414,16 +414,20 @@ func erase_bullet_list(bullet_list_data: TextBulletSelections) -> void:
 
 # Placing is when you are treating the textDisplay like it is a text box, one char left to right, top to bottom
 #region Placing output
-func place_char(char_id: String) -> void:
+func flush_to_end() -> void:
+	while place_char(" ", true): pass
+
+func place_char(char_id: String, hide_warning: bool = false) -> bool:
 	if cursor_pos.y == max_height:
-		printerr("WARNING (text_display@place_char): Max hight reached")
-		return
+		if not hide_warning: printerr("WARNING (text_display@place_char): Max hight reached")
+		return false
 	
 	_place_char_at_position(char_id, cursor_highlighted, cursor_pos + tile_map_pos_offset)
 	cursor_pos.x += 1
 	# Go to next line
 	if (cursor_at_title() and cursor_pos.x == max_width_title) or cursor_pos.x == max_width:
 		go_to_next_line()
+	return true
 
 func place_string(string: String, replace_highlight: bool = false, highlight_word: bool = false) -> void:
 	var old_highlight : bool = cursor_highlighted

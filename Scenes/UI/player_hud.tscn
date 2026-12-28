@@ -8,7 +8,9 @@
 [ext_resource type="TileSet" uid="uid://buxceg5xwah17" path="res://Tileset/HUD.tres" id="3_odvir"]
 [ext_resource type="Script" uid="uid://dpm1m1a7ewttn" path="res://Scripts/LevelTileMap.gd" id="4_out4y"]
 [ext_resource type="PackedScene" uid="uid://c72ewsb5wge47" path="res://Scenes/UI/text_display.tscn" id="9_out4y"]
+[ext_resource type="Script" uid="uid://iayeryu4dvbs" path="res://Scripts/UI/text_display.gd" id="10_op1xi"]
 [ext_resource type="Script" uid="uid://cglok4irgmrj7" path="res://Scripts/Animation/transition_fade.gd" id="10_tquq1"]
+[ext_resource type="Script" uid="uid://mvm8vrbygsfq" path="res://Scenes/UI/item_aquired_manager.gd" id="10_x3nwo"]
 
 [node name="Player HUD" type="Control" unique_id=890844106]
 layout_mode = 3
@@ -62,3 +64,37 @@ offset_right = 1152.0
 offset_bottom = 672.0
 color = Color(0, 0, 0, 1)
 script = ExtResource("10_tquq1")
+
+[node name="ItemControl" type="Control" parent="." unique_id=73946905 node_paths=PackedStringArray("text_portion")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_x3nwo")
+text_portion = NodePath("TextDisplay")
+fade_in_seconds = 0.1
+
+[node name="TextDisplay" type="TileMapLayer" parent="ItemControl" unique_id=1002245720]
+z_index = 2000
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAAXAAsAAAACAAQAAAARAAsAAAADAAYAAAASAAsAAAAGAAUAAAATAAsAAAAGAAUAAAAUAAsAAAADAAUAAAAVAAsAAAATAAcAAAAWAAsAAAAAAAQAAAAYAAsAAAAAAAYAAAAZAAsAAAAEAAYAAAAaAAsAAAAAAAUAAAAbAAsAAAABAAYAAAAcAAsAAAAEAAQAAAAdAAsAAAADAAQAAAAeAAsAAAAGAAcAAAAPAAsAAAAGAAIAAAAPAAkAAAAEAAIAAAASAAkAAAAGAAIAAFAUAAkAAAAGAAIAAFAWAAkAAAAGAAIAAFAaAAkAAAAGAAIAAFAcAAkAAAAGAAIAAFAeAAkAAAAGAAIAAFAgAAkAAAAEAAIAAFAgAAsAAAAGAAIAABASAA8AAAACAAAAABASABEAAAACAAIAABAUABEAAAAGAAAAABAVABEAAAAEAAAAAAAXABEAAAAEAAAAAAAZABEAAAAEAAAAAAAbABEAAAAGAAAAAAAdAA8AAAACAAAAAAAdABEAAAACAAIAAAAgABAAAAAEAAIAADAPAA0AAAAGAAIAAAAgAA0AAAAGAAIAABATABAAAAAOAAQAAAAUABAAAAAMAAYAAAAVABAAAAAIAAUAAAAWABAAAAALAAQAAAAXABAAAAAMAAQAAAATAA8AAAADAAUAAAAUAA8AAAAEAAUAAAAVAA8AAAABAAQAAAAWAA8AAAAGAAcAAAAZABAAAAAMAAQAAAAaABAAAAAPAAYAAAAbABAAAAAIAAUAAAAcABAAAAALAAYAAAAZAA8AAAAEAAQAAAAaAA8AAAACAAYAAAAbAA8AAAACAAQAAAAcAA8AAAAGAAcAAAAYABAAAAATAAcAAAAXAA8AAAATAAcAAAARAAwAAAASAAcAAAASAAwAAAASAAcAAAATAAwAAAASAAcAAAAUAAwAAAASAAcAAAAVAAwAAAASAAcAAAAWAAwAAAASAAcAAAAXAAwAAAASAAcAAAAYAAwAAAASAAcAAAAZAAwAAAASAAcAAAAaAAwAAAASAAcAAAAbAAwAAAASAAcAAAAcAAwAAAASAAcAAAAdAAwAAAASAAcAAAAeAAwAAAASAAcAAAARAA0AAAAAAAAAAAATAA0AAAAAAAAAAAAVAA0AAAAAAAAAAAAXAA0AAAAAAAAAAAAZAA0AAAAAAAAAAAAbAA0AAAAAAAAAAAAdAA0AAAAAAAAAAAAXAP7/AAAMAAMAAAAYAP7/AAAMAAMAAAAxAA0AAAAMAAMAAAAxAA4AAAAMAAMAAAAXAB0AAAAMAAMAAAAYAB0AAAAMAAMAAAD+/w0AAAAMAAMAAAD+/w4AAAAMAAMAAAAYAA8AAAATAAcAAAAPABAAAAAEAAIAAGAXAAkAAAAGAAIAAEA=")
+tile_set = ExtResource("3_odvir")
+script = ExtResource("10_op1xi")
+max_height = 1
+max_width = 14
+max_width_title = 14
+tile_map_pos_offset = Vector2i(17, 12)
+print_debug_text = false
+metadata/_custom_type_script = "uid://iayeryu4dvbs"
+
+[node name="ColorRect" type="ColorRect" parent="ItemControl" unique_id=1779914929]
+z_index = 1999
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.46666667)

@@ -18,3 +18,7 @@ event_map = Dictionary[StringName, String]({
 &"console": "res://Logs/Console-Override.txt",
 &"power": "res://Logs/Electrical-Failue.txt"
 })
+tool_map = Dictionary[StringName, String]({
+&"Stun Gun": "res://Logs/Abilities/stun-gun.txt",
+&"wrench": "res://Logs/Abilities/Wrench.txt"
+})
