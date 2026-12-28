@@ -78,14 +78,13 @@ func _ready() -> void:
 	await get_tree().process_frame
 	set_background_track_from_room_instance()
 
-func _process(_delta: float) -> void:
-	if (Input.is_action_just_pressed("Alt Toggle")):
-		_stinger.play_stinger( PICKUP )
-
 #region Playing Audio
 ## Pauses the background track and plays a stinger instead
 func play_stinger(sfx: AudioStream) -> void:
 	_stinger.play_stinger( sfx )
+
+func cancel_stinger(time: float = 0.1) -> void:
+	_stinger.cancel_stinger( time )
 
 ## Switches the background track. While the music is paused the new song waits, and
 ## starts from the top once the music resumes.

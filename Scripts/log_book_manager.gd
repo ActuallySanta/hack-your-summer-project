@@ -19,7 +19,10 @@ func _on_player_settled() -> void:
 
 	_collect_region_log( current_region )
 
-func _collect_item_log(tool: StringName) -> void:
+func collect_item_log(tool: StringName) -> void:
+	if not tool_map.has( tool ):
+		printerr("WARNING (log_book_manager collect_item_log): '", tool, "' is not in the tool map, so it gets no log entry")
+		return
 	if not SaveManager.update_logbook( tool ): 
 		_item_collected_already()
 		return
@@ -28,6 +31,13 @@ func _collect_item_log(tool: StringName) -> void:
 
 func _item_collected_already() -> void:
 	pass
+
+## Opens the pause menu on an item's entry, taking over from whatever has the world stopped. Opens
+## nothing and returns false if the player does not have that entry.
+func open_item_log(tool: StringName) -> bool:
+	if not tool_map.has( tool ) or not SaveManager.check_logbook( tool ): return false
+	ListDisplay.open_at( ABILITIES_ACCESS + "/" + tool )
+	return true
 
 func _add_item_entry(tool: StringName) -> void:
 	_add_entry(ABILITIES_ACCESS, tool, func(): ListDisplay.pause_panel.read_and_place( tool_map[ tool ] ))
@@ -62,9 +72,10 @@ func _add_entry(access: StringName, entry_name: StringName, callable: Callable) 
 func _match_list_to_save() -> void:
 	_match_group_to_save( REGIONS_ACCESS, region_map, _add_region_entry )
 	_match_group_to_save( EVENTS_ACCESS, event_map, _add_event_entry )
+	_match_group_to_save( ABILITIES_ACCESS, tool_map, _add_item_entry )
 
 ## Makes one group of the log book hold exactly what the save has of its kind, no more and no less.
-## The save keeps regions and events under the one logbook prefix, so which group an entry belongs
+## The save keeps regions, events and items under the one logbook prefix, so which group an entry belongs
 ## in is answered by whose table names it.
 func _match_group_to_save(access: String, logs: Dictionary[ StringName, String ], add_entry: Callable) -> void:
 	var root : TextListItem = ListDisplay.panel.root

@@ -50,7 +50,6 @@ amount = 64
 tile_set = ExtResource("3_8wirl")
 
 [node name="BreakAbles2" parent="." unique_id=1299506578 node_paths=PackedStringArray("extra_cover_layers") instance=ExtResource("7_1v5ve")]
-visible = false
 tile_map_data = PackedByteArray("AAArABQAAAAAAAQAAAArABMAAAAAAAQAAAArABIAAAAAAAQAAAArABoAAAAAAAQAAAArABkAAAAAAAQAAAArABgAAAAAAAQAAAA=")
 hide_while_covered = true
 extra_cover_layers = [NodePath("../Decoration")]

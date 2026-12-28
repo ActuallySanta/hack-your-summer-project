@@ -1,0 +1,3 @@
+"Finally, something heavy duty!"
+
+Doubles any and all wrench attack damage.

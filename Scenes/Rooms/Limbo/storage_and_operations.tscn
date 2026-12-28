@@ -56,6 +56,8 @@ position = Vector2(1203, 819.00006)
 type = 7
 image = ExtResource("11_wlcmy")
 custom_id = &"Wrench"
+display_name = &"Wrench"
+log_entry = &"Wrench"
 collision_shape = SubResource("CircleShape2D_wlcmy")
 
 [node name="DebugSpawnPoint" type="Marker2D" parent="." unique_id=1561380723]

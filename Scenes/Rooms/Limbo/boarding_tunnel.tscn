@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://0ked6ikwavah" path="res://Scenes/Components/limbo_exit_door.tscn" id="8_j2xof"]
 [ext_resource type="TileSet" uid="uid://c6crhgmkjugi7" path="res://Tileset/Textureless.tres" id="9_7siyw"]
 [ext_resource type="Script" uid="uid://dycn1a5rydaan" path="res://Scripts/BehaviorAdjustments/darkner.gd" id="10_qndg0"]
+[ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="11_1fylv"]
 
 [node name="BoardingTunnel" type="Node2D" unique_id=1273514519]
 
@@ -53,3 +54,10 @@ tile_set = ExtResource("9_7siyw")
 
 [node name="Darkner" type="Node" parent="." unique_id=617490785]
 script = ExtResource("10_qndg0")
+
+[node name="DeveloperNote" parent="." unique_id=272395008 instance=ExtResource("11_1fylv")]
+offset_left = 817.0
+offset_top = 195.0
+offset_right = 1032.0
+offset_bottom = 284.0
+placeholder_text = "Music should fade as player walks down hall here"

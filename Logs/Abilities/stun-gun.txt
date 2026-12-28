@@ -1,1 +1,4 @@
-The stun gun blah blah blah, blah blah. Blah blah BLAH blah~. Blah blah. Blah; blah blah.
+The stun gun fires projectiles that can temperarily stun enemies.
+
+
+Press $HIGH_ON$ [RMB] $HIGH_OFF$ or $HIGH_ON$ [K] $HIGH_OFF$ to shoot in the direction you are facing.

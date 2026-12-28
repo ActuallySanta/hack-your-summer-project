@@ -471,6 +471,14 @@ func find_child(label: String) -> TextListItem:
 			return child
 	return null
 
+## Opens every header above this item, so that it is on the list to be seen
+func reveal() -> void:
+	var header := super_list
+	while header != null:
+		header.show_children()
+		header = header.super_list
+	dirty = true
+
 func show_children() -> void:
 	if state == ItemState.HIDE: state = ItemState.SHOW
 func hide_children() -> void:

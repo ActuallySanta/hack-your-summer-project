@@ -74,7 +74,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("10_x3nwo")
 text_portion = NodePath("TextDisplay")
-fade_in_seconds = 0.1
+fade_in_seconds = 0.2
 
 [node name="TextDisplay" type="TileMapLayer" parent="ItemControl" unique_id=1002245720]
 z_index = 2000

@@ -6,13 +6,15 @@
 [ext_resource type="PackedScene" uid="uid://dairp1m0cp4k6" path="res://GeneralArt/Glows/glow.tscn" id="4_47svb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xq6nv"]
-radius = 22.022715
+radius = 23.62
 
 [node name="HealthExtender" unique_id=545634817 instance=ExtResource("1_47svb")]
 script = ExtResource("2_xq6nv")
 do_float = true
 type = 1
 image = ExtResource("2_jqxec")
+display_name = &"Unknown"
+log_entry = &"Health-item"
 collision_shape = SubResource("CircleShape2D_xq6nv")
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1670335609]

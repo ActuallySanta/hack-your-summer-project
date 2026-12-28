@@ -1,1 +1,4 @@
-The wrench files
+"It's a simple wrench from my old toolbox. Someday I'm sure I'll be allowed to purchase something actually useful..."
+
+
+Press $HIGH_ON$ [LMB] $HIGH_OFF$ or $HIGH_ON$ [J] $HIGH_OFF$ to swing in the direction you're facing.

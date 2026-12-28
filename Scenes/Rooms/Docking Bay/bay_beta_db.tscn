@@ -103,6 +103,8 @@ position = Vector2(2021, 1455)
 type = 5
 image = ExtResource("6_rhf1s")
 custom_id = &"Gun"
+display_name = &"Stun Gun"
+log_entry = &"Stun Gun"
 collision_shape = SubResource("RectangleShape2D_rhf1s")
 
 [node name="StrongWrench" parent="." unique_id=1586302829 instance=ExtResource("5_rhf1s")]

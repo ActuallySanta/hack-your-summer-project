@@ -50,6 +50,14 @@ func toggle_map() -> void:
 	open_menu()
 	panel.root.parse_path(".../Map").click()
 
+## Opens the menu straight onto the list entry at [param path], from a world that something else has
+## already stopped. The menu keeps it stopped from there, and lets it go when it closes as usual.
+func open_at(path: String) -> void:
+	panel.take_stopped_world()
+	panel_open = true
+	open_menu()
+	panel.go_to( path )
+
 func open_menu() -> void:
 	_open_waiting = not panel.open_menu()
 	if _open_waiting: return

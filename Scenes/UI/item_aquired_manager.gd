@@ -10,39 +10,56 @@ var fade_time : float
 var fade_mode : int = 0
 var _take_input : bool = false
 
+## The log book entry Attack opens, or blank if the item has none
+var _log_entry : StringName = &""
+## An item was collected while something else had the world clock (a room fading in, the menu sliding
+## away), so the screen waits until time is back to normal
+var _waiting : bool = false
+## Whether this screen is what is stopping the world. It is not while it waits, nor once the pause
+## menu has taken over
+var _owns_world_clock : bool = false
+
 func _ready() -> void:
 	instance = self
 	modulate.a = 0
 	fade_time = 1.0 / fade_in_seconds
-	# Testing call
-	display( "Stun Gun" )
 
-func _process(delta: float) -> void:
+# Time is global, so this screen going away must not leave the world stopped
+func _exit_tree() -> void:
+	if _owns_world_clock: _release_world()
+
+func _process(_delta: float) -> void:
+	if _waiting: _try_open()
+
+	# On the real clock, because this fade is what slows the game's own one down
+	var delta := RealDelta.get_capped()
 	if fade_mode > 0: _fade_in( delta )
 	elif fade_mode < 0: _fade_out( delta )
-	
-	#TODO: Change this so it tests against "Esc" to close
-	#      Then add another test for "Attack" which should open
-	#      The collected Item entry in the logbookManager.
-	#      Since we're testing with the Stun gun, it should use that log entry
-	#      but I will also test a "Wrench" item.
-	if _take_input and Input.is_anything_pressed(): close()
+	if _owns_world_clock: ListDisplay.panel.set_world_speed( 1.0 - modulate.a )
 
-#TODO: You're going to need to adjust Pickup to have two @export that
-#      are used for this placement, and also the logbook entry to open
-#      (If the logbook is not hooked up with item collection like it should
-#      finish up the connections so one is saved at item collection just like
-#      region logs are added)
-static func display(item_name: StringName) -> void:
-	#TODO: This needs to pause the game like opening the pause menu,
-	#      but without opening it; the item collected display should
-	#      fade in a pause, and if the player "Esc." out, fade back
-	#      out of a pause. Otherwise (logbook opened) give the
-	#      pause duties to the pause menu.
-	MusicManager.try_pause_music( "Item Jingle" )
-	instance.fade_mode = 1
+	if not _take_input: return
+	if Input.is_action_just_pressed( "pause" ): close()
+	elif Input.is_action_just_pressed( "Attack" ): _open_log_entry()
+
+## Shows the item screen and pauses the game behind it. [param log_entry] is the log book entry that
+## Attack opens from there; left blank, Attack only closes the screen.
+static func display(item_name: StringName, log_entry: StringName = &"") -> void:
+	instance._log_entry = log_entry
+	instance._waiting = true
 	instance.text_portion.place_deep_fresh( item_name )
 	instance.text_portion.flush_to_end()
+
+## Whether the item screen has the game paused, and so has the pause key to itself
+static func is_pausing_game() -> bool:
+	return is_instance_valid( instance ) and instance._owns_world_clock
+
+func _try_open() -> void:
+	if not _owns_world_clock and not ListDisplay.panel.is_world_clock_free: return
+	_waiting = false
+	_owns_world_clock = true
+	ListDisplay.panel.hold_player_attacks( true )
+	MusicManager.try_pause_music( "Item Jingle" )
+	fade_mode = 1
 
 func _fade_in(delta: float) -> void:
 	modulate.a = move_toward( modulate.a, 1, delta * fade_time )
@@ -56,6 +73,12 @@ func _fade_in_finished() -> void:
 static func close() -> void:
 	instance._take_input = false
 	instance.fade_mode = -1
+	MusicManager.cancel_stinger()
+
+# The pause menu takes the stopped world over as it is, so this screen only has to fade off the top
+func _open_log_entry() -> void:
+	if LogBookManager.open_item_log( _log_entry ): _owns_world_clock = false
+	close()
 
 func _fade_out(delta: float) -> void:
 	modulate.a = move_toward( modulate.a, 0, delta * fade_time )
@@ -64,4 +87,10 @@ func _fade_out(delta: float) -> void:
 		fade_mode = 0
 
 func _fade_out_finished() -> void:
+	if _owns_world_clock: _release_world()
 	MusicManager.try_resume_music( "Item Jingle" )
+
+func _release_world() -> void:
+	_owns_world_clock = false
+	ListDisplay.panel.set_world_speed( 1.0 )
+	ListDisplay.panel.hold_player_attacks( false )

@@ -16,6 +16,13 @@ enum PickupType { Type, HealthRune, PlasmaGun, Jetpack, Fuse, StunGun, AllenWren
 @export_enum("None", "Uncollected", "Collected", "Alarm", "Save", "Map", "Boss")
 var map_icon: int = SaveManager.MapIcon.Uncollected
 
+@export_group("Item Screen")
+## The name the item screen shows when this is collected. Leave blank to not show the screen
+@export var display_name : StringName = ""
+## The log book entry this adds, which Attack opens from the item screen. It has to be one of the
+## names in the Tool Map of log_book_manager.tscn. Leave blank for no entry
+@export var log_entry : StringName = ""
+
 @export_group("Collision")
 ## Leave empty to keep the shape already on the collider
 @export var collision_shape : Shape2D:
@@ -70,6 +77,8 @@ func _on_body_entered(body: Node2D) -> void:
 
 	_on_collect()
 	SaveManager.save_item(self)
+	if log_entry != "": LogBookManager.collect_item_log( log_entry )
+	if display_name != "": ItemAcquiredManager.display( display_name, log_entry )
 	queue_free()
 
 func _ready_after_setup() -> void: pass

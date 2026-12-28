@@ -87,11 +87,21 @@ var touchable : bool:
 ## Whether the menu is the one currently slowing the world down. It takes the clock on the way out
 ## and gives it back the moment it is fully away, so a world nobody is holding is left alone.
 var _owns_world_clock : bool = false
+## Whether the world was already stopped when the menu took it, so it stays stopped as the panel comes in
+var _took_stopped_world : bool = false
+## How far in the panel has to be for the world to be fully stopped. All the way, unless it closes
+## before it got there with a world it took stopped: time then eases back from where it turned round
+var _full_stop_percent : float = 1.0
 ## Whether the menu is holding the player's controls, and what canMove was before it took them
 var _holding_player_controls : bool = false
 var _player_could_move : bool = true
 ## The real clock, read straight rather than through a delta the menu itself is shrinking
 var _real_time_usec : int
+
+## Whether time is running normally and the menu is not about to change that, so another screen may
+## stop the world
+var is_world_clock_free : bool:
+	get(): return not _owns_world_clock and is_equal_approx(Engine.time_scale, 1.0)
 
 ## Whether the panel is away with the world clock given back, so nothing it does per frame matters.
 ## A panel whose open was refused never left, so it counts as hidden too.
@@ -166,26 +176,40 @@ func open_menu() -> bool:
 
 	menu_goal = MenuState.MENU_REST_SHOWN
 	_owns_world_clock = true
-	_hold_player_attacks( true )
+	hold_player_attacks( true )
 	return true
+
+## Takes over a world another screen has already stopped, without letting it run again in between.
+## Call it before open_menu(), which would otherwise wait for time to be back to normal.
+func take_stopped_world() -> void:
+	_owns_world_clock = true
+	_took_stopped_world = true
 
 func close_menu() -> void:
 	if menu_goal == MenuState.MENU_REST_HIDDEN: return
 	menu_goal = MenuState.MENU_REST_HIDDEN
+	if _took_stopped_world: _full_stop_percent = maxf(menu_open_percent, 0.01)
+	_took_stopped_world = false
 
 func update_world_time() -> void:
 	if not _owns_world_clock: return
-	Engine.time_scale = clampf(1.0 - menu_open_percent, 0.0, 1.0)
-	# The physics server still steps at a time scale of zero, just with a step of zero, and a
-	# moving AnimatableBody2D works its velocity out as motion / step. That is 0 / 0 = NaN,
-	# which a player riding it (the elevators) picks up as platform velocity and never sheds.
-	PhysicsServer2D.set_active(Engine.time_scale > 0.0)
-	_hold_player_controls( Engine.time_scale == 0.0 )
+	set_world_speed( 0.0 if _took_stopped_world else clampf(1.0 - menu_open_percent / _full_stop_percent, 0.0, 1.0) )
 	if menu_state != MenuState.MENU_REST_HIDDEN: return
 
 	_owns_world_clock = false
-	_hold_player_attacks( false )
+	_full_stop_percent = 1.0
+	hold_player_attacks( false )
 	on_fully_hidden.emit()
+
+## Runs the world at [param speed], from 1 for normal down to 0 for stopped. Any screen that pauses
+## the game goes through here, so they all stop it the same safe way.
+func set_world_speed(speed: float) -> void:
+	Engine.time_scale = speed
+	# The physics server still steps at a time scale of zero, just with a step of zero, and a
+	# moving AnimatableBody2D works its velocity out as motion / step. That is 0 / 0 = NaN,
+	# which a player riding it (the elevators) picks up as platform velocity and never sheds.
+	PhysicsServer2D.set_active(speed > 0.0)
+	_hold_player_controls( speed == 0.0 )
 
 # Held only while the world is fully stopped. At a time scale of zero the player's physics still
 # runs, so input read then turns them on the spot and queues jumps that go off on resume, with
@@ -202,9 +226,20 @@ func _hold_player_controls(held: bool) -> void:
 
 # Attacks share the mouse buttons with the list, so every click on a row would otherwise queue a
 # swing or a shot. They stay held back until the list stops taking clicks, when it is fully away.
-func _hold_player_attacks(held: bool) -> void:
+func hold_player_attacks(held: bool) -> void:
 	PlayerManager.canAttack = not held
 #endregion
+
+## Picks the label at [param path] the way a click would, opening the headers above it and scrolling
+## until it is on screen
+func go_to(path: String) -> void:
+	var item := root.parse_path( path )
+	if item == null:
+		printerr("WARNING (list_display go_to): there is no '", path, "' in the list")
+		return
+	item.reveal()
+	item.click()
+	scroll_offset = (DISPLAY_HEIGHT / 2.0 - item.vertical_offset) * line_height
 
 func update_scroll(delta: float) -> void:
 	var p_y = position.y

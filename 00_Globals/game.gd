@@ -255,6 +255,8 @@ func _process(_delta: float) -> void:
 	# death is meant to cost the player everything since the last one.
 	if allow_save_anywhere and OS.is_debug_build() and Input.is_action_just_pressed(&"debug_save"):
 		SaveManager.save_data_to_file(current_save_name, false)
+	# The item screen closes on the pause key, so the same press must not open the menu as well
+	if ItemAcquiredManager.is_pausing_game(): return
 	# The list menu has taken the pause key over, and stops the world its own way: it eases
 	# Engine.time_scale down along its slide instead of stopping the tree dead. pause_game() and
 	# the GameHUD pause menu are still here and still work, they are just not bound to anything.

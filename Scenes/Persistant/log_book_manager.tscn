@@ -19,6 +19,7 @@ event_map = Dictionary[StringName, String]({
 &"power": "res://Logs/Electrical-Failue.txt"
 })
 tool_map = Dictionary[StringName, String]({
+&"Health-item": "res://Logs/Abilities/Health-item.txt",
 &"Stun Gun": "res://Logs/Abilities/stun-gun.txt",
-&"wrench": "res://Logs/Abilities/Wrench.txt"
+&"Wrench": "res://Logs/Abilities/Wrench.txt"
 })
