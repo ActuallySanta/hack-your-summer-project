@@ -1,1 +1,8 @@
-Health Item entry...
+$HIGH_ON$ Err $HIGH_OFF$ (@Concept.identidy.name.ToString()): 
+
+ToString() must be given a valid string input
+
+
+$HIGH_ON$ Err $HIGH_OFF$ (@Concept.Find()):
+
+The given concept must exist; the laws of physics can't easily be changed.

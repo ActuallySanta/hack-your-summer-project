@@ -66,7 +66,7 @@ func _fade_in(delta: float) -> void:
 	if modulate.a >= 1: _fade_in_finished()
 
 func _fade_in_finished() -> void:
-	MusicManager.play_stinger( ITEM_ACQUSITION )
+	MusicManager.play_stinger( ITEM_ACQUSITION, 10 )
 	instance._take_input = true
 	fade_mode = 0
 

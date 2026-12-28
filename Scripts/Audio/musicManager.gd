@@ -80,8 +80,8 @@ func _ready() -> void:
 
 #region Playing Audio
 ## Pauses the background track and plays a stinger instead
-func play_stinger(sfx: AudioStream) -> void:
-	_stinger.play_stinger( sfx )
+func play_stinger(sfx: AudioStream, volume_change: float) -> void:
+	_stinger.play_stinger( sfx, volume_change )
 
 func cancel_stinger(time: float = 0.1) -> void:
 	_stinger.cancel_stinger( time )
@@ -230,10 +230,13 @@ func _notification(what: int) -> void:
 
 #region Volume
 
-func set_volume(db: float) -> void:
-	music_volume = db
-	_stinger.volume_db = db
-	volume_db = db
+var volume : float:
+	get(): return music_volume
+	set( val ): 
+		volume = val
+		music_volume = volume
+		_stinger.volume_db = volume
+		volume_db = volume
 
 #endregion
 
