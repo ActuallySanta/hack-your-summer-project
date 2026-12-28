@@ -75,12 +75,15 @@ const DEBUG_DEEP_OUT : String = "_dot $TAB$ Testing $HIGH_ON$ Highlight $HIGH_OF
 
 var cursor_pos : Vector2i
 var cursor_highlighted : bool
+## Whether the last character filled its line, which already moved the cursor down to the next one
+var cursor_wrapped : bool
 var components : Dictionary[ String, TextElement ] = {}
 
 ## Sets the cursor to a default state at the top left of the tilemap
 func reset_cursor() -> void:
 	cursor_pos = Vector2i.ZERO
 	cursor_highlighted = false
+	cursor_wrapped = false
 
 func get_special(char_id: String) -> Vector2i:
 	return SPECIAL_OFFSETS[ char_id ] if SPECIAL_OFFSETS.has( char_id ) else INVALID_CHAR
@@ -203,7 +206,8 @@ func _parse_command(command: String) -> void:
 			if _out_command_error(cmd_prmt.is_empty(), command, " expected $HIGH_ON$ or $HIGH_OFF$"): return
 			set_hightlight(cmd_prmt[ 0 ] == "ON")
 		"NEWLINE":
-			go_to_next_line()
+			if cursor_wrapped: cursor_wrapped = false
+			else: go_to_next_line()
 		"TAB":
 			place_string( INDENT )
 		"HORIZONTALLINE":
@@ -228,6 +232,7 @@ func get_line_pieces() -> Array[ String ]:
 func go_to_next_line() -> void:
 	cursor_pos.x = 0
 	cursor_pos.y += 1
+	cursor_wrapped = false
 
 func place_line(size: int) -> void:
 	var order := get_line_pieces()
@@ -436,16 +441,17 @@ func place_char(char_id: String, hide_warning: bool = false) -> bool:
 	_place_char_at_position(char_id, cursor_highlighted, cursor_pos + tile_map_pos_offset)
 	cursor_pos.x += 1
 	# Go to next line
-	if (cursor_at_title() and cursor_pos.x == max_width_title) or cursor_pos.x == max_width:
-		go_to_next_line()
+	var line_is_full : bool = (cursor_at_title() and cursor_pos.x == max_width_title) or cursor_pos.x == max_width
+	if line_is_full: go_to_next_line()
+	cursor_wrapped = line_is_full
 	return true
 
 func place_string(string: String, replace_highlight: bool = false, highlight_word: bool = false) -> void:
 	var old_highlight : bool = cursor_highlighted
 	if replace_highlight:
 		set_hightlight( highlight_word )
-	# Handle strings too wide for one line
-	if is_string_too_wide(string):
+
+	if is_string_too_wide( string.get_slice("\n", 0) ):
 		go_to_next_line()
 	
 	# Place strings

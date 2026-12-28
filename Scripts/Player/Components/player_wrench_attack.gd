@@ -111,7 +111,7 @@ func attack() -> void:
 	var swing := swing_scene.instantiate() as PlayerMeleeSwing
 	# The difference between a normal damage buff and the allen wrench is the allen wrench gives a flat 2x damage boost
 	swing.pending_damage = damage()
-	if _mode == WRENCH_MODES[ 1 ]: swing.pending_damage *= 20000
+	if _mode == WRENCH_MODES[ 1 ]: swing.pending_damage *= 2 #strong wrench damage is applied here (strong-wrench)
 
 	var offset := crouch_swing_offset if crouched else Vector2(swing_offset, 0.0)
 	if not player.facing_right:
