@@ -36,7 +36,8 @@ var enabled : bool:
 
 var read_output : String = "$TAB$ $AUTO_1028$"
 var text_line_count : int = 0
-var file_height : int = 3
+## How many lines the text can scroll. The scroll bar shows whenever there are any
+var file_height : int = 0
 
 var _desire_to_hide : HideState = HideState.SHOW_REST:
 	set( new_value ):
@@ -102,9 +103,9 @@ func apply_settings_content(thing_to_place: String) -> void:
 	@warning_ignore("integer_division")
 	var new_file_height : int = max(text_line_count + 3 - CONTENT_LINE_COUNT / 2, 0)
 	if new_file_height == file_height: return
+	file_height = new_file_height
 	pos_y = 0
 	_draw_scroll_bar( 0 )
-	file_height = new_file_height
 
 func on_scroll(delta: int) -> void:
 	pos_y -= delta
@@ -116,7 +117,7 @@ func on_mouse_hold() -> void:
 	pos_y = offset
 
 func _draw_scroll_bar(percent: float) -> void:
-	if text_line_count < CONTENT_LINE_COUNT: 
+	if file_height == 0:
 		constants.erase_scroll_bar( _scroll_bar_data )
 		return
 	constants.draw_scroll_bar(_scroll_bar_data, constants._get_scroll_bar_quarters_from_percent(SCROLL_BAR_SIZE, 1 - percent))

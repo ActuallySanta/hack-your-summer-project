@@ -298,6 +298,21 @@ func draw_text_at(string: String, top_left: Vector2i, dimensions: Vector2i, star
 	cursor_pos = old_cursor
 	return true
 
+## The words of [param string], ready for draw_smart_text_at() to wrap into a box [param width] wide.
+## A word too long for any line comes back in pieces, cut after a hyphen if one fits on the line and at the
+## edge of the box if not. Each piece is as long as it can be, so two of them never end up on one line.
+static func split_smart_text(string: String, width: int) -> PackedStringArray:
+	var max_length := maxi(width - 1, 1)	# Wrapping always leaves the last column of the box empty
+	var words : PackedStringArray = []
+	for word in string.split(" "):
+		while word.length() > max_length:
+			var cut := word.rfind("-", max_length - 1) + 1
+			if cut == 0: cut = max_length
+			words.append( word.left( cut ) )
+			word = word.substr( cut )
+		words.append( word )
+	return words
+
 ## How many lines draw_smart_text_at() will take to write [param string] into a box [param width] wide.
 ## Word wrapping means the raw length of the string no longer predicts this, so anything that needs to
 ## reserve vertical space has to ask here. Must be kept in step with draw_smart_text_at() below.
@@ -306,7 +321,7 @@ static func count_smart_text_lines(string: String, width: int) -> int:
 
 	var lines := 1
 	var line_x := 0
-	for sub_string in string.split(" "):
+	for sub_string in split_smart_text(string, width):
 		if line_x + sub_string.length() >= width:
 			line_x = 0
 			lines += 1
@@ -321,20 +336,16 @@ static func measure_smart_text_first_line(string: String, width: int) -> int:
 	if width <= 0: return 0
 
 	var line_x := 0
-	for sub_string in string.split(" "):
+	for sub_string in split_smart_text(string, width):
 		if line_x + sub_string.length() >= width: break	# This word wraps, so line one ended with the last one
 		line_x += sub_string.length() + 1
 	return maxi(line_x - 1, 0)							# Drop the trailing space the loop left room for
 
 func draw_smart_text_at(string: String, top_left: Vector2i, dimensions: Vector2i) -> bool:
-	var strings = string.split(" ")
+	var strings = split_smart_text(string, dimensions.x)
 	var cursor : Vector2i = top_left
 	var end_cursor : Vector2i
 	for sub_string in strings:
-		if sub_string.length() >= dimensions.x:
-			printerr("Used too big a word!")
-			return false
-		
 		end_cursor = cursor + Vector2i(sub_string.length(),0)
 		
 		# Check if word is too long
