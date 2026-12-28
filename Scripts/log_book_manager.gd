@@ -27,7 +27,6 @@ func _collect_item_log(tool: StringName) -> void:
 	_add_item_entry( tool )
 
 func _item_collected_already() -> void:
-	#TODO: Shorter jingle and also only a brief message that can be closed basically instantly
 	pass
 
 func _add_item_entry(tool: StringName) -> void:

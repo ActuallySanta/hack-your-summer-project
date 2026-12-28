@@ -14,7 +14,8 @@ func _ready() -> void:
 	instance = self
 	modulate.a = 0
 	fade_time = 1.0 / fade_in_seconds
-	display("Stun Gun")
+	# Testing call
+	display( "Stun Gun" )
 
 func _process(delta: float) -> void:
 	if fade_mode > 0: _fade_in( delta )
@@ -27,13 +28,18 @@ func _process(delta: float) -> void:
 	#      but I will also test a "Wrench" item.
 	if _take_input and Input.is_anything_pressed(): close()
 
+#TODO: You're going to need to adjust Pickup to have two @export that
+#      are used for this placement, and also the logbook entry to open
+#      (If the logbook is not hooked up with item collection like it should
+#      finish up the connections so one is saved at item collection just like
+#      region logs are added)
 static func display(item_name: StringName) -> void:
 	#TODO: This needs to pause the game like opening the pause menu,
 	#      but without opening it; the item collected display should
 	#      fade in a pause, and if the player "Esc." out, fade back
 	#      out of a pause. Otherwise (logbook opened) give the
 	#      pause duties to the pause menu.
-	MusicManager.try_pause_music("Item Jingle")
+	MusicManager.try_pause_music( "Item Jingle" )
 	instance.fade_mode = 1
 	instance.text_portion.place_deep_fresh( item_name )
 	instance.text_portion.flush_to_end()
@@ -58,4 +64,4 @@ func _fade_out(delta: float) -> void:
 		fade_mode = 0
 
 func _fade_out_finished() -> void:
-	MusicManager.try_resume_music("Item Jingle")
+	MusicManager.try_resume_music( "Item Jingle" )
