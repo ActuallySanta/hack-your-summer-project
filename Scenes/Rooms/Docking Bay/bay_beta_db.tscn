@@ -108,10 +108,12 @@ log_entry = &"Stun Gun"
 collision_shape = SubResource("RectangleShape2D_rhf1s")
 
 [node name="StrongWrench" parent="." unique_id=1586302829 instance=ExtResource("5_rhf1s")]
-position = Vector2(2120, 672)
+position = Vector2(2120, 670)
 type = 6
 image = ExtResource("13_7tbyb")
 custom_id = &"StrongWrench"
+display_name = &"Pipe Wrench"
+log_entry = &"Strong-Wrench"
 collision_shape = SubResource("CircleShape2D_7tbyb")
 
 [node name="HealthExtender2" parent="." unique_id=648412909 instance=ExtResource("6_fo38q")]
