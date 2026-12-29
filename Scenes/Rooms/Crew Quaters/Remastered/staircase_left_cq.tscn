@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://va01arxegvof" path="res://Scenes/Components/developer_note.tscn" id="8_c0hk6"]
 [ext_resource type="Script" uid="uid://bhji22p8wcn21" path="res://Scenes/Components/difficulty_hider_node.gd" id="8_ya7qx"]
 [ext_resource type="PackedScene" uid="uid://41tgjv6lxsko" path="res://Scenes/Enemies/melee_enemy.tscn" id="10_ccuen"]
+[ext_resource type="PackedScene" uid="uid://usl0ryav6sdi" path="res://Scenes/Components/door_blocker.tscn" id="12_86bha"]
 
 [node name="StaircaseLeftCQ" type="Node2D" unique_id=2062906582]
 
@@ -98,3 +99,9 @@ offset_top = 259.0
 offset_right = 903.0
 offset_bottom = 375.0
 placeholder_text = "Still need to implement the \"stuck until the player goes through the floor\" sequence..."
+
+[node name="DoorBlocker" parent="." unique_id=1139906443 instance=ExtResource("12_86bha")]
+position = Vector2(1160, 266)
+
+[node name="DoorBlocker2" parent="." unique_id=1617097575 instance=ExtResource("12_86bha")]
+position = Vector2(5, 1123)
