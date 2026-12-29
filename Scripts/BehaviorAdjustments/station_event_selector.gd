@@ -18,6 +18,5 @@ func _compare_bool(event_selector: BoolEventSelector, event_state: bool) -> void
 	if selector_mode != event_state: queue_free()
 
 func _ready() -> void:
-	_compare_bool(is_station_powered, SaveManager.is_station_powered())
-	#TODO:  make the below function call work with a Save event check: 
-	# _compare_bool(crew_quarters_drilled, )
+	_compare_bool( is_station_powered, SaveManager.is_station_powered() )
+	_compare_bool( crew_quarters_drilled, SaveManager.has_event( SaveManager.EVENT_CQ_DRILLED ) )

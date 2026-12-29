@@ -64,6 +64,10 @@ const ITEM_WRENCH := "Wrench"
 const ITEM_STRONG_WRENCH := "StrongWrench"
 #endregion
 
+#region Event ids
+const EVENT_CQ_DRILLED := "crew_quarters_drilled"
+#endregion
+
 ## Group every [DebugSpawnPoint] joins, so a room's markers can be found once it is
 ## loaded without the room having to wire anything up.
 const SPAWN_POINT_GROUP := &"debug_spawn_point"

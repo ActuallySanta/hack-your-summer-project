@@ -9,4 +9,7 @@ fuse = 2
 gun = 1
 wrench = 1
 has_drill = true
+extra_values = {
+"EVENT/crew_quarters_drilled": true
+}
 metadata/_custom_type_script = "uid://cc3yvafs1yvnj"
