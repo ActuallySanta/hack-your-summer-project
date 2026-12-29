@@ -307,8 +307,7 @@ func open_airlock() -> void:
 	_set_airlock_state(_data.AirLockState.LimboOpen)
 
 func seal_truth() -> void:
-	if _data == null:
-		return
+	if _data == null: return
 	_set_airlock_state(_data.AirLockState.ClosedForever)
 
 ## Moves the airlock on, and announces it if that changed anything. The airlock's doors
