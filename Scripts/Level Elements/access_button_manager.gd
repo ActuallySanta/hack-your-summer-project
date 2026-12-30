@@ -7,7 +7,7 @@ const COLLIDER_HEIGHT : Array[ float ] = [ 120.0, 96.0, 72.0]
 @export_enum("Five", "Four", "Three") var mode : int:
 	set(val):
 		mode = val
-		if not Engine.is_editor_hint(): return
+		if not Engine.is_editor_hint() or not is_instance_valid( collider ): return
 		five_size._ready(); four_size._ready(); three_size._ready()
 		get_size().enable()
 		collider.position.y = COLLIDER_HEIGHT[ mode ]

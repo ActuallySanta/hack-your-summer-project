@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dkx8fh7wmb6ei"]
+
+[ext_resource type="TileSet" uid="uid://bio6lso66jc6t" path="res://Tileset/MapTiles.tres" id="1_qdbr8"]
+[ext_resource type="Script" uid="uid://dmv4nw0jkd873" path="res://Scenes/Level Elements/map_viewer.gd" id="1_qxf5w"]
+
+[node name="MapViewer" type="Node2D" unique_id=287592372]
+scale = Vector2(3, 3)
+script = ExtResource("1_qxf5w")
+
+[node name="Backestground" type="TileMapLayer" parent="." unique_id=1191599350]
+tile_set = ExtResource("1_qdbr8")
+
+[node name="BackgroundStation" type="TileMapLayer" parent="." unique_id=900455230]
+tile_set = ExtResource("1_qdbr8")
+
+[node name="BackgroundStationHighlight" type="TileMapLayer" parent="." unique_id=886076631]
+tile_set = ExtResource("1_qdbr8")
