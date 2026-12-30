@@ -7,6 +7,7 @@
 [node name="MapViewer" type="Node2D" unique_id=287592372]
 scale = Vector2(3, 3)
 script = ExtResource("1_qxf5w")
+regions_to_load = Array[String](["Docking Bay", "Crew Quarters"])
 
 [node name="Backestground" type="TileMapLayer" parent="." unique_id=1191599350]
 tile_set = ExtResource("1_qdbr8")
@@ -18,7 +19,7 @@ tile_set = ExtResource("1_qdbr8")
 tile_set = ExtResource("1_qdbr8")
 script = ExtResource("3_wjcok")
 end_alpha = 0.5
-occilations_per_second = 0.1
+occilations_per_second = 0.5
 
 [node name="StationBorders" type="TileMapLayer" parent="." unique_id=340704850]
 tile_set = ExtResource("1_qdbr8")
