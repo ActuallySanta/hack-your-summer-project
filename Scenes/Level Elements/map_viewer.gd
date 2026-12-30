@@ -12,9 +12,9 @@ const TILE_BACKGROUND_BORDER_BL := Vector2i(0, 2)
 const TILE_BACKGROUND_BORDER_L  := Vector2i(0, 1)
 const TILE_BACKGROUND_TILE      := Vector2i(1, 1)
 
-const TILE_STATION_BACKGROUND_SOLID := Vector2i(0, 3)
+const TILE_STATION_BACKGROUND_SOLID := Vector2i(2, 3)
 const TILE_STATION_BACKGROUND_HIGH1 := Vector2i(1, 3)
-const TILE_STATION_BACKGROUND_HIGH2 := Vector2i(2, 3)
+const TILE_STATION_BACKGROUND_HIGH2 := Vector2i(0, 3)
 
 const TILE_ABILITY := Vector2i(0, 4)
 
@@ -29,6 +29,9 @@ const TILE_BORDER_CORNER_DOOR_LEFT := Vector2i(5, 1)
 const TILE_BORDER_CORNER_DOOR_UP := Vector2i(6, 1)
 
 #endregion
+
+#TODO: This was just me being lazy; make the names each region in metsys (Docking bay, Crew Quarters, etc.)
+@export_enum("FILL THESE WITH THE AREA NAMES") var regions_to_load : Array[ String ]
 
 @onready var map_background : TileMapLayer = $Backestground
 @onready var station_bg_solid : TileMapLayer = $BackgroundStation
@@ -57,8 +60,20 @@ static func _draw_line_vertical(layer: TileMapLayer, tile: Vector2i, x: int, y: 
 
 #endregion
 
+var cursor_min : Vector2i
+var cursor_max : Vector2i
+
 func _ready() -> void:
-	var bounds := build_shape(1,1)
+	#TODO: Ready needs to work; for debugging purposes, set it to crew quarters
+	#      - First we get the data
+	#      - Then we build the background shape
+	#      - Then we draw the station cells
+	#      - Then we draw the station borders
+	get_metsys_data()
+	var bounds := build_shape(10,10)
+	cursor_min = Vector2i( bounds.x, bounds.y )
+	cursor_max = Vector2i( bounds.z, bounds.w )
+	
 
 ## Draws the background and returns the bounds of the tiles 
 ## that can be drawn as Vec4i[left, top, right, down ].
@@ -81,4 +96,22 @@ func build_shape(x: int, y: int) -> Vector4i:
 	
 	_draw_rect( map_background, TILE_BACKGROUND_TILE, Vector2i(1, 1), Vector2i(x, y) )
 	
-	return Vector4i( 1, 1, x, y )
+	return Vector4i( 2, 2, x, y )
+
+## Draws a single line of the stations animated background.
+## Multiple calls are expected and needed for vertical-ness
+func draw_station_background_tile(x: int, y: int ) -> void:
+	_draw_tile( station_bg_solid, TILE_STATION_BACKGROUND_SOLID, cursor_min + Vector2i(x, y) )
+	_draw_tile( station_bg_high, _get_station_background_highlight(x, y), cursor_min + Vector2i(x, y))
+
+#TODO: Change / make this function to get the data of Metsys's map
+func get_metsys_data() -> Variant:
+	return null
+
+#TODO: Take Metsys's cell data; everywere a cell is "on," draw a 
+func draw_station_background() -> void:
+	pass
+
+#TODO: This function will look at MetSys's borders to draw it's own; no params should be needed
+func draw_station_borders() -> void:
+	pass

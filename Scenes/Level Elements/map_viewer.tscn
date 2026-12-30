@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" uid="uid://bio6lso66jc6t" path="res://Tileset/MapTiles.tres" id="1_qdbr8"]
 [ext_resource type="Script" uid="uid://dmv4nw0jkd873" path="res://Scenes/Level Elements/map_viewer.gd" id="1_qxf5w"]
+[ext_resource type="Script" uid="uid://btgkyfulosqx7" path="res://Scripts/Animation/alpha_occilator.gd" id="3_wjcok"]
 
 [node name="MapViewer" type="Node2D" unique_id=287592372]
 scale = Vector2(3, 3)
@@ -14,4 +15,10 @@ tile_set = ExtResource("1_qdbr8")
 tile_set = ExtResource("1_qdbr8")
 
 [node name="BackgroundStationHighlight" type="TileMapLayer" parent="." unique_id=886076631]
+tile_set = ExtResource("1_qdbr8")
+script = ExtResource("3_wjcok")
+end_alpha = 0.5
+occilations_per_second = 0.1
+
+[node name="StationBorders" type="TileMapLayer" parent="." unique_id=340704850]
 tile_set = ExtResource("1_qdbr8")
