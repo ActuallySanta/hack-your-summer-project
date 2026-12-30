@@ -1,0 +1,1 @@
+class_name MapStationVisualManager extends Node2D

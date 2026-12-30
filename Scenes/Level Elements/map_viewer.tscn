@@ -7,7 +7,7 @@
 [node name="MapViewer" type="Node2D" unique_id=287592372]
 scale = Vector2(3, 3)
 script = ExtResource("1_qxf5w")
-regions_to_load = Array[String](["Docking Bay", "Crew Quarters"])
+regions_to_load = Array[String](["Crew Quarters"])
 
 [node name="Backestground" type="TileMapLayer" parent="." unique_id=1191599350]
 tile_set = ExtResource("1_qdbr8")

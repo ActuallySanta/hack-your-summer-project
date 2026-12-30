@@ -1,4 +1,5 @@
-extends Node2D
+@tool
+class_name MapViewer extends Node2D
 
 ## What is at a spot on the map: nothing, a cell that only gets filled in (it's hidden, or
 ## from a region that isn't loaded), or a room to draw
@@ -47,7 +48,10 @@ const BORDER_TILES := [
 
 ## The regions to draw as rooms; the rest of the station only gets filled in.
 ## These are the names of Metsys's cell groups, so the spelling has to match (even Maintainence)
-@export_enum("Docking Bay", "Crew Quarters", "BRS", "Maintainence", "Operations", "Internals") var regions_to_load : Array[ String ]
+@export_enum("Docking Bay", "Crew Quarters", "BRS", "Maintainence", "Operations", "Internals") var regions_to_load : Array[ String ] :
+	set(value):
+		regions_to_load = value
+		if is_node_ready(): draw_map()
 
 @onready var map_background : TileMapLayer = $Backestground
 @onready var station_bg_solid : TileMapLayer = $BackgroundStation
@@ -84,9 +88,29 @@ var station_cells : Dictionary[ Vector3i, Cell ]
 var rooms_area : Rect2i
 
 func _ready() -> void:
+	draw_map()
+
+## The map is drawn every time it loads, so its tiles are left out when the editor saves the scene
+func _notification(what: int) -> void:
+	if not is_node_ready(): return
+	match what:
+		NOTIFICATION_EDITOR_PRE_SAVE: clear_map()
+		NOTIFICATION_EDITOR_POST_SAVE: draw_map()
+
+## Cleared tiles stay in a layer as blanks until it updates, and would still get saved
+func clear_map() -> void:
+	station_cells.clear()
+	rooms_area = Rect2i()
+	for layer : TileMapLayer in [ map_background, station_bg_solid, station_bg_high, station_borders ]:
+		layer.clear()
+		layer.update_internals()
+
+## Draws the map from scratch, with the regions that are selected right now
+func draw_map() -> void:
+	clear_map()
 	get_metsys_data()
 	if not rooms_area.has_area():
-		printerr("Map Viewer (_ready) has no rooms to show; none of the regions to load have any on the station.")
+		printerr("Map Viewer (draw_map) has no rooms to show; none of the regions to load have any on the station.")
 		return
 	
 	var bounds := build_shape( rooms_area.size.x, rooms_area.size.y )
@@ -138,11 +162,12 @@ func get_metsys_data() -> void:
 	while not to_check.is_empty():
 		var cell : Vector3i = to_check.pop_back()
 		if cell in station_cells or not cell in map.cells: continue
-		var is_limbo := MSGroups.get_region_from_groups( MetSys.get_cell_groups( cell ) ) == &"Limbo"
+		var is_limbo := Array( MetSys.get_cell_groups( cell ) ).any( func(group): return MetSys.get_group_name( group ).begins_with( "Limbo" ) )
 		station_cells[ cell ] = Cell.EMPTY if is_limbo else Cell.FILLED
 		for step in MapBorders.FWD: to_check.append( cell + step )
 	
 	for region in regions_to_load:
+		if region.is_empty(): continue
 		for cell in map.cell_groups.get( MetSys.get_group_by_name( region ), [] ):
 			if not cell in station_cells: continue
 			station_cells[ cell ] = Cell.ROOM

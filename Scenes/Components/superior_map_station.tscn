@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cum0fh4l6fsas"]
+
+[ext_resource type="Script" uid="uid://dktlkirs25wx5" path="res://Scenes/Components/superior_map_station.gd" id="1_8j0xe"]
+[ext_resource type="PackedScene" uid="uid://dkx8fh7wmb6ei" path="res://Scenes/Level Elements/map_viewer.tscn" id="1_go5hv"]
+[ext_resource type="SpriteFrames" uid="uid://kr42dbgx6c15" path="res://Sprites/MapFrames.tres" id="3_8ckar"]
+[ext_resource type="Script" uid="uid://dl1tr1ip3rs4" path="res://Scenes/Components/map_station_visual_manager.gd" id="3_fo57u"]
+[ext_resource type="Texture2D" uid="uid://2cpnefwupenr" path="res://Textures/CommonRoomAssets/MapStation.png" id="4_t241g"]
+
+[node name="SuperiorMapStation" type="Node2D" unique_id=1767392634 node_paths=PackedStringArray("viewer", "center_point")]
+script = ExtResource("1_8j0xe")
+viewer = NodePath("MapViewer")
+center_point = NodePath("Centeroid")
+
+[node name="MapViewer" parent="." unique_id=287592372 instance=ExtResource("1_go5hv")]
+
+[node name="Centeroid" type="Marker2D" parent="." unique_id=975801005]
+position = Vector2(192, 118)
+
+[node name="Aura" type="Polygon2D" parent="." unique_id=2082292597]
+scale = Vector2(3, 3)
+polygon = PackedVector2Array(-8, 8, -24, -8, 24, -8, 8, 8)
+vertex_colors = PackedColorArray(0, 1, 1, 0.4745098, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0.4745098)
+
+[node name="Visuals" type="Node2D" parent="." unique_id=336950768]
+position = Vector2(144, 224)
+scale = Vector2(3, 3)
+script = ExtResource("3_fo57u")
+
+[node name="LeftPodium" type="AnimatedSprite2D" parent="Visuals" unique_id=925759159]
+position = Vector2(-16, -8)
+sprite_frames = ExtResource("3_8ckar")
+animation = &"leftstart"
+
+[node name="RightPodium" type="AnimatedSprite2D" parent="Visuals" unique_id=1658072053]
+position = Vector2(16, -8)
+sprite_frames = ExtResource("3_8ckar")
+animation = &"rightstart"
+
+[node name="Stand" type="AnimatedSprite2D" parent="Visuals" unique_id=1879297974]
+position = Vector2(0, -8)
+sprite_frames = ExtResource("3_8ckar")
+animation = &"stand_start"
+
+[node name="Base" type="AnimatedSprite2D" parent="Visuals" unique_id=838523951]
+position = Vector2(0, 16)
+sprite_frames = ExtResource("3_8ckar")
+animation = &"monitorflash"
+
+[node name="leftMonitor" type="AnimatedSprite2D" parent="Visuals" unique_id=795248427]
+position = Vector2(-16, -0.33333588)
+sprite_frames = ExtResource("3_8ckar")
+animation = &"upper_monitor_flash"
+
+[node name="rightMonitor" type="AnimatedSprite2D" parent="Visuals" unique_id=1002457240]
+position = Vector2(17, 0)
+sprite_frames = ExtResource("3_8ckar")
+animation = &"upper_monitor_flash"
+
+[node name="Resting" type="Sprite2D" parent="Visuals" unique_id=1102069157]
+visible = false
+texture = ExtResource("4_t241g")
+hframes = 3
+vframes = 3
