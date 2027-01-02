@@ -104,6 +104,8 @@ var _wall_floor_release := 0.0
 ## Height at the end of the last move, so [method _release_wall_floor] can tell a body
 ## that is standing from one that is slowly losing its grip.
 var _last_ground_y := 0.0
+## Put back after every move, because [method place_at] switches it off for one.
+@onready var _platform_floor_layers := platform_floor_layers
 var _visual_offset_nodes: Array[Node2D] = []
 var _visual_offset_bases: PackedVector2Array
 var _dying := false
@@ -179,6 +181,7 @@ func _physics_process(delta: float) -> void:
 	_update_floor_snap(delta)
 
 	move_and_slide()
+	platform_floor_layers = _platform_floor_layers
 	_release_wall_floor(delta)
 
 	for component in _components:
@@ -448,6 +451,30 @@ func respawn() -> void:
 	if health:
 		health.refresh_from_save()
 	death_end.emit()
+
+## Puts the player down with their feet at [param feet], in global coordinates, and at
+## rest. Call it through [method PlayerManager.place_player].
+##
+## The vault has to go in particular: it ends by moving the player a tile from wherever
+## they are, which by then is here.
+func place_at(feet: Vector2) -> void:
+	if mantle:
+		mantle.on_respawn()
+	if wall_jump:
+		wall_jump.cancel()
+	knockback_timer = 0.0
+	reset_all_inputs()
+	velocity = Vector2.ZERO
+	# The next move still has the body on whatever it was standing on before this. If that
+	# was moving -- an elevator, a falling drill -- it would hand its speed over here.
+	platform_floor_layers = 0
+
+	# Every collider shares a bottom edge, so it does not matter which one is active. They
+	# rest a margin above the floor rather than on it: touching it counts as being blocked
+	# by it, and a player with no room to stand is held in a crouch.
+	var bounds := collision_manager.get_bounds()
+	var feet_offset := maxf(bounds[0].y, bounds[1].y) - global_position.y
+	global_position = feet - Vector2(0.0, feet_offset + safe_margin)
 
 func collect(pickup: Pickup) -> bool:
 	pickup_collected.emit(pickup)

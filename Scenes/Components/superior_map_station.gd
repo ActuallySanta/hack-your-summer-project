@@ -12,6 +12,9 @@ extends Node2D
 
 func _ready() -> void:
 	interactable.on_player_confirm_interaction.connect( visuals.performance )
+	interactable.on_player_confirm_interaction.connect( _throw_the_player_into_the_infinite_void_really_really_fast )
+	visuals.animation_finished.connect( _return_player_and_exit )
+	visuals.performance_complete.connect( visuals.retract )
 	
 	await get_tree().process_frame
 	center_point.global_position.x = visuals.global_position.x
@@ -31,10 +34,12 @@ func _align_map_viewer() -> void:
 	)
 
 func _throw_the_player_into_the_infinite_void_really_really_fast() -> void:
-	pass
+	# Make the player invisible
+	PlayerManager.player.visible = false
 
 func _return_player_and_exit() -> void:
-	pass
+	# Make the player visible
+	PlayerManager.player.visible = true
 
 func _build_polygon() -> void:
 	var points := aura.polygon

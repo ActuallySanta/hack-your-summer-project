@@ -52,6 +52,7 @@ viewer = NodePath("MapViewer")
 center_point = NodePath("Marker2D")
 
 [node name="MapViewer" parent="SuperiorMapStation" unique_id=287592372 instance=ExtResource("8_6l11p")]
+z_index = -1
 regions_to_load = Array[String](["Docking Bay", "Docking Bay"])
 
 [node name="Marker2D" type="Marker2D" parent="SuperiorMapStation" unique_id=1297093488]

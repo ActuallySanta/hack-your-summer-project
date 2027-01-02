@@ -1,5 +1,8 @@
 class_name MapStationVisualManager extends Node2D
 
+signal performance_complete()
+signal animation_finished()
+
 const ANIM_IDLE = 0
 const ANIM_ACTIVE = 1
 const ANIM_RESETTING = 2
@@ -24,7 +27,7 @@ const PODIUM_ANIMS := {
 var anim_state : int = 0
 
 func _ready() -> void:
-	reset()
+	_reset()
 
 func performance() -> void:
 	if anim_state: return
@@ -32,13 +35,10 @@ func performance() -> void:
 	anim_state = ANIM_ACTIVE
 	
 	PlayerManager.facesForward = true
-	PlayerManager.player.global_position.x = global_position.x
 	
 	_do_anim_active_start()
-	await get_tree().create_timer(2.0).timeout
-	_do_anim_launch()
 
-func reset() -> void:
+func _reset() -> void:
 	anim_state = ANIM_IDLE
 	_podium_anim( "start", true )
 	stand.play( "stand_start" )
@@ -47,16 +47,22 @@ func reset() -> void:
 	_monitor_anim( 5.0 )
 
 func retract() -> void:
+	if not anim_state == ANIM_ACTIVE: return
+	print("Collecting map...")
 	anim_state = ANIM_RESETTING
+	
 	_podium_anim( "retract", false )
 	stand.play( "stand_retract" )
 	_stand_anim( true )
 	_base_anim( false )
 	_monitor_anim( 5.0 )
+	
 	await stand.animation_finished
+	
 	PlayerManager.facesForward = false
 	print("Done map loading...")
-	reset()
+	animation_finished.emit()
+	_reset()
 
 func _do_anim_active_start() -> void:
 	_podium_anim( "start", false )
@@ -65,14 +71,18 @@ func _do_anim_active_start() -> void:
 	_base_anim( true )
 	_monitor_anim( 10.0 )
 	#await stand.animation_finished
-	#do_anim_launch()
+	await get_tree().create_timer(2.0).timeout
+	_do_anim_launch()
 
 func _do_anim_launch() -> void:
+	CameraEffects.shake(20.0, 0.5, CameraEffects.Axis.VERTICAL, CameraEffects.Ease.EASE_OUT)
 	_podium_anim( "yank", false )
 	stand.play( "stand_launch" )
 	_stand_anim( true )
 	_base_anim( true )
 	_monitor_anim( 10.0 )
+	await stand.animation_finished
+	performance_complete.emit()
 
 func _stand_anim(active: bool) -> void:
 	if active:

@@ -23,3 +23,12 @@ var facesForward : bool = false:
 			return
 		facesForward = value
 		faces_forward_changed.emit(value)
+
+## Teleports the player so that they are standing at [param feet], a point in global
+## coordinates: it is the bottom of their collider that ends up there, not their centre.
+## They arrive with no velocity, and whatever they were in the middle of is dropped.
+func place_player(feet: Vector2) -> void:
+	if not is_instance_valid(player):
+		push_warning("PlayerManager: there is no player to place.")
+		return
+	player.place_at(feet)
