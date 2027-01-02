@@ -563,13 +563,24 @@ func camera_lead_for(world_position: Vector2) -> Vector2:
 ## centre and clamping the sum instead means a shake is simply worn down by whatever
 ## edge it is pushing against.
 ##
+## A room no bigger than the screen pushes back from both sides, and that would wear a
+## shake down to nothing. There the picture is shaken instead of the camera.
+##
 ## [member Camera2D.offset] is held at zero for the same reason: it is a second way to
 ## move the shot that nothing here can see.
 func _place_camera(center: Vector2, bounds: Rect2, exempt_axes: int) -> void:
 	_camera_pos = center
 	_camera.offset = Vector2.ZERO
+	var half_view := _half_view()
 	_camera.position = _clamp_view_to_rect(
-		center + CameraEffects.get_effect_offset(), _half_view(), bounds, exempt_axes)
+		center + CameraEffects.get_effect_offset(), half_view, bounds, exempt_axes)
+
+	var slide := CameraEffects.get_shake_offset()
+	for axis in 2:
+		var can_move := bounds.size[axis] > half_view[axis] * 2.0
+		if can_move or exempt_axes & (1 << axis):
+			slide[axis] = 0.0
+	CameraEffects.slide_picture(slide)
 
 ## Mirrors [param bounds] onto the camera's own limits, which Godot applies to the
 ## view on top of anything we do. Axes we place ourselves keep their limits open,

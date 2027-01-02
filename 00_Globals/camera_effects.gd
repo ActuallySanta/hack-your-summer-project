@@ -139,6 +139,11 @@ var _shake_total := Vector2.ZERO
 ## [method use_external_applier].
 var _external_applier := false
 
+const SLIDE_SHADER := preload("res://Shaders/slide_picture.gdshader")
+## Draws the world over itself, out of place. Hidden unless it is thrown somewhere -- see
+## [method slide_picture].
+var _picture: ColorRect
+
 ## Shakes the screen.
 ##
 ## [param intensity] is how far the camera is thrown at full strength, in pixels.
@@ -175,7 +180,9 @@ func is_shaking() -> bool:
 	return not _shakes.is_empty()
 
 func _process_shakes(delta: float) -> void:
-	if _shakes.is_empty():
+	# While the menu has the clock stopped a shake holds still. It could not run out, and
+	# would go on throwing the screen about for as long as the menu was open.
+	if _shakes.is_empty() or delta <= 0.0:
 		return
 
 	var total := Vector2.ZERO
@@ -234,6 +241,22 @@ func use_external_applier(enabled: bool) -> void:
 
 func is_externally_applied() -> bool:
 	return _external_applier
+
+## The shakes on their own, without the pan, for [method slide_picture].
+func get_shake_offset() -> Vector2:
+	return _shake_total
+
+## Throws the finished picture of the world by [param offset] pixels, and leaves the
+## camera and the HUD where they are. [constant Vector2.ZERO] puts it back.
+##
+## This is how a shake is seen in a room the camera has no space to move in. The strip it
+## uncovers is filled with the picture's own edge folded back, so what is outside the
+## room still never shows.
+func slide_picture(offset: Vector2) -> void:
+	offset = offset.round()
+	_picture.visible = offset != Vector2.ZERO
+	if _picture.visible:
+		_picture.material.set_shader_parameter(&"slide", offset)
 #endregion
 
 ## Writes everything this script is currently adding — the shakes and the pan — on
@@ -507,6 +530,7 @@ func _ready() -> void:
 	# A death sequence may pause the tree; its flash and shake still have to play.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_overlay()
+	_build_picture()
 	set_process(false)
 
 func _build_overlay() -> void:
@@ -522,6 +546,23 @@ func _build_overlay() -> void:
 	_flash_rect.color = Color(1.0, 1.0, 1.0, 0.0)
 	_flash_rect.visible = false
 	overlay.add_child(_flash_rect)
+
+## On the world's own layer rather than one above it, so that the glow is laid over this
+## along with the rest of the world.
+func _build_picture() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = &"Picture"
+	layer.layer = 0
+	add_child(layer)
+
+	_picture = ColorRect.new()
+	_picture.name = &"Slide"
+	_picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_picture.material = ShaderMaterial.new()
+	_picture.material.shader = SLIDE_SHADER
+	_picture.visible = false
+	layer.add_child(_picture)
 
 func _process(delta: float) -> void:
 	_process_shakes(delta)
