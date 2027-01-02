@@ -3,9 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://bsg0351mx3b4u" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="1_bnr5l"]
 [ext_resource type="PackedScene" uid="uid://sjty08w4065m" path="res://Scenes/Rooms/CommonRoomComponents/space_background.tscn" id="1_msx2w"]
 [ext_resource type="Script" uid="uid://q5q152xvydxb" path="res://Scripts/brightness_oscillator.gd" id="4_0a1ah"]
-[ext_resource type="PackedScene" uid="uid://dq3kndnduo1f2" path="res://Scenes/Rooms/CommonRoomComponents/map_station.tscn" id="4_c5ari"]
 [ext_resource type="TileSet" uid="uid://b0n86hn6rv2od" path="res://Tileset/CrewQuarters.tres" id="5_msx2w"]
 [ext_resource type="TileSet" uid="uid://c0dbvnpaoeomc" path="res://Tileset/TransitionTileSet.tres" id="6_0ubyc"]
+[ext_resource type="PackedScene" uid="uid://cum0fh4l6fsas" path="res://Scenes/Components/superior_map_station.tscn" id="7_0ubyc"]
+[ext_resource type="PackedScene" uid="uid://dkx8fh7wmb6ei" path="res://Scenes/Level Elements/map_viewer.tscn" id="8_6l11p"]
 
 [node name="CrewQuartersMap" type="Node2D" unique_id=1214311834]
 
@@ -44,8 +45,14 @@ start_brightness = 0.9
 end_brightness = 0.8
 occilations_per_second = 0.08333333333333333
 
-[node name="MapStation" parent="." unique_id=1432104097 instance=ExtResource("4_c5ari")]
-z_index = 2
-position = Vector2(576, 432)
-scale = Vector2(1, 1)
-what_to_keep = Array[String](["CQ", "DB"])
+[node name="SuperiorMapStation" parent="." unique_id=1767392634 node_paths=PackedStringArray("viewer", "center_point") instance=ExtResource("7_0ubyc")]
+z_index = 3
+position = Vector2(575, 468)
+viewer = NodePath("MapViewer")
+center_point = NodePath("Marker2D")
+
+[node name="MapViewer" parent="SuperiorMapStation" unique_id=287592372 instance=ExtResource("8_6l11p")]
+regions_to_load = Array[String](["Docking Bay", "Docking Bay"])
+
+[node name="Marker2D" type="Marker2D" parent="SuperiorMapStation" unique_id=1297093488]
+position = Vector2(-224, -158)

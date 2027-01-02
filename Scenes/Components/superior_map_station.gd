@@ -7,9 +7,19 @@ extends Node2D
 @export var polygon_base_width : float = 8.0 
 
 @onready var aura : Polygon2D = $Aura
+@onready var visuals : MapStationVisualManager = $Visuals
+@onready var interactable : PlayerInteractable = $PlayerInteractable
 
 func _ready() -> void:
+	interactable.on_player_confirm_interaction.connect( visuals.performance )
+	
 	await get_tree().process_frame
+	center_point.global_position.x = visuals.global_position.x
+	center_point.global_position.y = (
+		visuals.global_position.y - 
+		(viewer.cursor_max.y + 2) * 6.0 -
+		(8) * 12.0 # Arbirtrary amount of tiles above the thing
+	)
 	_align_map_viewer()
 	_build_polygon()
 
@@ -19,6 +29,12 @@ func _align_map_viewer() -> void:
 	aura.position = center_point.position + Vector2( 0, 
 		(polygon_vertical_offset + (viewer.cursor_max.y + 2) * 2.0) * 3 
 	)
+
+func _throw_the_player_into_the_infinite_void_really_really_fast() -> void:
+	pass
+
+func _return_player_and_exit() -> void:
+	pass
 
 func _build_polygon() -> void:
 	var points := aura.polygon
